@@ -1,4 +1,6 @@
-# Innovative Project 2
+# Rexeat — Innovative Project 2
+
+![Rexeat Logo](./assets/rexeat-logo.jpg)
 
 Proyecto de equipo para la asignatura **Innovative Project 2** (Algebra University — Filip Ćurko, PhD).
 

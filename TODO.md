@@ -10,7 +10,7 @@
 
 ## Fase 1: Equipo, Identidad y Organización (LO1)
 - [ ] Confirmar equipo estable e inscribirlo con el profesor (equipo formado: Midas, Ibai, Bienvenido, Khanuma).
-- [ ] Elegir **nombre de empresa** y diseñar **logo** (uso consistente en toda la presentación).
+- [x] Elegir **nombre de empresa** (**Rexeat**) y diseñar **logo** ([rexeat-logo.jpg](./assets/rexeat-logo.jpg)) para uso consistente en toda la presentación.
 - [x] Asignar los 5 roles de coordinación: *Project Leader* (Midas), *Research* (Ibai), *Product* (Bienvenido), *Operations* (Khanuma) y *Commercial* (Midas).
 - [ ] Mapear habilidades, disponibilidad y brechas de capacidades (y definir cómo cubrirlas: formación, expertos, socios).
 - [ ] Crear la **matriz RACI** asegurando **un único responsable final (*Accountable*)** por cada entregable.
