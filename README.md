@@ -8,7 +8,7 @@ Proyecto de equipo para la asignatura **Innovative Project 2** (Algebra Universi
 - **Registro oficial del examen:** **febrero de 2027**.
 - **Checklist paso a paso:** [TODO.md](./TODO.md)
 
-## Equipo y Roles de Coordinación
+## Equipo 3 — Roles de Coordinación
 
 - **Project Leader** -> Midas
 - **Research Coordinator** -> Ibai
