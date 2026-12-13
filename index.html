@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Rexeat — Team 3 Roadmap</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/frappe-gantt@0.6.1/dist/frappe-gantt.min.css">
   <style>
     :root {
       --bg: #ffffff;
@@ -978,6 +979,75 @@
         transform: none;
       }
     }
+
+    /* Gantt Work Schedule */
+    .gantt-section {
+      width: 100%;
+      max-width: 780px;
+      margin-top: 1.25rem;
+    }
+
+    .gantt-controls {
+      display: inline-flex;
+      gap: 0.35rem;
+    }
+
+    .gantt-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--track);
+      border-radius: 10px;
+      background-color: var(--bg);
+    }
+
+    .gantt .grid-header {
+      fill: var(--tint);
+      stroke: var(--track);
+    }
+
+    .gantt .grid-row {
+      fill: var(--bg);
+    }
+
+    .gantt .grid-row:nth-child(even) {
+      fill: #fafdfb;
+    }
+
+    .gantt .row-line,
+    .gantt .tick {
+      stroke: var(--track);
+    }
+
+    .gantt .bar {
+      fill: var(--mint);
+    }
+
+    .gantt .bar-progress {
+      fill: var(--forest);
+    }
+
+    .gantt .bar-wrapper.task--you .bar {
+      fill: var(--forest);
+    }
+
+    .gantt .bar-wrapper.task--you .bar-progress {
+      fill: #133325;
+    }
+
+    .gantt .bar-label {
+      fill: var(--forest);
+      font-weight: 600;
+      font-size: 11px;
+    }
+
+    .gantt .bar-wrapper.task--you .bar-label,
+    .gantt .bar-label.big {
+      fill: var(--forest);
+    }
+
+    .gantt .arrow {
+      stroke: var(--forest-muted);
+    }
   </style>
 </head>
 <body>
@@ -1046,7 +1116,25 @@
     </ol>
 
     <section class="stage-panel" id="stage-panel" aria-live="polite"></section>
+
+    <section class="info-block gantt-section" aria-labelledby="gantt-heading">
+      <div class="info-block__top">
+        <div>
+          <h2 class="info-block__title" id="gantt-heading">Work Schedule (Dec 13, 2026 → Jan 20, 2027)</h2>
+          <p class="field-helper">Arrows only mark true blockers — everything else runs in parallel. Pick your name above to highlight your tasks.</p>
+        </div>
+        <div class="gantt-controls" role="group" aria-label="Gantt view mode">
+          <button type="button" class="preset-chip" data-view="Day" aria-pressed="false">Day</button>
+          <button type="button" class="preset-chip" data-view="Week" aria-pressed="true">Week</button>
+        </div>
+      </div>
+      <div class="gantt-wrap">
+        <svg id="gantt-chart"></svg>
+      </div>
+    </section>
   </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/frappe-gantt@0.6.1/dist/frappe-gantt.min.js"></script>
 
   <script>
     (() => {
@@ -1696,6 +1784,58 @@
       // Initialize global user bar & open Stage 01 by default
       renderUserBar();
       selectStage(1);
+
+      // Gantt Work Schedule (only true blockers have dependencies)
+      const GANTT_TASKS = [
+        { id: 'p1-setup', name: 'Phase 1 · Profiles & Core Idea (All)', start: '2026-12-13', end: '2026-12-16', progress: 75, ownerId: 'all' },
+        { id: 'p2-problem', name: 'Phase 2 · Problem Brief & Scope (Ibai + All)', start: '2026-12-17', end: '2026-12-22', progress: 0, dependencies: 'p1-setup', ownerId: 'ibai' },
+        { id: 'p2-wbs', name: 'Phase 2 · WBS, Milestones & Risks (Khanuma)', start: '2026-12-17', end: '2026-12-22', progress: 0, dependencies: 'p1-setup', ownerId: 'khanuma' },
+        { id: 'p5-legal', name: 'Phase 5 · Legal, IP & AI Governance (Khanuma)', start: '2026-12-23', end: '2027-01-06', progress: 0, dependencies: 'p1-setup', ownerId: 'khanuma' },
+        { id: 'p3-mvp', name: 'Phase 3 · MVP Prototype (Bienvenido)', start: '2026-12-23', end: '2027-01-03', progress: 0, dependencies: 'p2-problem', ownerId: 'bienvenido' },
+        { id: 'p3-market', name: 'Phase 3 · Market & Competitors (Ibai)', start: '2026-12-23', end: '2027-01-03', progress: 0, dependencies: 'p2-problem', ownerId: 'ibai' },
+        { id: 'p3-gtm', name: 'Phase 3 · Value Prop, Channel & Pricing (Midas)', start: '2026-12-23', end: '2027-01-03', progress: 0, dependencies: 'p2-problem', ownerId: 'midas' },
+        { id: 'p3-tests', name: 'Phase 3 · Real MVP User Tests (Bienvenido + Ibai)', start: '2027-01-04', end: '2027-01-09', progress: 0, dependencies: 'p3-mvp', ownerId: 'bienvenido' },
+        { id: 'p4-finance', name: 'Phase 4 · Financial Plan & Ask (Midas)', start: '2027-01-04', end: '2027-01-09', progress: 0, dependencies: 'p3-gtm', ownerId: 'midas' },
+        { id: 'p6-pitch', name: 'Phase 6 · Investor Pitch Deck Q1–Q15 (All)', start: '2027-01-10', end: '2027-01-14', progress: 0, dependencies: 'p3-tests, p4-finance, p5-legal', ownerId: 'all' },
+        { id: 'p7-rehearsals', name: 'Phase 7 · 3 Full Rehearsals & Q&A (All)', start: '2027-01-15', end: '2027-01-19', progress: 0, dependencies: 'p6-pitch', ownerId: 'all' },
+        { id: 'p7-final', name: 'Final Project Pitch · Jan 20 (All)', start: '2027-01-20', end: '2027-01-20', progress: 0, dependencies: 'p7-rehearsals', ownerId: 'all' }
+      ];
+
+      let ganttView = 'Week';
+      const viewButtons = Array.from(document.querySelectorAll('.gantt-controls [data-view]'));
+
+      const renderGantt = () => {
+        if (typeof Gantt === 'undefined') return;
+        const tasks = GANTT_TASKS.map((t) => ({
+          ...t,
+          custom_class: isUserMatch(t.ownerId) ? 'task--you' : ''
+        }));
+        const svg = document.getElementById('gantt-chart');
+        svg.innerHTML = '';
+        new Gantt('#gantt-chart', tasks, {
+          view_mode: ganttView,
+          date_format: 'YYYY-MM-DD',
+          bar_height: 24,
+          padding: 16
+        });
+      };
+
+      viewButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          ganttView = btn.dataset.view;
+          viewButtons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+          renderGantt();
+        });
+      });
+
+      const origRenderUserBar = renderUserBar;
+      userBar.addEventListener('click', (e) => {
+        if (e.target.closest('.user-chip')) {
+          setTimeout(renderGantt, 0);
+        }
+      });
+
+      renderGantt();
     })();
   </script>
 </body>
