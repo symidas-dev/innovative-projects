@@ -585,6 +585,12 @@
       box-shadow: var(--focus-ring);
     }
 
+    .preset-chip[aria-pressed="true"] {
+      background-color: var(--forest);
+      border-color: var(--forest);
+      color: var(--bg);
+    }
+
     .field-input {
       width: 100%;
       border: 1px solid var(--track);
@@ -951,6 +957,14 @@
         '5+ hrs/wk · Flexible'
       ];
 
+      const NON_CODING_SKILLS = [
+        'UX/UI & Figma',
+        'Finance / Excel',
+        'Legal / IP / GDPR',
+        'Pitching / Copywriting (EN)',
+        'Deck & Visual Design'
+      ];
+
       const TEAM = [
         { id: 'midas', name: 'Midas', role: 'Project Leader & Commercial' },
         { id: 'ibai', name: 'Ibai', role: 'Research Coordinator' },
@@ -1055,11 +1069,14 @@
         const d = state[member.id] || {};
         const belbin = (d.belbin || '—').replace(/\|/g, '\\|');
         const avail = (d.availability?.trim() || '—').replace(/\|/g, '\\|');
-        const notes = (d.notes?.trim() || '—').replace(/\|/g, '\\|');
+        const skillsList = Array.isArray(d.skills) ? d.skills : [];
+        const notesText = d.notes?.trim() || '';
+        const combined = [...skillsList, ...(notesText ? [notesText] : [])].join(', ') || '—';
+        const safeCombined = combined.replace(/\|/g, '\\|');
         return [
-          '| Member | Role | Belbin Focus | Weekly Availability | Notes / Extra Skills |',
+          '| Member | Role | Belbin Focus | Weekly Availability | Skills & Contacts |',
           '| --- | --- | --- | --- | --- |',
-          `| ${member.name} | ${member.role} | ${belbin} | ${avail} | ${notes} |`
+          `| ${member.name} | ${member.role} | ${belbin} | ${avail} | ${safeCombined} |`
         ].join('\n');
       };
 
@@ -1298,27 +1315,50 @@
           });
           availBlock.append(availLabel, availExplain, presetRow, availInput);
 
-          // Notes / Extra skills
+          // Non-coding skills & useful contacts (Optional)
           const notesBlock = document.createElement('div');
           notesBlock.className = 'step-block';
           const notesLabel = document.createElement('label');
           notesLabel.className = 'field-label';
           notesLabel.htmlFor = `notes-${member.id}`;
-          notesLabel.textContent = 'Extra Skills / Notes (Optional)';
-          const notesHelp = document.createElement('p');
-          notesHelp.className = 'field-helper';
-          notesHelp.textContent = 'e.g. Figma, Python, finance, presenting in English.';
+          notesLabel.textContent = 'Non-Coding Skills & Useful Contacts (Optional)';
+          const notesExplain = document.createElement('div');
+          notesExplain.className = 'explain-box';
+          notesExplain.innerHTML = `<p>All 4 of us are Computer Engineers, so tech is already covered. Only select or fill this if you have experience in business, design, or legal — or real contacts (companies, mentors, potential test users) we can interview for MVP validation. Otherwise leave it blank.</p>`;
+
+          const skillRow = document.createElement('div');
+          skillRow.className = 'preset-row';
+          skillRow.setAttribute('role', 'group');
+          skillRow.setAttribute('aria-label', `${member.name} non-coding skills`);
+          const currentSkills = Array.isArray(mState.skills) ? mState.skills : [];
+
+          NON_CODING_SKILLS.forEach((skill) => {
+            const chip = document.createElement('button');
+            chip.type = 'button';
+            chip.className = 'preset-chip';
+            chip.textContent = skill;
+            chip.setAttribute('aria-pressed', String(currentSkills.includes(skill)));
+            chip.addEventListener('click', () => {
+              const prev = Array.isArray(state[member.id]?.skills) ? state[member.id].skills : [];
+              const next = prev.includes(skill) ? prev.filter((s) => s !== skill) : [...prev, skill];
+              state[member.id] = { ...mState, ...state[member.id], skills: next };
+              saveState(state);
+              chip.setAttribute('aria-pressed', String(next.includes(skill)));
+            });
+            skillRow.appendChild(chip);
+          });
+
           const notesInput = document.createElement('input');
           notesInput.type = 'text';
           notesInput.id = `notes-${member.id}`;
           notesInput.className = 'field-input';
-          notesInput.placeholder = 'Optional';
+          notesInput.placeholder = 'Contacts or sector access (e.g. SME owner, mentor, test users) — optional';
           notesInput.value = mState.notes || '';
           notesInput.addEventListener('input', (e) => {
             state[member.id] = { ...mState, ...state[member.id], notes: e.target.value };
             saveState(state);
           });
-          notesBlock.append(notesLabel, notesHelp, notesInput);
+          notesBlock.append(notesLabel, notesExplain, skillRow, notesInput);
 
           // Step 3: Share button
           const shareBar = document.createElement('div');
