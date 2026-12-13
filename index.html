@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Rexeat — Roadmap</title>
+  <title>Rexeat — Team 3 Roadmap</title>
   <style>
     :root {
       --bg: #ffffff;
@@ -39,17 +39,24 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
+      justify-content: flex-start;
       min-height: 100dvh;
-      padding: clamp(2rem, 5vw, 4rem) clamp(1.25rem, 4vw, 3rem);
+      padding: clamp(1.75rem, 4vw, 3rem) clamp(1rem, 4vw, 2.5rem);
     }
 
     .brand {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 0.45rem;
+      margin-bottom: clamp(1.75rem, 4vh, 2.75rem);
+    }
+
+    .brand__row {
       display: inline-flex;
       align-items: center;
       gap: 0.625rem;
-      margin-bottom: clamp(2.5rem, 6vh, 4.5rem);
-      opacity: 1;
     }
 
     .brand__logo {
@@ -58,6 +65,8 @@
       border-radius: 7px;
       object-fit: cover;
       display: block;
+      outline: 1px solid oklch(0 0 0 / 0.1);
+      outline-offset: -1px;
     }
 
     .brand__name {
@@ -68,11 +77,20 @@
       color: var(--forest);
     }
 
+    .brand__subtitle {
+      margin: 0;
+      font-size: 0.875rem;
+      line-height: 1.45;
+      color: var(--forest-muted);
+      max-width: 540px;
+    }
+
     main {
       width: 100%;
       max-width: 1120px;
       display: flex;
-      justify-content: center;
+      flex-direction: column;
+      align-items: center;
     }
 
     .timeline {
@@ -92,7 +110,6 @@
         padding-top: 0.5rem;
       }
 
-      /* Base track */
       .timeline::before,
       .timeline::after {
         content: "";
@@ -117,7 +134,7 @@
       @media (prefers-reduced-motion: no-preference) {
         .timeline::after {
           transform: scaleX(0);
-          animation: draw-x 0.9s var(--ease-out-expo) 0.1s forwards;
+          animation: draw-x 0.8s var(--ease-out-expo) 0.08s forwards;
         }
       }
     }
@@ -125,10 +142,10 @@
     /* Mobile vertical layout */
     @media (max-width: 899px) {
       .timeline {
-        max-width: 420px;
+        max-width: 440px;
         display: flex;
         flex-direction: column;
-        gap: 1.75rem;
+        gap: 1.25rem;
         padding-left: 0.25rem;
       }
 
@@ -156,7 +173,7 @@
       @media (prefers-reduced-motion: no-preference) {
         .timeline::after {
           transform: scaleY(0);
-          animation: draw-y 0.9s var(--ease-out-expo) 0.1s forwards;
+          animation: draw-y 0.8s var(--ease-out-expo) 0.08s forwards;
         }
       }
     }
@@ -168,11 +185,12 @@
       flex-direction: column;
       align-items: center;
       text-align: center;
-      gap: 0.875rem;
+      gap: 0.75rem;
       border-radius: 12px;
       padding: 0.25rem;
       outline: none;
-      cursor: default;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
       opacity: 1;
       transform: none;
     }
@@ -182,7 +200,7 @@
         flex-direction: row;
         align-items: flex-start;
         text-align: left;
-        gap: 1rem;
+        gap: 0.875rem;
         padding: 0.25rem 0.5rem 0.25rem 0;
       }
     }
@@ -190,14 +208,14 @@
     @media (prefers-reduced-motion: no-preference) {
       .stage {
         opacity: 0;
-        transform: translateY(10px);
-        animation: reveal-stage 0.55s var(--ease-out-expo) forwards;
-        animation-delay: calc(0.18s + var(--i, 0) * 0.08s);
+        transform: translateY(8px);
+        animation: reveal-stage 0.45s var(--ease-out-expo) forwards;
+        animation-delay: calc(0.12s + var(--i, 0) * 0.06s);
       }
 
       @media (max-width: 899px) {
         .stage {
-          transform: translateX(-8px);
+          transform: translateX(-6px);
         }
       }
     }
@@ -213,10 +231,10 @@
       display: grid;
       place-items: center;
       transition:
-        border-color 0.25s ease,
-        background-color 0.25s ease,
-        box-shadow 0.25s ease,
-        transform 0.25s var(--ease-out-expo);
+        border-color 0.2s ease,
+        background-color 0.2s ease,
+        box-shadow 0.2s ease,
+        transform 0.2s var(--ease-out-expo);
     }
 
     .stage__dot::after {
@@ -225,55 +243,60 @@
       height: 8px;
       border-radius: 50%;
       background-color: var(--mint);
-      transition:
-        background-color 0.25s ease,
-        transform 0.25s var(--ease-out-expo);
+      transition: background-color 0.2s ease, transform 0.2s var(--ease-out-expo);
     }
 
-    /* Current / in-progress stage */
     .stage--current .stage__dot {
+      border-color: var(--forest);
+    }
+
+    .stage--selected .stage__dot {
       background-color: var(--forest);
       border-color: var(--forest);
       box-shadow: var(--shadow-glow);
     }
 
-    .stage--current .stage__dot::after {
+    .stage--selected .stage__dot::after {
       background-color: var(--bg);
       transform: scale(1.1);
     }
 
-    /* Hover & keyboard focus */
-    .stage:hover .stage__dot,
-    .stage:focus-visible .stage__dot {
-      border-color: var(--forest);
-      box-shadow: var(--shadow-glow);
-    }
+    @media (hover: hover) {
+      .stage:hover .stage__dot {
+        border-color: var(--forest);
+        box-shadow: var(--shadow-glow);
+      }
 
-    @media (prefers-reduced-motion: no-preference) {
-      .stage:hover .stage__dot,
-      .stage:focus-visible .stage__dot {
-        transform: scale(1.14);
+      .stage:hover .stage__dot::after {
+        background-color: var(--forest);
+      }
+
+      .stage--selected:hover .stage__dot::after {
+        background-color: var(--bg);
+      }
+
+      .stage:hover .stage__title {
+        color: var(--forest);
       }
     }
 
-    .stage:hover .stage__dot::after,
-    .stage:focus-visible .stage__dot::after {
-      background-color: var(--forest);
-    }
-
-    .stage--current:hover .stage__dot::after,
-    .stage--current:focus-visible .stage__dot::after {
-      background-color: var(--bg);
-    }
-
     .stage:focus-visible .stage__dot {
+      border-color: var(--forest);
       box-shadow: var(--focus-ring);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      @media (hover: hover) {
+        .stage:hover .stage__dot {
+          transform: scale(1.12);
+        }
+      }
     }
 
     .stage__content {
       display: flex;
       flex-direction: column;
-      gap: 0.25rem;
+      gap: 0.2rem;
     }
 
     .stage__step {
@@ -281,9 +304,11 @@
       font-weight: 600;
       letter-spacing: 0.08em;
       text-transform: uppercase;
+      font-variant-numeric: tabular-nums;
       color: var(--forest-muted);
     }
 
+    .stage--selected .stage__step,
     .stage--current .stage__step {
       color: var(--forest);
     }
@@ -296,14 +321,521 @@
       transition: color 0.2s ease;
     }
 
-    .stage--current .stage__title,
-    .stage:hover .stage__title,
+    .stage--selected .stage__title,
     .stage:focus-visible .stage__title {
+      color: var(--forest);
+      font-weight: 600;
+    }
+
+    /* Stage detail panel */
+    .stage-panel {
+      width: 100%;
+      max-width: 780px;
+      margin-top: clamp(1.5rem, 3.5vh, 2.25rem);
+    }
+
+    .stage-card {
+      background-color: var(--tint);
+      border: 1px solid var(--track);
+      border-radius: 16px;
+      padding: clamp(1.25rem, 3vw, 1.75rem);
+      box-shadow:
+        0 1px 2px oklch(0 0 0 / 0.04),
+        0 8px 24px oklch(0 0 0 / 0.04);
+    }
+
+    .stage-card__header {
+      margin-bottom: 1.25rem;
+    }
+
+    .stage-card__eyebrow {
+      display: inline-block;
+      font-size: 0.6875rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--forest-muted);
+      margin-bottom: 0.25rem;
+    }
+
+    .stage-card__title {
+      margin: 0;
+      font-size: 1.0625rem;
+      font-weight: 600;
       color: var(--forest);
     }
 
-    .stage--current .stage__title {
+    .stage-card__desc {
+      margin: 0.3rem 0 0;
+      font-size: 0.875rem;
+      line-height: 1.5;
+      color: var(--forest-muted);
+    }
+
+    .flow-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 1.125rem;
+    }
+
+    .step-block {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 0.75rem;
       font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--forest);
+    }
+
+    .field-helper {
+      margin: 0;
+      font-size: 0.8125rem;
+      line-height: 1.45;
+      color: var(--forest-muted);
+    }
+
+    /* Step 1: Member pills */
+    .member-selector {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 0.5rem;
+      margin-top: 0.25rem;
+    }
+
+    .member-pill {
+      appearance: none;
+      -webkit-tap-highlight-color: transparent;
+      border: 1px solid var(--track);
+      background-color: var(--bg);
+      color: var(--forest);
+      font-family: inherit;
+      text-align: left;
+      padding: 0.65rem 0.85rem;
+      border-radius: 12px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+      transition:
+        background-color 0.18s ease,
+        border-color 0.18s ease,
+        color 0.18s ease,
+        transform 0.16s var(--ease-out-expo);
+    }
+
+    .member-pill__name {
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+
+    .member-pill__role {
+      font-size: 0.75rem;
+      color: var(--forest-muted);
+    }
+
+    @media (hover: hover) {
+      .member-pill:hover {
+        border-color: var(--mint);
+      }
+    }
+
+    .member-pill[aria-pressed="true"] {
+      background-color: var(--forest);
+      border-color: var(--forest);
+      color: var(--bg);
+    }
+
+    .member-pill[aria-pressed="true"] .member-pill__role {
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    .member-pill:focus-visible {
+      outline: none;
+      box-shadow: var(--focus-ring);
+    }
+
+    /* Step 2: Member form */
+    .member-form-wrap {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transition:
+        grid-template-rows 0.3s var(--ease-out-expo),
+        opacity 0.22s ease;
+    }
+
+    .member-form-wrap[data-visible="true"] {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+
+    .member-form-wrap__inner {
+      overflow: hidden;
+    }
+
+    .member-card {
+      background-color: var(--bg);
+      border: 1px solid var(--track);
+      border-radius: 12px;
+      padding: 1.125rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.125rem;
+    }
+
+    /* Work style cards */
+    .style-group {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 0.5rem;
+      margin-top: 0.25rem;
+    }
+
+    .style-pill {
+      appearance: none;
+      -webkit-tap-highlight-color: transparent;
+      border: 1px solid var(--track);
+      background-color: var(--bg);
+      color: var(--forest);
+      font-family: inherit;
+      text-align: left;
+      padding: 0.6rem 0.8rem;
+      border-radius: 10px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+      transition:
+        background-color 0.18s ease,
+        border-color 0.18s ease,
+        color 0.18s ease,
+        transform 0.16s var(--ease-out-expo);
+    }
+
+    .style-pill__title {
+      font-size: 0.8125rem;
+      font-weight: 600;
+    }
+
+    .style-pill__desc {
+      font-size: 0.75rem;
+      line-height: 1.45;
+      color: var(--forest-muted);
+    }
+
+    @media (hover: hover) {
+      .style-pill:hover {
+        border-color: var(--mint);
+      }
+    }
+
+    .style-pill[aria-pressed="true"] {
+      background-color: var(--forest);
+      border-color: var(--forest);
+      color: var(--bg);
+    }
+
+    .style-pill[aria-pressed="true"] .style-pill__desc {
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    .style-pill:focus-visible {
+      outline: none;
+      box-shadow: var(--focus-ring);
+    }
+
+    /* Quick-fill chips */
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.25rem;
+    }
+
+    .preset-chip {
+      appearance: none;
+      -webkit-tap-highlight-color: transparent;
+      border: 1px solid var(--track);
+      background-color: var(--tint);
+      color: var(--forest);
+      font-family: inherit;
+      font-size: 0.75rem;
+      font-weight: 500;
+      padding: 0.32rem 0.65rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    @media (hover: hover) {
+      .preset-chip:hover {
+        border-color: var(--mint);
+        background-color: var(--track);
+      }
+    }
+
+    .preset-chip:focus-visible {
+      outline: none;
+      box-shadow: var(--focus-ring);
+    }
+
+    .field-input {
+      width: 100%;
+      border: 1px solid var(--track);
+      background-color: var(--bg);
+      color: var(--forest);
+      font-family: inherit;
+      font-size: 0.875rem;
+      padding: 0.55rem 0.75rem;
+      border-radius: 8px;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .field-input::placeholder {
+      color: #8ba196;
+    }
+
+    .field-input:focus {
+      outline: none;
+      border-color: var(--forest);
+      box-shadow: 0 0 0 3px rgba(139, 201, 168, 0.25);
+    }
+
+    /* Step 3: Primary share action */
+    .share-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding-top: 0.5rem;
+      border-top: 1px solid var(--track);
+    }
+
+    .btn-primary {
+      appearance: none;
+      -webkit-tap-highlight-color: transparent;
+      border: 1px solid var(--forest);
+      background-color: var(--forest);
+      color: var(--bg);
+      font-family: inherit;
+      font-size: 0.875rem;
+      font-weight: 600;
+      padding: 0.65rem 1.15rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.16s var(--ease-out-expo);
+    }
+
+    @media (hover: hover) {
+      .btn-primary:hover {
+        background-color: #163a2a;
+        border-color: #163a2a;
+      }
+    }
+
+    .btn-primary:focus-visible {
+      outline: none;
+      box-shadow: var(--focus-ring);
+    }
+
+    .btn-primary[data-copied="true"] {
+      background-color: #2b6b4f;
+      border-color: #2b6b4f;
+    }
+
+    .save-status {
+      font-size: 0.75rem;
+      color: var(--forest-muted);
+    }
+
+    /* Brief list for stages 02-07 */
+    .brief-list {
+      margin: 0.75rem 0 0;
+      padding-left: 1.2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      font-size: 0.875rem;
+      line-height: 1.5;
+      color: var(--forest);
+    }
+
+    .brief-meta {
+      margin: 0.9rem 0 0;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--forest-muted);
+    }
+
+    /* Phase 1 vertical flex blocks */
+    .phase-blocks {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .info-block {
+      background-color: var(--bg);
+      border: 1px solid var(--track);
+      border-radius: 12px;
+      padding: 1.125rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .info-block__top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .info-block__title {
+      margin: 0;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--forest);
+    }
+
+    .status-badge {
+      font-size: 0.6875rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 0.22rem 0.6rem;
+      border-radius: 999px;
+    }
+
+    .status-badge--done {
+      background-color: var(--tint);
+      color: var(--forest);
+      border: 1px solid var(--mint);
+    }
+
+    .status-badge--action {
+      background-color: var(--forest);
+      color: var(--bg);
+    }
+
+    .kv-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 0.65rem;
+    }
+
+    .kv-item {
+      background-color: var(--tint);
+      border-radius: 8px;
+      padding: 0.55rem 0.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+
+    .kv-item__label {
+      font-size: 0.6875rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--forest-muted);
+    }
+
+    .kv-item__value {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--forest);
+    }
+
+    .kv-item__desc {
+      margin: 0.2rem 0 0;
+      font-size: 0.75rem;
+      line-height: 1.4;
+      color: var(--forest-muted);
+    }
+
+    .explain-box {
+      background-color: var(--tint);
+      border-left: 3px solid var(--mint);
+      border-radius: 0 8px 8px 0;
+      padding: 0.65rem 0.85rem;
+      font-size: 0.8125rem;
+      line-height: 1.5;
+      color: var(--forest);
+    }
+
+    .explain-box p {
+      margin: 0;
+    }
+
+    .explain-box p + p {
+      margin-top: 0.35rem;
+    }
+
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    .raci-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.8125rem;
+      text-align: left;
+    }
+
+    .raci-table th,
+    .raci-table td {
+      padding: 0.5rem 0.6rem;
+      border-bottom: 1px solid var(--track);
+    }
+
+    .raci-table th {
+      font-size: 0.6875rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--forest-muted);
+    }
+
+    .raci-table td:not(:first-child),
+    .raci-table th:not(:first-child) {
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .raci-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .btn-primary:active,
+      .member-pill:active,
+      .style-pill:active,
+      .preset-chip:active {
+        transform: scale(0.98);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .member-form-wrap,
+      .btn-primary,
+      .member-pill,
+      .style-pill,
+      .preset-chip {
+        transition: none;
+      }
     }
 
     @keyframes draw-x {
@@ -328,55 +860,58 @@
 </head>
 <body>
   <header class="brand">
-    <img class="brand__logo" src="./assets/rexeat-logo.jpg" alt="Rexeat" width="28" height="28">
-    <span class="brand__name">Rexeat</span>
+    <div class="brand__row">
+      <img class="brand__logo" src="./assets/rexeat-logo.jpg" alt="Rexeat" width="28" height="28">
+      <span class="brand__name">Rexeat · Team 3</span>
+    </div>
+    <p class="brand__subtitle">Innovative Project 2 roadmap to our Jan 2027 Investor Pitch. Complete the active stage below.</p>
   </header>
 
   <main>
     <ol class="timeline" aria-label="Rexeat project timeline">
-      <li class="stage stage--current" tabindex="0" aria-current="step" style="--i: 0;">
+      <li class="stage stage--current stage--selected" data-stage="1" role="button" tabindex="0" aria-current="step" aria-pressed="true" style="--i: 0;">
         <span class="stage__dot" aria-hidden="true"></span>
         <div class="stage__content">
-          <span class="stage__step">01 · In progress</span>
+          <span class="stage__step">01 · Active</span>
           <span class="stage__title">Team, Identity &amp; Organization</span>
         </div>
       </li>
-      <li class="stage" tabindex="0" style="--i: 1;">
+      <li class="stage" data-stage="2" role="button" tabindex="0" aria-pressed="false" style="--i: 1;">
         <span class="stage__dot" aria-hidden="true"></span>
         <div class="stage__content">
           <span class="stage__step">02</span>
           <span class="stage__title">Problem, Scope &amp; Work Plan</span>
         </div>
       </li>
-      <li class="stage" tabindex="0" style="--i: 2;">
+      <li class="stage" data-stage="3" role="button" tabindex="0" aria-pressed="false" style="--i: 2;">
         <span class="stage__dot" aria-hidden="true"></span>
         <div class="stage__content">
           <span class="stage__step">03</span>
           <span class="stage__title">Business Model &amp; MVP</span>
         </div>
       </li>
-      <li class="stage" tabindex="0" style="--i: 3;">
+      <li class="stage" data-stage="4" role="button" tabindex="0" aria-pressed="false" style="--i: 3;">
         <span class="stage__dot" aria-hidden="true"></span>
         <div class="stage__content">
           <span class="stage__step">04</span>
           <span class="stage__title">Financial Plan &amp; Funding</span>
         </div>
       </li>
-      <li class="stage" tabindex="0" style="--i: 4;">
+      <li class="stage" data-stage="5" role="button" tabindex="0" aria-pressed="false" style="--i: 4;">
         <span class="stage__dot" aria-hidden="true"></span>
         <div class="stage__content">
           <span class="stage__step">05</span>
           <span class="stage__title">Legal, IP &amp; AI Governance</span>
         </div>
       </li>
-      <li class="stage" tabindex="0" style="--i: 5;">
+      <li class="stage" data-stage="6" role="button" tabindex="0" aria-pressed="false" style="--i: 5;">
         <span class="stage__dot" aria-hidden="true"></span>
         <div class="stage__content">
           <span class="stage__step">06</span>
           <span class="stage__title">Investor Pitch Design</span>
         </div>
       </li>
-      <li class="stage" tabindex="0" style="--i: 6;">
+      <li class="stage" data-stage="7" role="button" tabindex="0" aria-pressed="false" style="--i: 6;">
         <span class="stage__dot" aria-hidden="true"></span>
         <div class="stage__content">
           <span class="stage__step">07</span>
@@ -384,6 +919,517 @@
         </div>
       </li>
     </ol>
+
+    <section class="stage-panel" id="stage-panel" aria-live="polite"></section>
   </main>
+
+  <script>
+    (() => {
+      const STORAGE_KEY = 'rexeat.phase1.team.v1';
+
+      const BELBIN_OPTIONS = [
+        {
+          id: 'Thinking',
+          title: 'Thinking · Ideas & analysis',
+          desc: 'Pick this if you naturally question assumptions, research how things work, spot edge cases, or enjoy designing solutions and analyzing data.'
+        },
+        {
+          id: 'People',
+          title: 'People · Coordination & contacts',
+          desc: 'Pick this if you naturally keep people aligned, enjoy talking to external companies or users, resolve friction, or connect the team with outside opportunities.'
+        },
+        {
+          id: 'Action',
+          title: 'Action · Execution & quality',
+          desc: 'Pick this if you naturally push tasks to finish on time, turn rough ideas into concrete deliverables, check details, and hate leaving loose ends.'
+        }
+      ];
+
+      const AVAIL_PRESETS = [
+        '3–4 hrs/wk · Async',
+        '4–5 hrs/wk · Evenings',
+        '5+ hrs/wk · Flexible'
+      ];
+
+      const TEAM = [
+        { id: 'midas', name: 'Midas', role: 'Project Leader & Commercial' },
+        { id: 'ibai', name: 'Ibai', role: 'Research Coordinator' },
+        { id: 'bienvenido', name: 'Bienvenido', role: 'Product Coordinator' },
+        { id: 'khanuma', name: 'Khanuma', role: 'Operations Coordinator' }
+      ];
+
+      const STAGE_BRIEFS = {
+        2: {
+          eyebrow: 'Stage 02 · Upcoming',
+          title: 'Problem, Scope & Work Plan',
+          desc: 'Turn the idea into a clear, testable project task before building anything.',
+          bullets: [
+            'Define the exact target user, their problem, and real evidence (separate facts from assumptions).',
+            'Set measurable goals and explicit boundaries (what is In Scope vs. Out of Scope).',
+            'Break work into packages (Discovery, Solution Design, Test & Decide), milestones, and a risk register.'
+          ],
+          meta: 'Covers LO1 & LO3 · Pitch Questions: Q1, Q3, Q12'
+        },
+        3: {
+          eyebrow: 'Stage 03 · Upcoming',
+          title: 'Business Model & MVP',
+          desc: 'Prove that real customers care about the solution and would pay for it.',
+          bullets: [
+            'Define a focused value proposition and reachable first customer segment.',
+            'Build a lightweight MVP to test the riskiest assumption and document what changed after user feedback.',
+            'Size the market with cited sources, compare alternatives fairly, and pick one primary sales channel.'
+          ],
+          meta: 'Covers LO3 · Pitch Questions: Q4, Q5, Q6, Q7, Q8, Q9'
+        },
+        4: {
+          eyebrow: 'Stage 04 · Upcoming',
+          title: 'Financial Plan & Funding',
+          desc: 'Translate the business model into realistic numbers and a clear funding ask.',
+          bullets: [
+            'Separate fixed vs. variable costs, calculate unit contribution and break-even point.',
+            'Project revenue, cash flow, burn rate, and runway (including a conservative low-sales scenario).',
+            'Define the funding ask, investor type, and how funds map to concrete milestones.'
+          ],
+          meta: 'Covers LO3 · Pitch Questions: Q10, Q11'
+        },
+        5: {
+          eyebrow: 'Stage 05 · Upcoming',
+          title: 'Legal, IP & AI Governance',
+          desc: 'Protect what creates value and show responsible team & AI practices.',
+          bullets: [
+            'Map IP assets (code, brand, data, know-how) and choose protection (copyright, trademark, trade secret).',
+            'Define a basic founder agreement, key external contracts, and data privacy rules.',
+            'Set AI governance rules: approved tools, no confidential leaks, and mandatory human verification.'
+          ],
+          meta: 'Covers LO4 · Pitch Question: Q14'
+        },
+        6: {
+          eyebrow: 'Stage 06 · Upcoming',
+          title: 'Investor Pitch Design',
+          desc: 'Package the entire project into a persuasive 15-minute English pitch deck.',
+          bullets: [
+            'Tailor the story to a specific investor type and answer all 15 mandatory questions (Q1–Q15).',
+            'Assign a coherent speaking section to every team member with smooth handovers.',
+            'Prepare the live MVP demo plus an offline backup (screenshots/video) in case of technical issues.'
+          ],
+          meta: 'Covers LO2 & LO5 · Pitch Questions: Q1–Q15'
+        },
+        7: {
+          eyebrow: 'Stage 07 · Upcoming',
+          title: 'Rehearsals & Final Pitch',
+          desc: 'Polish delivery, hit the time limit, and close all course requirements.',
+          bullets: [
+            'Run 3 full rehearsals: story check, timed run (aiming for 13–14 min), and hard Q&A + demo-failure drills.',
+            'Deliver the Final Project Pitch in English in January 2027 (shared team grade).',
+            'Complete official exam registration in February 2027 so grades can be entered.'
+          ],
+          meta: 'Covers LO2 & LO5 · Jan 2027 Pitch & Feb 2027 Exam Registration'
+        }
+      };
+
+      const loadState = () => {
+        try {
+          return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+        } catch {
+          return {};
+        }
+      };
+
+      const saveState = (nextState) => {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(nextState));
+        } catch {
+          // Ignore storage quota or private mode errors
+        }
+      };
+
+      let state = loadState();
+      let activeStage = 1;
+      let selectedMemberId = null;
+      let copyTimer = null;
+
+      const stageItems = Array.from(document.querySelectorAll('.stage[data-stage]'));
+      const stagePanel = document.getElementById('stage-panel');
+
+      const buildMarkdownSummary = (member) => {
+        const d = state[member.id] || {};
+        const belbin = (d.belbin || '—').replace(/\|/g, '\\|');
+        const avail = (d.availability?.trim() || '—').replace(/\|/g, '\\|');
+        const notes = (d.notes?.trim() || '—').replace(/\|/g, '\\|');
+        return [
+          '| Member | Role | Belbin Focus | Weekly Availability | Notes / Extra Skills |',
+          '| --- | --- | --- | --- | --- |',
+          `| ${member.name} | ${member.role} | ${belbin} | ${avail} | ${notes} |`
+        ].join('\n');
+      };
+
+      const renderStageOne = () => {
+        const card = document.createElement('div');
+        card.className = 'stage-card';
+
+        const header = document.createElement('div');
+        header.className = 'stage-card__header';
+        header.innerHTML = `
+          <span class="stage-card__eyebrow">Stage 01 · Active</span>
+          <h2 class="stage-card__title">Team, Identity &amp; Organization</h2>
+          <p class="stage-card__desc">Everything already agreed for Team 3, plus your individual profile to complete below.</p>
+        `;
+
+        const blocks = document.createElement('div');
+        blocks.className = 'phase-blocks';
+
+        // Block 1: Project Identity & Team
+        const identityBlock = document.createElement('section');
+        identityBlock.className = 'info-block';
+        identityBlock.innerHTML = `
+          <div class="info-block__top">
+            <h3 class="info-block__title">1. Project Identity &amp; Team</h3>
+            <span class="status-badge status-badge--done">Done</span>
+          </div>
+          <div class="kv-grid">
+            <div class="kv-item">
+              <span class="kv-item__label">Company Name</span>
+              <span class="kv-item__value">Rexeat</span>
+            </div>
+            <div class="kv-item">
+              <span class="kv-item__label">Team</span>
+              <span class="kv-item__value">Team 3 · 4 Computer Engineers</span>
+            </div>
+            <div class="kv-item">
+              <span class="kv-item__label">Members</span>
+              <span class="kv-item__value">Midas, Ibai, Bienvenido, Khanuma</span>
+            </div>
+            <div class="kv-item">
+              <span class="kv-item__label">Target</span>
+              <span class="kv-item__value">Jan 2027 Investor Pitch (EN)</span>
+            </div>
+          </div>
+        `;
+
+        // Block 2: Coordination Roles
+        const rolesBlock = document.createElement('section');
+        rolesBlock.className = 'info-block';
+        rolesBlock.innerHTML = `
+          <div class="info-block__top">
+            <h3 class="info-block__title">2. Coordination Roles</h3>
+            <span class="status-badge status-badge--done">Done</span>
+          </div>
+          <p class="field-helper">These are <strong>coordination roles, not silos</strong> — everyone still contributes across the project, speaks in the English pitch, and shares one team grade.</p>
+          <div class="kv-grid">
+            <div class="kv-item">
+              <span class="kv-item__label">Project Leader</span>
+              <span class="kv-item__value">Midas</span>
+              <p class="kv-item__desc">Runs meetings, tracks deadlines, dependencies, and risks, and makes sure every deliverable has a clear owner.</p>
+            </div>
+            <div class="kv-item">
+              <span class="kv-item__label">Research Coordinator</span>
+              <span class="kv-item__value">Ibai</span>
+              <p class="kv-item__desc">Leads customer and company interviews, market sizing, and competitor analysis; separates real evidence from assumptions.</p>
+            </div>
+            <div class="kv-item">
+              <span class="kv-item__label">Product Coordinator</span>
+              <span class="kv-item__value">Bienvenido</span>
+              <p class="kv-item__desc">Defines the solution and MVP, organizes the prototype, runs user tests, and tracks what changes after feedback.</p>
+            </div>
+            <div class="kv-item">
+              <span class="kv-item__label">Operations Coordinator</span>
+              <span class="kv-item__value">Khanuma</span>
+              <p class="kv-item__desc">Organizes work packages, timelines, and delivery processes; leads legal, IP, GDPR, and AI governance readiness.</p>
+            </div>
+            <div class="kv-item">
+              <span class="kv-item__label">Commercial Coordinator</span>
+              <span class="kv-item__value">Midas</span>
+              <p class="kv-item__desc">Owns marketing, sales channels, pricing tests, financial projections (costs, break-even, cash flow), and the funding ask.</p>
+            </div>
+          </div>
+        `;
+
+        // Block 3: Individual Profile Form (Action needed)
+        const profileBlock = document.createElement('section');
+        profileBlock.className = 'info-block';
+        const profileTop = document.createElement('div');
+        profileTop.className = 'info-block__top';
+        profileTop.innerHTML = `
+          <h3 class="info-block__title">3. Team Skills, Work Style &amp; Availability</h3>
+          <span class="status-badge status-badge--action">Action needed</span>
+        `;
+
+        // Block 4: RACI Matrix (Auto-filled from roles)
+        const raciBlock = document.createElement('section');
+        raciBlock.className = 'info-block';
+        raciBlock.innerHTML = `
+          <div class="info-block__top">
+            <h3 class="info-block__title">4. RACI Matrix (1 Accountable per deliverable)</h3>
+            <span class="status-badge status-badge--done">Auto-filled</span>
+          </div>
+          <p class="field-helper">Pre-filled automatically from your 5 coordination roles. <strong>R</strong> Responsible · <strong>A</strong> Accountable (approves) · <strong>C</strong> Consulted · <strong>I</strong> Informed</p>
+          <div class="table-scroll">
+            <table class="raci-table">
+              <thead>
+                <tr>
+                  <th>Deliverable</th>
+                  <th>Midas</th>
+                  <th>Ibai</th>
+                  <th>Bienvenido</th>
+                  <th>Khanuma</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>Team Charter, Skills &amp; RACI</td><td><strong>A/R</strong></td><td>C</td><td>C</td><td>C</td></tr>
+                <tr><td>Problem Brief &amp; Market Research</td><td>C</td><td><strong>A/R</strong></td><td>C</td><td>I</td></tr>
+                <tr><td>MVP Prototype &amp; User Testing</td><td>C</td><td>C</td><td><strong>A/R</strong></td><td>I</td></tr>
+                <tr><td>Business Model &amp; Financial Plan</td><td><strong>A/R</strong></td><td>C</td><td>C</td><td>C</td></tr>
+                <tr><td>Operations, Risks, Legal/IP &amp; AI</td><td>C</td><td>I</td><td>C</td><td><strong>A/R</strong></td></tr>
+                <tr><td>Final Investor Pitch &amp; Rehearsals</td><td><strong>A/R</strong></td><td>R</td><td>R</td><td>R</td></tr>
+              </tbody>
+            </table>
+          </div>
+        `;
+
+        const flow = document.createElement('div');
+        flow.className = 'flow-steps';
+
+        // Step 1: Member selector
+        const step1 = document.createElement('div');
+        step1.className = 'step-block';
+        const step1Label = document.createElement('span');
+        step1Label.className = 'field-label';
+        step1Label.textContent = '1. Who are you?';
+        const step1Help = document.createElement('p');
+        step1Help.className = 'field-helper';
+        step1Help.textContent = 'Tap your name to open your personal card.';
+        const selector = document.createElement('div');
+        selector.className = 'member-selector';
+        selector.setAttribute('role', 'group');
+        selector.setAttribute('aria-label', 'Select team member');
+
+        // Step 2: Member form container
+        const formWrap = document.createElement('div');
+        formWrap.className = 'member-form-wrap';
+        formWrap.setAttribute('data-visible', selectedMemberId ? 'true' : 'false');
+        formWrap.setAttribute('aria-hidden', selectedMemberId ? 'false' : 'true');
+        const formInner = document.createElement('div');
+        formInner.className = 'member-form-wrap__inner';
+        formWrap.appendChild(formInner);
+
+        const renderMemberForm = (member) => {
+          formInner.innerHTML = '';
+          if (!member) {
+            formWrap.setAttribute('data-visible', 'false');
+            formWrap.setAttribute('aria-hidden', 'true');
+            return;
+          }
+
+          const mState = state[member.id] || { belbin: '', availability: '', notes: '' };
+          const mCard = document.createElement('article');
+          mCard.className = 'member-card';
+
+          // Work style (Belbin)
+          const belbinBlock = document.createElement('div');
+          belbinBlock.className = 'step-block';
+          const belbinLabel = document.createElement('span');
+          belbinLabel.className = 'field-label';
+          belbinLabel.textContent = '2. Pick your work style (Belbin)';
+          const belbinHelp = document.createElement('p');
+          belbinHelp.className = 'field-helper';
+          belbinHelp.textContent = 'Not a job title — this is your natural instinct when working in a team. It helps us spot if our team is missing someone who analyzes, connects, or pushes execution.';
+          const styleGroup = document.createElement('div');
+          styleGroup.className = 'style-group';
+          styleGroup.setAttribute('role', 'group');
+          styleGroup.setAttribute('aria-label', `${member.name} work style`);
+
+          BELBIN_OPTIONS.forEach((opt) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'style-pill';
+            btn.setAttribute('aria-pressed', String(mState.belbin === opt.id));
+            btn.innerHTML = `<span class="style-pill__title">${opt.title}</span><span class="style-pill__desc">${opt.desc}</span>`;
+            btn.addEventListener('click', () => {
+              const next = state[member.id]?.belbin === opt.id ? '' : opt.id;
+              state[member.id] = { ...mState, ...state[member.id], belbin: next };
+              saveState(state);
+              styleGroup.querySelectorAll('.style-pill').forEach((el, idx) => {
+                el.setAttribute('aria-pressed', String(BELBIN_OPTIONS[idx].id === next));
+              });
+            });
+            styleGroup.appendChild(btn);
+          });
+          belbinBlock.append(belbinLabel, belbinHelp, styleGroup);
+
+          // Weekly availability
+          const availBlock = document.createElement('div');
+          availBlock.className = 'step-block';
+          const availLabel = document.createElement('label');
+          availLabel.className = 'field-label';
+          availLabel.htmlFor = `avail-${member.id}`;
+          availLabel.textContent = 'Weekly Availability';
+          const availExplain = document.createElement('div');
+          availExplain.className = 'explain-box';
+          availExplain.innerHTML = `
+            <p><strong>Why we ask:</strong> This is <strong>not</strong> time-tracking or micromanagement. It is your real, honest capacity for Rexeat each week until our Jan 2027 pitch, required for a realistic work plan (LO1).</p>
+            <p><strong>What it implies:</strong> We will plan tasks and deadlines around what you put here. An honest <em>2–3 hrs/wk</em> is much better than promising <em>10 hrs/wk</em> and missing deadlines (the final grade is shared across all 4 of us). Also note if you prefer working <strong>async</strong> (chat/GitHub) or a specific day/time for a short weekly sync.</p>
+          `;
+
+          const presetRow = document.createElement('div');
+          presetRow.className = 'preset-row';
+          const availInput = document.createElement('input');
+          availInput.type = 'text';
+          availInput.id = `avail-${member.id}`;
+          availInput.className = 'field-input';
+          availInput.placeholder = 'e.g. 4 hrs/wk · Async';
+          availInput.value = mState.availability || '';
+
+          AVAIL_PRESETS.forEach((preset) => {
+            const chip = document.createElement('button');
+            chip.type = 'button';
+            chip.className = 'preset-chip';
+            chip.textContent = preset;
+            chip.addEventListener('click', () => {
+              availInput.value = preset;
+              state[member.id] = { ...mState, ...state[member.id], availability: preset };
+              saveState(state);
+            });
+            presetRow.appendChild(chip);
+          });
+
+          availInput.addEventListener('input', (e) => {
+            state[member.id] = { ...mState, ...state[member.id], availability: e.target.value };
+            saveState(state);
+          });
+          availBlock.append(availLabel, availExplain, presetRow, availInput);
+
+          // Notes / Extra skills
+          const notesBlock = document.createElement('div');
+          notesBlock.className = 'step-block';
+          const notesLabel = document.createElement('label');
+          notesLabel.className = 'field-label';
+          notesLabel.htmlFor = `notes-${member.id}`;
+          notesLabel.textContent = 'Extra Skills / Notes (Optional)';
+          const notesHelp = document.createElement('p');
+          notesHelp.className = 'field-helper';
+          notesHelp.textContent = 'e.g. Figma, Python, finance, presenting in English.';
+          const notesInput = document.createElement('input');
+          notesInput.type = 'text';
+          notesInput.id = `notes-${member.id}`;
+          notesInput.className = 'field-input';
+          notesInput.placeholder = 'Optional';
+          notesInput.value = mState.notes || '';
+          notesInput.addEventListener('input', (e) => {
+            state[member.id] = { ...mState, ...state[member.id], notes: e.target.value };
+            saveState(state);
+          });
+          notesBlock.append(notesLabel, notesHelp, notesInput);
+
+          // Step 3: Share button
+          const shareBar = document.createElement('div');
+          shareBar.className = 'share-bar';
+          const copyBtn = document.createElement('button');
+          copyBtn.type = 'button';
+          copyBtn.className = 'btn-primary';
+          copyBtn.textContent = '3. Copy my profile for team chat';
+          const saveHint = document.createElement('span');
+          saveHint.className = 'save-status';
+          saveHint.textContent = 'Saved automatically in this browser';
+
+          copyBtn.addEventListener('click', async () => {
+            const md = buildMarkdownSummary(member);
+            try {
+              await navigator.clipboard.writeText(md);
+              copyBtn.textContent = 'Copied! Paste in group chat';
+              copyBtn.setAttribute('data-copied', 'true');
+              clearTimeout(copyTimer);
+              copyTimer = setTimeout(() => {
+                copyBtn.textContent = '3. Copy my profile for team chat';
+                copyBtn.removeAttribute('data-copied');
+              }, 2400);
+            } catch {
+              copyBtn.textContent = 'Copy failed — try again';
+              clearTimeout(copyTimer);
+              copyTimer = setTimeout(() => {
+                copyBtn.textContent = '3. Copy my profile for team chat';
+              }, 2200);
+            }
+          });
+
+          shareBar.append(copyBtn, saveHint);
+          mCard.append(belbinBlock, availBlock, notesBlock, shareBar);
+          formInner.appendChild(mCard);
+          formWrap.setAttribute('data-visible', 'true');
+          formWrap.setAttribute('aria-hidden', 'false');
+        };
+
+        TEAM.forEach((member) => {
+          const pill = document.createElement('button');
+          pill.type = 'button';
+          pill.className = 'member-pill';
+          pill.setAttribute('aria-pressed', String(selectedMemberId === member.id));
+          pill.innerHTML = `<span class="member-pill__name">${member.name}</span><span class="member-pill__role">${member.role}</span>`;
+          pill.addEventListener('click', () => {
+            selectedMemberId = selectedMemberId === member.id ? null : member.id;
+            selector.querySelectorAll('.member-pill').forEach((el, idx) => {
+              el.setAttribute('aria-pressed', String(TEAM[idx].id === selectedMemberId));
+            });
+            renderMemberForm(TEAM.find((m) => m.id === selectedMemberId) || null);
+          });
+          selector.appendChild(pill);
+        });
+
+        step1.append(step1Label, step1Help, selector);
+        flow.append(step1, formWrap);
+        profileBlock.append(profileTop, flow);
+        blocks.append(identityBlock, rolesBlock, profileBlock, raciBlock);
+        card.append(header, blocks);
+
+        if (selectedMemberId) {
+          renderMemberForm(TEAM.find((m) => m.id === selectedMemberId) || null);
+        }
+
+        return card;
+      };
+
+      const renderStageBrief = (stageNum) => {
+        const data = STAGE_BRIEFS[stageNum];
+        const card = document.createElement('div');
+        card.className = 'stage-card';
+
+        const bulletsHtml = data.bullets.map((b) => `<li>${b}</li>`).join('');
+        card.innerHTML = `
+          <div class="stage-card__header" style="margin-bottom: 0;">
+            <span class="stage-card__eyebrow">${data.eyebrow}</span>
+            <h2 class="stage-card__title">${data.title}</h2>
+            <p class="stage-card__desc">${data.desc}</p>
+          </div>
+          <ul class="brief-list">${bulletsHtml}</ul>
+          <p class="brief-meta">${data.meta}</p>
+        `;
+        return card;
+      };
+
+      const selectStage = (stageNum) => {
+        activeStage = stageNum;
+        stageItems.forEach((el) => {
+          const isSelected = Number(el.dataset.stage) === stageNum;
+          el.classList.toggle('stage--selected', isSelected);
+          el.setAttribute('aria-pressed', String(isSelected));
+        });
+        stagePanel.innerHTML = '';
+        stagePanel.appendChild(stageNum === 1 ? renderStageOne() : renderStageBrief(stageNum));
+      };
+
+      stageItems.forEach((el) => {
+        const num = Number(el.dataset.stage);
+        el.addEventListener('click', () => selectStage(num));
+        el.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            selectStage(num);
+          }
+        });
+      });
+
+      // Open Stage 01 by default for zero-friction onboarding
+      selectStage(1);
+    })();
+  </script>
 </body>
 </html>
