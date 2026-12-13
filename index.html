@@ -1069,6 +1069,19 @@
 
     .gantt .arrow {
       stroke: var(--forest-muted);
+      stroke-width: 1.5;
+      opacity: 0.45;
+      transition: opacity 0.18s ease, stroke 0.18s ease, stroke-width 0.18s ease;
+    }
+
+    .gantt .arrow.arrow--dim {
+      opacity: 0.1;
+    }
+
+    .gantt .arrow.arrow--active {
+      stroke: var(--forest);
+      stroke-width: 2.25;
+      opacity: 1;
     }
 
     .gantt-popup {
@@ -1933,6 +1946,26 @@
       let ganttView = 'Week';
       const viewButtons = Array.from(document.querySelectorAll('.gantt-controls [data-view]'));
 
+      const getTaskDeps = (taskId) => {
+        const task = GANTT_TASKS.find((t) => t.id === taskId);
+        if (!task || !task.dependencies) return [];
+        const ids = Array.isArray(task.dependencies)
+          ? task.dependencies
+          : String(task.dependencies).split(',').map((s) => s.trim()).filter(Boolean);
+        return ids.map((id) => GANTT_TASKS.find((t) => t.id === id)?.name || id);
+      };
+
+      const getTaskUnlocks = (taskId) =>
+        GANTT_TASKS
+          .filter((t) => {
+            if (!t.dependencies) return false;
+            const ids = Array.isArray(t.dependencies)
+              ? t.dependencies
+              : String(t.dependencies).split(',').map((s) => s.trim());
+            return ids.includes(taskId);
+          })
+          .map((t) => t.name);
+
       const renderGantt = () => {
         if (typeof Gantt === 'undefined') return;
         const tasks = GANTT_TASKS.map((t) => {
@@ -1949,14 +1982,66 @@
           bar_height: 30,
           padding: 22,
           column_width: ganttView === 'Day' ? 44 : 130,
-          custom_popup_html: (task) => `
-            <div class="gantt-popup">
-              <h4 class="gantt-popup__title">${task.name}</h4>
-              <p class="gantt-popup__dates">${task.start} → ${task.end}</p>
-              <p class="gantt-popup__row"><strong>Purpose:</strong> ${task.purpose}</p>
-              <p class="gantt-popup__row"><strong>What to do:</strong> ${task.action}</p>
-            </div>
-          `
+          custom_popup_html: (task) => {
+            const blockedBy = getTaskDeps(task.id);
+            const unlocks = getTaskUnlocks(task.id);
+            return `
+              <div class="gantt-popup">
+                <h4 class="gantt-popup__title">${task.name}</h4>
+                <p class="gantt-popup__dates">${task.start} → ${task.end}</p>
+                <p class="gantt-popup__row"><strong>Purpose:</strong> ${task.purpose}</p>
+                <p class="gantt-popup__row"><strong>What to do:</strong> ${task.action}</p>
+                <p class="gantt-popup__row"><strong>Blocked by:</strong> ${blockedBy.length ? blockedBy.join(', ') : 'None — ready anytime'}</p>
+                <p class="gantt-popup__row"><strong>Unlocks:</strong> ${unlocks.length ? unlocks.join(', ') : 'Final milestone'}</p>
+              </div>
+            `;
+          }
+        });
+
+        // Inject crisp SVG arrowheads
+        const ns = 'http://www.w3.org/2000/svg';
+        const defs = document.createElementNS(ns, 'defs');
+        const makeMarker = (id, color) => {
+          const marker = document.createElementNS(ns, 'marker');
+          marker.setAttribute('id', id);
+          marker.setAttribute('viewBox', '0 0 10 10');
+          marker.setAttribute('refX', '8');
+          marker.setAttribute('refY', '5');
+          marker.setAttribute('markerWidth', '6');
+          marker.setAttribute('markerHeight', '6');
+          marker.setAttribute('orient', 'auto-start-reverse');
+          const path = document.createElementNS(ns, 'path');
+          path.setAttribute('d', 'M 0 1.5 L 9 5 L 0 8.5 z');
+          path.setAttribute('fill', color);
+          marker.appendChild(path);
+          return marker;
+        };
+        defs.append(makeMarker('gantt-arrowhead', '#4a6357'), makeMarker('gantt-arrowhead-active', '#1e4d38'));
+        svg.prepend(defs);
+
+        const arrowPaths = Array.from(svg.querySelectorAll('.arrow path[data-from], path.arrow[data-from]'));
+        arrowPaths.forEach((p) => {
+          p.classList.add('arrow');
+          p.setAttribute('marker-end', 'url(#gantt-arrowhead)');
+        });
+
+        // Hovering a bar highlights its incoming/outgoing dependency arrows
+        svg.querySelectorAll('.bar-wrapper[data-id]').forEach((wrapper) => {
+          const id = wrapper.getAttribute('data-id');
+          wrapper.addEventListener('mouseenter', () => {
+            arrowPaths.forEach((p) => {
+              const isRelated = p.getAttribute('data-from') === id || p.getAttribute('data-to') === id;
+              p.classList.toggle('arrow--active', isRelated);
+              p.classList.toggle('arrow--dim', !isRelated);
+              p.setAttribute('marker-end', isRelated ? 'url(#gantt-arrowhead-active)' : 'url(#gantt-arrowhead)');
+            });
+          });
+          wrapper.addEventListener('mouseleave', () => {
+            arrowPaths.forEach((p) => {
+              p.classList.remove('arrow--active', 'arrow--dim');
+              p.setAttribute('marker-end', 'url(#gantt-arrowhead)');
+            });
+          });
         });
 
         // Ensure generous 32px horizontal breathing room inside bars; move to right if tight
