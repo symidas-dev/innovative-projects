@@ -1056,8 +1056,13 @@
       font-size: 11px;
     }
 
-    .gantt .bar-wrapper.task--you .bar-label,
-    .gantt .bar-label.big {
+    .gantt .bar-wrapper.task--you:not(.task--anytime) .bar-label:not(.big) {
+      fill: #ffffff;
+    }
+
+    .gantt .bar-wrapper.task--you .bar-label.big,
+    .gantt .bar-label.big,
+    .gantt .bar-wrapper.task--anytime .bar-label {
       fill: var(--forest);
     }
 
