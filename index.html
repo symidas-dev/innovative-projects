@@ -1039,6 +1039,17 @@
       fill: #133325;
     }
 
+    .gantt .bar-wrapper.task--anytime .bar {
+      fill: var(--tint);
+      stroke: var(--forest);
+      stroke-width: 1.5;
+      stroke-dasharray: 4 3;
+    }
+
+    .gantt .bar-wrapper.task--anytime.task--you .bar {
+      fill: #dcebe3;
+    }
+
     .gantt .bar-label {
       fill: var(--forest);
       font-weight: 600;
@@ -1126,7 +1137,7 @@
       <div class="info-block__top">
         <div>
           <h2 class="info-block__title" id="gantt-heading">Work Schedule (Dec 13, 2026 → Jan 20, 2027)</h2>
-          <p class="field-helper">Arrows only mark true blockers — everything else runs in parallel. Pick your name above to highlight your tasks.</p>
+          <p class="field-helper">Arrows only mark true blockers — everything else runs in parallel. <strong>Solid bars</strong> = phased deliverables · <strong>Dashed bars</strong> = Anytime tasks (zero blockers, do whenever you have spare time).</p>
         </div>
         <div class="gantt-controls" role="group" aria-label="Gantt view mode">
           <button type="button" class="preset-chip" data-view="Day" aria-pressed="false">Day</button>
@@ -1808,7 +1819,11 @@
         { id: 'p4-finance', name: 'Phase 4 · Financial Plan & Ask (Midas)', start: '2027-01-04', end: '2027-01-09', progress: 0, dependencies: 'p3-gtm', ownerId: 'midas' },
         { id: 'p6-pitch', name: 'Phase 6 · Investor Pitch Deck Q1–Q15 (All)', start: '2027-01-10', end: '2027-01-14', progress: 0, dependencies: 'p3-tests, p4-finance, p5-legal', ownerId: 'all' },
         { id: 'p7-rehearsals', name: 'Phase 7 · 3 Full Rehearsals & Q&A (All)', start: '2027-01-15', end: '2027-01-19', progress: 0, dependencies: 'p6-pitch', ownerId: 'all' },
-        { id: 'p7-final', name: 'Final Project Pitch · Jan 20 (All)', start: '2027-01-20', end: '2027-01-20', progress: 0, dependencies: 'p7-rehearsals', ownerId: 'all' }
+        { id: 'p7-final', name: 'Final Project Pitch · Jan 20 (All)', start: '2027-01-20', end: '2027-01-20', progress: 0, dependencies: 'p7-rehearsals', ownerId: 'all' },
+        { id: 'any-locals', name: 'Anytime · Ask Locals & Informal Interviews (All)', start: '2026-12-13', end: '2027-01-09', progress: 0, ownerId: 'all', anytime: true },
+        { id: 'any-sources', name: 'Anytime · Log Market Sources & Competitors (Ibai + All)', start: '2026-12-13', end: '2027-01-09', progress: 0, ownerId: 'ibai', anytime: true },
+        { id: 'any-mentors', name: 'Anytime · Consult Algebra / ZICER Mentors (Khanuma + Midas)', start: '2026-12-13', end: '2027-01-09', progress: 0, ownerId: 'khanuma', anytime: true },
+        { id: 'any-qa', name: 'Anytime · Collect Tough Q&A & English Pitch Notes (All)', start: '2026-12-13', end: '2027-01-14', progress: 0, ownerId: 'all', anytime: true }
       ];
 
       let ganttView = 'Week';
@@ -1816,10 +1831,12 @@
 
       const renderGantt = () => {
         if (typeof Gantt === 'undefined') return;
-        const tasks = GANTT_TASKS.map((t) => ({
-          ...t,
-          custom_class: isUserMatch(t.ownerId) ? 'task--you' : ''
-        }));
+        const tasks = GANTT_TASKS.map((t) => {
+          const classes = [];
+          if (t.anytime) classes.push('task--anytime');
+          if (isUserMatch(t.ownerId)) classes.push('task--you');
+          return { ...t, custom_class: classes.join(' ') };
+        });
         const svg = document.getElementById('gantt-chart');
         svg.innerHTML = '';
         new Gantt('#gantt-chart', tasks, {
