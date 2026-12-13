@@ -1000,6 +1000,7 @@
     .gantt-wrap {
       width: 100%;
       overflow-x: auto;
+      padding: 0.75rem;
       border: 1px solid var(--track);
       border-radius: 10px;
       background-color: var(--bg);
@@ -1074,8 +1075,8 @@
       background-color: var(--bg);
       border: 1px solid var(--track);
       border-radius: 10px;
-      padding: 0.75rem 0.9rem;
-      width: 280px;
+      padding: 0.9rem 1.05rem;
+      width: 290px;
       box-shadow: 0 8px 24px oklch(0 0 0 / 0.12);
       color: var(--forest);
       font-size: 0.75rem;
@@ -1945,8 +1946,9 @@
         new Gantt('#gantt-chart', tasks, {
           view_mode: ganttView,
           date_format: 'YYYY-MM-DD',
-          bar_height: 24,
-          padding: 16,
+          bar_height: 30,
+          padding: 22,
+          column_width: ganttView === 'Day' ? 44 : 130,
           custom_popup_html: (task) => `
             <div class="gantt-popup">
               <h4 class="gantt-popup__title">${task.name}</h4>
@@ -1956,6 +1958,29 @@
             </div>
           `
         });
+
+        // Ensure generous 32px horizontal breathing room inside bars; move to right if tight
+        let maxRight = Number(svg.getAttribute('width')) || 0;
+        svg.querySelectorAll('.bar-wrapper').forEach((wrapper) => {
+          const bar = wrapper.querySelector('.bar');
+          const label = wrapper.querySelector('.bar-label');
+          if (!bar || !label) return;
+          const barBox = bar.getBBox();
+          const labelBox = label.getBBox();
+          if (labelBox.width + 32 > barBox.width) {
+            label.classList.add('big');
+            label.setAttribute('x', String(barBox.x + barBox.width + 12));
+            label.setAttribute('text-anchor', 'start');
+            maxRight = Math.max(maxRight, barBox.x + barBox.width + 12 + labelBox.width + 24);
+          } else {
+            label.classList.remove('big');
+            label.setAttribute('x', String(barBox.x + barBox.width / 2));
+            label.setAttribute('text-anchor', 'middle');
+          }
+        });
+        if (maxRight > (Number(svg.getAttribute('width')) || 0)) {
+          svg.setAttribute('width', String(Math.ceil(maxRight)));
+        }
       };
 
       viewButtons.forEach((btn) => {
