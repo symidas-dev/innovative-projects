@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rexeat — Roadmap</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --forest: #1e4d38;
+      --forest-muted: #4a6357;
+      --mint: #8bc9a8;
+      --tint: #eef7f2;
+      --track: #dcebe3;
+      --shadow-glow: 0 0 0 6px rgba(139, 201, 168, 0.28);
+      --focus-ring: 0 0 0 3px #ffffff, 0 0 0 5px #1e4d38;
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background-color: var(--bg);
+      color: var(--forest);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100dvh;
+      padding: clamp(2rem, 5vw, 4rem) clamp(1.25rem, 4vw, 3rem);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.625rem;
+      margin-bottom: clamp(2.5rem, 6vh, 4.5rem);
+      opacity: 1;
+    }
+
+    .brand__logo {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .brand__name {
+      font-size: 0.9375rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--forest);
+    }
+
+    main {
+      width: 100%;
+      max-width: 1120px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .timeline {
+      position: relative;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      width: 100%;
+    }
+
+    /* Desktop horizontal layout */
+    @media (min-width: 900px) {
+      .timeline {
+        display: grid;
+        grid-template-columns: repeat(7, minmax(0, 1fr));
+        gap: 0.75rem;
+        padding-top: 0.5rem;
+      }
+
+      /* Base track */
+      .timeline::before,
+      .timeline::after {
+        content: "";
+        position: absolute;
+        top: calc(0.5rem + 13px);
+        left: calc(100% / 14);
+        right: calc(100% / 14);
+        height: 2px;
+        border-radius: 999px;
+      }
+
+      .timeline::before {
+        background-color: var(--track);
+      }
+
+      .timeline::after {
+        background: linear-gradient(90deg, var(--forest) 0%, var(--mint) 100%);
+        transform-origin: left center;
+        transform: scaleX(1);
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        .timeline::after {
+          transform: scaleX(0);
+          animation: draw-x 0.9s var(--ease-out-expo) 0.1s forwards;
+        }
+      }
+    }
+
+    /* Mobile vertical layout */
+    @media (max-width: 899px) {
+      .timeline {
+        max-width: 420px;
+        display: flex;
+        flex-direction: column;
+        gap: 1.75rem;
+        padding-left: 0.25rem;
+      }
+
+      .timeline::before,
+      .timeline::after {
+        content: "";
+        position: absolute;
+        left: calc(0.25rem + 13px);
+        top: 14px;
+        bottom: 14px;
+        width: 2px;
+        border-radius: 999px;
+      }
+
+      .timeline::before {
+        background-color: var(--track);
+      }
+
+      .timeline::after {
+        background: linear-gradient(180deg, var(--forest) 0%, var(--mint) 100%);
+        transform-origin: top center;
+        transform: scaleY(1);
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        .timeline::after {
+          transform: scaleY(0);
+          animation: draw-y 0.9s var(--ease-out-expo) 0.1s forwards;
+        }
+      }
+    }
+
+    .stage {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 0.875rem;
+      border-radius: 12px;
+      padding: 0.25rem;
+      outline: none;
+      cursor: default;
+      opacity: 1;
+      transform: none;
+    }
+
+    @media (max-width: 899px) {
+      .stage {
+        flex-direction: row;
+        align-items: flex-start;
+        text-align: left;
+        gap: 1rem;
+        padding: 0.25rem 0.5rem 0.25rem 0;
+      }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .stage {
+        opacity: 0;
+        transform: translateY(10px);
+        animation: reveal-stage 0.55s var(--ease-out-expo) forwards;
+        animation-delay: calc(0.18s + var(--i, 0) * 0.08s);
+      }
+
+      @media (max-width: 899px) {
+        .stage {
+          transform: translateX(-8px);
+        }
+      }
+    }
+
+    .stage__dot {
+      position: relative;
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background-color: var(--bg);
+      border: 2px solid var(--mint);
+      display: grid;
+      place-items: center;
+      transition:
+        border-color 0.25s ease,
+        background-color 0.25s ease,
+        box-shadow 0.25s ease,
+        transform 0.25s var(--ease-out-expo);
+    }
+
+    .stage__dot::after {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--mint);
+      transition:
+        background-color 0.25s ease,
+        transform 0.25s var(--ease-out-expo);
+    }
+
+    /* Current / in-progress stage */
+    .stage--current .stage__dot {
+      background-color: var(--forest);
+      border-color: var(--forest);
+      box-shadow: var(--shadow-glow);
+    }
+
+    .stage--current .stage__dot::after {
+      background-color: var(--bg);
+      transform: scale(1.1);
+    }
+
+    /* Hover & keyboard focus */
+    .stage:hover .stage__dot,
+    .stage:focus-visible .stage__dot {
+      border-color: var(--forest);
+      box-shadow: var(--shadow-glow);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .stage:hover .stage__dot,
+      .stage:focus-visible .stage__dot {
+        transform: scale(1.14);
+      }
+    }
+
+    .stage:hover .stage__dot::after,
+    .stage:focus-visible .stage__dot::after {
+      background-color: var(--forest);
+    }
+
+    .stage--current:hover .stage__dot::after,
+    .stage--current:focus-visible .stage__dot::after {
+      background-color: var(--bg);
+    }
+
+    .stage:focus-visible .stage__dot {
+      box-shadow: var(--focus-ring);
+    }
+
+    .stage__content {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .stage__step {
+      font-size: 0.6875rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--forest-muted);
+    }
+
+    .stage--current .stage__step {
+      color: var(--forest);
+    }
+
+    .stage__title {
+      font-size: 0.875rem;
+      font-weight: 500;
+      line-height: 1.35;
+      color: var(--forest-muted);
+      transition: color 0.2s ease;
+    }
+
+    .stage--current .stage__title,
+    .stage:hover .stage__title,
+    .stage:focus-visible .stage__title {
+      color: var(--forest);
+    }
+
+    .stage--current .stage__title {
+      font-weight: 600;
+    }
+
+    @keyframes draw-x {
+      to {
+        transform: scaleX(1);
+      }
+    }
+
+    @keyframes draw-y {
+      to {
+        transform: scaleY(1);
+      }
+    }
+
+    @keyframes reveal-stage {
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="brand">
+    <img class="brand__logo" src="./assets/rexeat-logo.jpg" alt="Rexeat" width="28" height="28">
+    <span class="brand__name">Rexeat</span>
+  </header>
+
+  <main>
+    <ol class="timeline" aria-label="Cronología del proyecto Rexeat">
+      <li class="stage stage--current" tabindex="0" aria-current="step" style="--i: 0;">
+        <span class="stage__dot" aria-hidden="true"></span>
+        <div class="stage__content">
+          <span class="stage__step">01 · En curso</span>
+          <span class="stage__title">Equipo, Identidad y Organización</span>
+        </div>
+      </li>
+      <li class="stage" tabindex="0" style="--i: 1;">
+        <span class="stage__dot" aria-hidden="true"></span>
+        <div class="stage__content">
+          <span class="stage__step">02</span>
+          <span class="stage__title">Problema, Alcance y Plan</span>
+        </div>
+      </li>
+      <li class="stage" tabindex="0" style="--i: 2;">
+        <span class="stage__dot" aria-hidden="true"></span>
+        <div class="stage__content">
+          <span class="stage__step">03</span>
+          <span class="stage__title">Modelo de Negocio y MVP</span>
+        </div>
+      </li>
+      <li class="stage" tabindex="0" style="--i: 3;">
+        <span class="stage__dot" aria-hidden="true"></span>
+        <div class="stage__content">
+          <span class="stage__step">04</span>
+          <span class="stage__title">Plan Financiero y Financiación</span>
+        </div>
+      </li>
+      <li class="stage" tabindex="0" style="--i: 4;">
+        <span class="stage__dot" aria-hidden="true"></span>
+        <div class="stage__content">
+          <span class="stage__step">05</span>
+          <span class="stage__title">Legal, IP y Gobernanza de IA</span>
+        </div>
+      </li>
+      <li class="stage" tabindex="0" style="--i: 5;">
+        <span class="stage__dot" aria-hidden="true"></span>
+        <div class="stage__content">
+          <span class="stage__step">06</span>
+          <span class="stage__title">Diseño del Investor Pitch</span>
+        </div>
+      </li>
+      <li class="stage" tabindex="0" style="--i: 6;">
+        <span class="stage__dot" aria-hidden="true"></span>
+        <div class="stage__content">
+          <span class="stage__step">07</span>
+          <span class="stage__title">Ensayos y Pitch Final</span>
+        </div>
+      </li>
+    </ol>
+  </main>
+</body>
+</html>
