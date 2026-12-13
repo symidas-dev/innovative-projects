@@ -392,6 +392,11 @@
       gap: 1rem;
     }
 
+    .stage-panel:empty {
+      display: none;
+      margin-top: 0;
+    }
+
     /* Soft-green Stage Overview block */
     .stage-overview {
       background-color: var(--tint);
@@ -1064,7 +1069,7 @@
 
   <main>
     <ol class="timeline" aria-label="Rexeat project timeline">
-      <li class="stage stage--current stage--selected" data-stage="1" role="button" tabindex="0" aria-current="step" aria-pressed="true" style="--i: 0;">
+      <li class="stage stage--current" data-stage="1" role="button" tabindex="0" aria-current="step" aria-pressed="false" style="--i: 0;">
         <span class="stage__dot" aria-hidden="true"></span>
         <div class="stage__content">
           <span class="stage__step">01 · Active</span>
@@ -1289,7 +1294,7 @@
       };
 
       let state = loadState();
-      let activeStage = 1;
+      let activeStage = null;
       let selectedMemberId = loadActiveUser();
       let copyTimer = null;
 
@@ -1320,7 +1325,7 @@
             selectedMemberId = selectedMemberId === member.id ? null : member.id;
             saveActiveUser(selectedMemberId);
             renderUserBar();
-            selectStage(activeStage);
+            if (activeStage !== null) selectStage(activeStage);
           });
           userBar.appendChild(btn);
         });
@@ -1759,31 +1764,36 @@
         return frag;
       };
 
-      const selectStage = (stageNum) => {
-        activeStage = stageNum;
+      const selectStage = (stageNum, { toggle = false } = {}) => {
+        if (toggle && activeStage === stageNum) {
+          activeStage = null;
+        } else {
+          activeStage = stageNum;
+        }
         stageItems.forEach((el) => {
-          const isSelected = Number(el.dataset.stage) === stageNum;
+          const isSelected = activeStage !== null && Number(el.dataset.stage) === activeStage;
           el.classList.toggle('stage--selected', isSelected);
           el.setAttribute('aria-pressed', String(isSelected));
         });
         stagePanel.innerHTML = '';
-        stagePanel.appendChild(stageNum === 1 ? renderStageOne() : renderStageBrief(stageNum));
+        if (activeStage !== null) {
+          stagePanel.appendChild(activeStage === 1 ? renderStageOne() : renderStageBrief(activeStage));
+        }
       };
 
       stageItems.forEach((el) => {
         const num = Number(el.dataset.stage);
-        el.addEventListener('click', () => selectStage(num));
+        el.addEventListener('click', () => selectStage(num, { toggle: true }));
         el.addEventListener('keydown', (e) => {
           if (e.key === 'Enter' || e.key === ' ') {
             e.preventDefault();
-            selectStage(num);
+            selectStage(num, { toggle: true });
           }
         });
       });
 
-      // Initialize global user bar & open Stage 01 by default
+      // Initialize global user bar (all stages collapsed by default)
       renderUserBar();
-      selectStage(1);
 
       // Gantt Work Schedule (only true blockers have dependencies)
       const GANTT_TASKS = [
