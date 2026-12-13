@@ -85,6 +85,60 @@
       max-width: 540px;
     }
 
+    /* Global user selector */
+    .user-bar {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      margin-top: 0.5rem;
+      padding: 0.35rem 0.6rem;
+      background-color: var(--tint);
+      border: 1px solid var(--track);
+      border-radius: 999px;
+    }
+
+    .user-bar__label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--forest-muted);
+      padding-left: 0.35rem;
+    }
+
+    .user-chip {
+      appearance: none;
+      -webkit-tap-highlight-color: transparent;
+      border: 1px solid transparent;
+      background-color: transparent;
+      color: var(--forest);
+      font-family: inherit;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+    }
+
+    @media (hover: hover) {
+      .user-chip:hover {
+        background-color: var(--bg);
+        border-color: var(--mint);
+      }
+    }
+
+    .user-chip[aria-pressed="true"] {
+      background-color: var(--forest);
+      color: var(--bg);
+      border-color: var(--forest);
+    }
+
+    .user-chip:focus-visible {
+      outline: none;
+      box-shadow: var(--focus-ring);
+    }
+
     main {
       width: 100%;
       max-width: 1120px;
@@ -327,21 +381,69 @@
       font-weight: 600;
     }
 
-    /* Stage detail panel */
+    /* Stage detail panel — vertical flex stack of independent blocks */
     .stage-panel {
       width: 100%;
       max-width: 780px;
       margin-top: clamp(1.5rem, 3.5vh, 2.25rem);
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
     }
 
-    .stage-card {
+    /* Soft-green Stage Overview block */
+    .stage-overview {
       background-color: var(--tint);
       border: 1px solid var(--track);
       border-radius: 16px;
-      padding: clamp(1.25rem, 3vw, 1.75rem);
+      padding: clamp(1.25rem, 3vw, 1.65rem);
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
       box-shadow:
         0 1px 2px oklch(0 0 0 / 0.04),
         0 8px 24px oklch(0 0 0 / 0.04);
+    }
+
+    .overview-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.25rem;
+      padding-top: 0.65rem;
+      border-top: 1px solid var(--track);
+      font-size: 0.75rem;
+      color: var(--forest-muted);
+    }
+
+    .overview-meta__group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .overview-meta__label {
+      font-weight: 600;
+      color: var(--forest);
+    }
+
+    .owner-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      font-size: 0.6875rem;
+      font-weight: 600;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      background-color: var(--bg);
+      color: var(--forest);
+      border: 1px solid var(--track);
+    }
+
+    .owner-badge--you {
+      background-color: var(--forest);
+      color: var(--bg);
+      border-color: var(--forest);
     }
 
     .stage-card__header {
@@ -693,11 +795,25 @@
     .info-block {
       background-color: var(--bg);
       border: 1px solid var(--track);
-      border-radius: 12px;
-      padding: 1.125rem;
+      border-radius: 14px;
+      padding: clamp(1.1rem, 2.5vw, 1.35rem);
       display: flex;
       flex-direction: column;
       gap: 0.75rem;
+      box-shadow:
+        0 1px 2px oklch(0 0 0 / 0.03),
+        0 4px 14px oklch(0 0 0 / 0.03);
+    }
+
+    .info-block--you {
+      border-color: var(--mint);
+    }
+
+    .info-block__badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.4rem;
     }
 
     .info-block__top {
@@ -870,7 +986,10 @@
       <img class="brand__logo" src="./assets/rexeat-logo.jpg" alt="Rexeat" width="28" height="28">
       <span class="brand__name">Rexeat · Team 3</span>
     </div>
-    <p class="brand__subtitle">Innovative Project 2 roadmap to our Jan 2027 Investor Pitch. Complete the active stage below.</p>
+    <p class="brand__subtitle">Innovative Project 2 roadmap to our Jan 2027 Investor Pitch. Pick your name to highlight your tasks.</p>
+    <div class="user-bar" id="user-bar" role="group" aria-label="Viewing as team member">
+      <span class="user-bar__label">Viewing as:</span>
+    </div>
   </header>
 
   <main>
@@ -932,6 +1051,7 @@
   <script>
     (() => {
       const STORAGE_KEY = 'rexeat.phase1.team.v1';
+      const ACTIVE_USER_KEY = 'rexeat.activeUser.v1';
 
       const BELBIN_OPTIONS = [
         {
@@ -976,68 +1096,74 @@
         2: {
           eyebrow: 'Stage 02 · Upcoming',
           title: 'Problem, Scope & Work Plan',
-          desc: 'Turn the idea into a clear, testable project task before building anything.',
-          bullets: [
-            'Define the exact target user, their problem, and real evidence (separate facts from assumptions).',
-            'Set measurable goals and explicit boundaries (what is In Scope vs. Out of Scope).',
-            'Break work into packages (Discovery, Solution Design, Test & Decide), milestones, and a risk register.'
-          ],
-          meta: 'Covers LO1 & LO3 · Pitch Questions: Q1, Q3, Q12'
+          desc: 'Turn the idea into a clear, testable project task before building anything. Agree on who experiences the problem, what evidence proves it, and what is strictly in or out of scope.',
+          leads: [{ id: 'ibai', label: 'Ibai (Research)' }, { id: 'khanuma', label: 'Khanuma (Operations)' }],
+          meta: 'Covers LO1 & LO3 · Pitch Questions: Q1, Q3, Q12',
+          steps: [
+            { title: '1. Define User, Problem & Evidence', ownerId: 'ibai', ownerLabel: 'Lead: Ibai', desc: 'Identify the exact target user, their pain point, and real evidence (interviews, observations, sources) separated from assumptions.' },
+            { title: '2. Set Measurable Goal & Scope', ownerId: 'all', ownerLabel: 'All 4 members', desc: 'Agree on success criteria and explicit boundaries: what is In Scope vs. Out of Scope for Rexeat.' },
+            { title: '3. Build WBS, Milestones & Risk Register', ownerId: 'khanuma', ownerLabel: 'Lead: Khanuma', desc: 'Break work into Discovery, Solution Design, and Test & Decide packages with dates, dependencies, and early risk signals.' }
+          ]
         },
         3: {
           eyebrow: 'Stage 03 · Upcoming',
           title: 'Business Model & MVP',
-          desc: 'Prove that real customers care about the solution and would pay for it.',
-          bullets: [
-            'Define a focused value proposition and reachable first customer segment.',
-            'Build a lightweight MVP to test the riskiest assumption and document what changed after user feedback.',
-            'Size the market with cited sources, compare alternatives fairly, and pick one primary sales channel.'
-          ],
-          meta: 'Covers LO3 · Pitch Questions: Q4, Q5, Q6, Q7, Q8, Q9'
+          desc: 'Prove that real customers care about the solution and would pay for it. Build the smallest useful MVP to test your riskiest assumption and document what changed after feedback.',
+          leads: [{ id: 'bienvenido', label: 'Bienvenido (Product)' }, { id: 'ibai', label: 'Ibai (Research)' }, { id: 'midas', label: 'Midas (Commercial)' }],
+          meta: 'Covers LO3 · Pitch Questions: Q4, Q5, Q6, Q7, Q8, Q9',
+          steps: [
+            { title: '1. Value Proposition & First Segment', ownerId: 'midas', ownerLabel: 'Lead: Midas', desc: 'Formulate a focused customer promise and choose one reachable first segment (not "everyone").' },
+            { title: '2. Build MVP & Run User Tests', ownerId: 'bienvenido', ownerLabel: 'Lead: Bienvenido', desc: 'Create a lightweight prototype/demo, test it with real users or companies, and log what changed.' },
+            { title: '3. Market Sizing & Competitor Comparison', ownerId: 'ibai', ownerLabel: 'Lead: Ibai', desc: 'Estimate market size with cited sources and compare direct competitors, substitutes, and doing nothing.' }
+          ]
         },
         4: {
           eyebrow: 'Stage 04 · Upcoming',
           title: 'Financial Plan & Funding',
-          desc: 'Translate the business model into realistic numbers and a clear funding ask.',
-          bullets: [
-            'Separate fixed vs. variable costs, calculate unit contribution and break-even point.',
-            'Project revenue, cash flow, burn rate, and runway (including a conservative low-sales scenario).',
-            'Define the funding ask, investor type, and how funds map to concrete milestones.'
-          ],
-          meta: 'Covers LO3 · Pitch Questions: Q10, Q11'
+          desc: 'Translate the business model into realistic numbers, survival metrics (cash flow and runway), and a clear funding ask tied to concrete milestones.',
+          leads: [{ id: 'midas', label: 'Midas (Commercial)' }],
+          meta: 'Covers LO3 · Pitch Questions: Q10, Q11',
+          steps: [
+            { title: '1. Costs, Pricing & Break-Even', ownerId: 'midas', ownerLabel: 'Lead: Midas', desc: 'Separate fixed vs. variable costs, calculate unit contribution, and find the break-even sales volume.' },
+            { title: '2. Cash Flow, Runway & Conservative Scenario', ownerId: 'midas', ownerLabel: 'Lead: Midas', desc: 'Project operating/investing/financing cash flow, monthly burn rate, runway, and a low-sales stress test.' },
+            { title: '3. Define the Funding Ask', ownerId: 'midas', ownerLabel: 'Lead: Midas', desc: 'Choose investor type, total amount needed, and exact use of funds linked to validation milestones.' }
+          ]
         },
         5: {
           eyebrow: 'Stage 05 · Upcoming',
           title: 'Legal, IP & AI Governance',
-          desc: 'Protect what creates value and show responsible team & AI practices.',
-          bullets: [
-            'Map IP assets (code, brand, data, know-how) and choose protection (copyright, trademark, trade secret).',
-            'Define a basic founder agreement, key external contracts, and data privacy rules.',
-            'Set AI governance rules: approved tools, no confidential leaks, and mandatory human verification.'
-          ],
-          meta: 'Covers LO4 · Pitch Question: Q14'
+          desc: 'Protect the assets that make Rexeat valuable, clarify team ownership, and establish responsible data and generative AI rules.',
+          leads: [{ id: 'khanuma', label: 'Khanuma (Operations)' }],
+          meta: 'Covers LO4 · Pitch Question: Q14',
+          steps: [
+            { title: '1. IP Asset Map & Protection', ownerId: 'khanuma', ownerLabel: 'Lead: Khanuma', desc: 'Identify code, brand, data, and know-how; match each to copyright, trademark, trade secret, or licensing.' },
+            { title: '2. Founder Agreement & Contracts', ownerId: 'khanuma', ownerLabel: 'Lead: Khanuma', desc: 'Define roles, equity/decision rights, exit terms, and key customer/partner contract terms.' },
+            { title: '3. Data Privacy & AI Governance', ownerId: 'khanuma', ownerLabel: 'Lead: Khanuma', desc: 'Set permitted data sources, approved AI tools, no-leak prompt rules, and mandatory human verification.' }
+          ]
         },
         6: {
           eyebrow: 'Stage 06 · Upcoming',
           title: 'Investor Pitch Design',
-          desc: 'Package the entire project into a persuasive 15-minute English pitch deck.',
-          bullets: [
-            'Tailor the story to a specific investor type and answer all 15 mandatory questions (Q1–Q15).',
-            'Assign a coherent speaking section to every team member with smooth handovers.',
-            'Prepare the live MVP demo plus an offline backup (screenshots/video) in case of technical issues.'
-          ],
-          meta: 'Covers LO2 & LO5 · Pitch Questions: Q1–Q15'
+          desc: 'Package the entire project into a persuasive 15-minute English investor pitch that explicitly answers all 15 mandatory course questions.',
+          leads: [{ id: 'midas', label: 'Midas (Coordinator)' }, { id: 'all', label: 'All 4 members' }],
+          meta: 'Covers LO2 & LO5 · Pitch Questions: Q1–Q15',
+          steps: [
+            { title: '1. Tailor Story & Answer Q1–Q15', ownerId: 'midas', ownerLabel: 'Lead: Midas + All', desc: 'Structure the deck for your chosen investor type and verify every mandatory question (Q1–Q15) is covered.' },
+            { title: '2. Assign Speaking Sections & Handovers', ownerId: 'all', ownerLabel: 'All 4 members', desc: 'Give every teammate a coherent section and rehearse exact handover sentences.' },
+            { title: '3. Prepare Live Demo & Offline Backup', ownerId: 'bienvenido', ownerLabel: 'Lead: Bienvenido', desc: 'Have the MVP demo ready plus local screenshots/video in case of technical issues.' }
+          ]
         },
         7: {
           eyebrow: 'Stage 07 · Upcoming',
           title: 'Rehearsals & Final Pitch',
-          desc: 'Polish delivery, hit the time limit, and close all course requirements.',
-          bullets: [
-            'Run 3 full rehearsals: story check, timed run (aiming for 13–14 min), and hard Q&A + demo-failure drills.',
-            'Deliver the Final Project Pitch in English in January 2027 (shared team grade).',
-            'Complete official exam registration in February 2027 so grades can be entered.'
-          ],
-          meta: 'Covers LO2 & LO5 · Jan 2027 Pitch & Feb 2027 Exam Registration'
+          desc: 'Polish verbal/non-verbal delivery, hit the strict 15-minute limit, defend Q&A together, and complete official exam registration.',
+          leads: [{ id: 'all', label: 'All 4 members' }],
+          meta: 'Covers LO2 & LO5 · Jan 2027 Pitch & Feb 2027 Exam Registration',
+          steps: [
+            { title: '1. Run 3 Full Rehearsals', ownerId: 'all', ownerLabel: 'All 4 members', desc: 'Check the story without reading slides, time the full pitch (aim for 13–14 min), and drill hard Q&A.' },
+            { title: '2. Deliver Final Pitch (Jan 2027)', ownerId: 'all', ownerLabel: 'All 4 members', desc: 'Present in English as a unified team (shared team grade; everyone must know all numbers).' },
+            { title: '3. Official Exam Registration (Feb 2027)', ownerId: 'all', ownerLabel: 'All 4 members', desc: 'Register for the exam in February 2027 so final grades can be officially entered.' }
+          ]
         }
       };
 
@@ -1057,13 +1183,90 @@
         }
       };
 
+      const loadActiveUser = () => {
+        try {
+          return localStorage.getItem(ACTIVE_USER_KEY) || null;
+        } catch {
+          return null;
+        }
+      };
+
+      const saveActiveUser = (id) => {
+        try {
+          if (id) localStorage.setItem(ACTIVE_USER_KEY, id);
+          else localStorage.removeItem(ACTIVE_USER_KEY);
+        } catch {
+          // Ignore storage errors
+        }
+      };
+
       let state = loadState();
       let activeStage = 1;
-      let selectedMemberId = null;
+      let selectedMemberId = loadActiveUser();
       let copyTimer = null;
 
+      const userBar = document.getElementById('user-bar');
       const stageItems = Array.from(document.querySelectorAll('.stage[data-stage]'));
       const stagePanel = document.getElementById('stage-panel');
+
+      const isUserMatch = (ownerId) =>
+        Boolean(selectedMemberId && (ownerId === selectedMemberId || ownerId === 'all'));
+
+      const makeOwnerBadge = (ownerId, label) => {
+        const span = document.createElement('span');
+        const match = isUserMatch(ownerId);
+        span.className = `owner-badge${match ? ' owner-badge--you' : ''}`;
+        span.textContent = match && ownerId === selectedMemberId ? `${label} · You` : label;
+        return span;
+      };
+
+      const renderUserBar = () => {
+        userBar.querySelectorAll('.user-chip').forEach((el) => el.remove());
+        TEAM.forEach((member) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'user-chip';
+          btn.textContent = member.name;
+          btn.setAttribute('aria-pressed', String(selectedMemberId === member.id));
+          btn.addEventListener('click', () => {
+            selectedMemberId = selectedMemberId === member.id ? null : member.id;
+            saveActiveUser(selectedMemberId);
+            renderUserBar();
+            selectStage(activeStage);
+          });
+          userBar.appendChild(btn);
+        });
+      };
+
+      const buildOverviewCard = ({ eyebrow, title, desc, leads, meta }) => {
+        const card = document.createElement('section');
+        card.className = 'stage-overview';
+        card.innerHTML = `
+          <div>
+            <span class="stage-card__eyebrow">${eyebrow}</span>
+            <h2 class="stage-card__title">${title}</h2>
+            <p class="stage-card__desc">${desc}</p>
+          </div>
+        `;
+        const metaBar = document.createElement('div');
+        metaBar.className = 'overview-meta';
+
+        const leadsGroup = document.createElement('div');
+        leadsGroup.className = 'overview-meta__group';
+        const leadsLabel = document.createElement('span');
+        leadsLabel.className = 'overview-meta__label';
+        leadsLabel.textContent = 'Stage Leads:';
+        leadsGroup.appendChild(leadsLabel);
+        leads.forEach((l) => leadsGroup.appendChild(makeOwnerBadge(l.id, l.label)));
+
+        const alignGroup = document.createElement('div');
+        alignGroup.className = 'overview-meta__group';
+        alignGroup.innerHTML = `<span class="overview-meta__label">Alignment:</span> <span>${meta}</span>`;
+
+        metaBar.append(leadsGroup, alignGroup);
+        card.appendChild(metaBar);
+        return card;
+      };
 
       const buildMarkdownSummary = (member) => {
         const d = state[member.id] || {};
@@ -1081,27 +1284,30 @@
       };
 
       const renderStageOne = () => {
-        const card = document.createElement('div');
-        card.className = 'stage-card';
+        const frag = document.createDocumentFragment();
 
-        const header = document.createElement('div');
-        header.className = 'stage-card__header';
-        header.innerHTML = `
-          <span class="stage-card__eyebrow">Stage 01 · Active</span>
-          <h2 class="stage-card__title">Team, Identity &amp; Organization</h2>
-          <p class="stage-card__desc">Everything already agreed for Team 3, plus your individual profile to complete below.</p>
-        `;
+        // Overview card (soft green)
+        frag.appendChild(buildOverviewCard({
+          eyebrow: 'Stage 01 · Active',
+          title: 'Team, Identity & Organization',
+          desc: 'Establish a stable team, brand identity, clear coordination roles, and individual availability so every deliverable has one accountable owner.',
+          leads: [
+            { id: 'midas', label: 'Midas (Project Leader)' },
+            { id: 'all', label: 'All 4 members (Profiles)' }
+          ],
+          meta: 'Covers LO1 · Pitch Questions: Q2, Q13'
+        }));
 
-        const blocks = document.createElement('div');
-        blocks.className = 'phase-blocks';
-
-        // Block 1: Project Identity & Team
+        // Block 1: Project Identity & Team (independent white card)
         const identityBlock = document.createElement('section');
-        identityBlock.className = 'info-block';
+        identityBlock.className = `info-block${isUserMatch('midas') ? ' info-block--you' : ''}`;
         identityBlock.innerHTML = `
           <div class="info-block__top">
             <h3 class="info-block__title">1. Project Identity &amp; Team</h3>
-            <span class="status-badge status-badge--done">Done</span>
+            <div class="info-block__badges">
+              <span class="owner-badge${isUserMatch('midas') ? ' owner-badge--you' : ''}">Lead: Midas${isUserMatch('midas') ? ' · You' : ''}</span>
+              <span class="status-badge status-badge--done">Done</span>
+            </div>
           </div>
           <div class="kv-grid">
             <div class="kv-item">
@@ -1123,13 +1329,16 @@
           </div>
         `;
 
-        // Block 2: Coordination Roles
+        // Block 2: Coordination Roles (independent white card)
         const rolesBlock = document.createElement('section');
-        rolesBlock.className = 'info-block';
+        rolesBlock.className = `info-block${isUserMatch('midas') ? ' info-block--you' : ''}`;
         rolesBlock.innerHTML = `
           <div class="info-block__top">
             <h3 class="info-block__title">2. Coordination Roles</h3>
-            <span class="status-badge status-badge--done">Done</span>
+            <div class="info-block__badges">
+              <span class="owner-badge${isUserMatch('midas') ? ' owner-badge--you' : ''}">Lead: Midas${isUserMatch('midas') ? ' · You' : ''}</span>
+              <span class="status-badge status-badge--done">Done</span>
+            </div>
           </div>
           <p class="field-helper">These are <strong>coordination roles, not silos</strong> — everyone still contributes across the project, speaks in the English pitch, and shares one team grade.</p>
           <div class="kv-grid">
@@ -1161,23 +1370,29 @@
           </div>
         `;
 
-        // Block 3: Individual Profile Form (Action needed)
+        // Block 3: Individual Profile Form (independent white card)
         const profileBlock = document.createElement('section');
-        profileBlock.className = 'info-block';
+        profileBlock.className = `info-block${selectedMemberId ? ' info-block--you' : ''}`;
         const profileTop = document.createElement('div');
         profileTop.className = 'info-block__top';
         profileTop.innerHTML = `
           <h3 class="info-block__title">3. Team Skills, Work Style &amp; Availability</h3>
-          <span class="status-badge status-badge--action">Action needed</span>
+          <div class="info-block__badges">
+            <span class="owner-badge${selectedMemberId ? ' owner-badge--you' : ''}">All 4 members${selectedMemberId ? ' · Your turn' : ''}</span>
+            <span class="status-badge status-badge--action">Action needed</span>
+          </div>
         `;
 
-        // Block 4: RACI Matrix (Auto-filled from roles)
+        // Block 4: RACI Matrix (independent white card)
         const raciBlock = document.createElement('section');
-        raciBlock.className = 'info-block';
+        raciBlock.className = `info-block${isUserMatch('midas') ? ' info-block--you' : ''}`;
         raciBlock.innerHTML = `
           <div class="info-block__top">
             <h3 class="info-block__title">4. RACI Matrix (1 Accountable per deliverable)</h3>
-            <span class="status-badge status-badge--done">Auto-filled</span>
+            <div class="info-block__badges">
+              <span class="owner-badge${isUserMatch('midas') ? ' owner-badge--you' : ''}">Lead: Midas${isUserMatch('midas') ? ' · You' : ''}</span>
+              <span class="status-badge status-badge--done">Auto-filled</span>
+            </div>
           </div>
           <p class="field-helper">Pre-filled automatically from your 5 coordination roles. <strong>R</strong> Responsible · <strong>A</strong> Accountable (approves) · <strong>C</strong> Consulted · <strong>I</strong> Informed</p>
           <div class="table-scroll">
@@ -1406,10 +1621,9 @@
           pill.innerHTML = `<span class="member-pill__name">${member.name}</span><span class="member-pill__role">${member.role}</span>`;
           pill.addEventListener('click', () => {
             selectedMemberId = selectedMemberId === member.id ? null : member.id;
-            selector.querySelectorAll('.member-pill').forEach((el, idx) => {
-              el.setAttribute('aria-pressed', String(TEAM[idx].id === selectedMemberId));
-            });
-            renderMemberForm(TEAM.find((m) => m.id === selectedMemberId) || null);
+            saveActiveUser(selectedMemberId);
+            renderUserBar();
+            selectStage(activeStage);
           });
           selector.appendChild(pill);
         });
@@ -1417,32 +1631,44 @@
         step1.append(step1Label, step1Help, selector);
         flow.append(step1, formWrap);
         profileBlock.append(profileTop, flow);
-        blocks.append(identityBlock, rolesBlock, profileBlock, raciBlock);
-        card.append(header, blocks);
+        frag.append(identityBlock, rolesBlock, profileBlock, raciBlock);
 
         if (selectedMemberId) {
           renderMemberForm(TEAM.find((m) => m.id === selectedMemberId) || null);
         }
 
-        return card;
+        return frag;
       };
 
       const renderStageBrief = (stageNum) => {
         const data = STAGE_BRIEFS[stageNum];
-        const card = document.createElement('div');
-        card.className = 'stage-card';
+        const frag = document.createDocumentFragment();
 
-        const bulletsHtml = data.bullets.map((b) => `<li>${b}</li>`).join('');
-        card.innerHTML = `
-          <div class="stage-card__header" style="margin-bottom: 0;">
-            <span class="stage-card__eyebrow">${data.eyebrow}</span>
-            <h2 class="stage-card__title">${data.title}</h2>
-            <p class="stage-card__desc">${data.desc}</p>
-          </div>
-          <ul class="brief-list">${bulletsHtml}</ul>
-          <p class="brief-meta">${data.meta}</p>
-        `;
-        return card;
+        frag.appendChild(buildOverviewCard({
+          eyebrow: data.eyebrow,
+          title: data.title,
+          desc: data.desc,
+          leads: data.leads,
+          meta: data.meta
+        }));
+
+        data.steps.forEach((step) => {
+          const block = document.createElement('section');
+          const match = isUserMatch(step.ownerId);
+          block.className = `info-block${match ? ' info-block--you' : ''}`;
+          block.innerHTML = `
+            <div class="info-block__top">
+              <h3 class="info-block__title">${step.title}</h3>
+              <div class="info-block__badges">
+                <span class="owner-badge${match ? ' owner-badge--you' : ''}">${step.ownerLabel}${match && step.ownerId === selectedMemberId ? ' · You' : ''}</span>
+              </div>
+            </div>
+            <p class="field-helper">${step.desc}</p>
+          `;
+          frag.appendChild(block);
+        });
+
+        return frag;
       };
 
       const selectStage = (stageNum) => {
@@ -1467,7 +1693,8 @@
         });
       });
 
-      // Open Stage 01 by default for zero-friction onboarding
+      // Initialize global user bar & open Stage 01 by default
+      renderUserBar();
       selectStage(1);
     })();
   </script>
