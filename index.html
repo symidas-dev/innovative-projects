@@ -452,6 +452,75 @@
       border-color: var(--forest);
     }
 
+    .deliverables-box {
+      background-color: var(--bg);
+      border: 1px solid var(--track);
+      border-radius: 10px;
+      padding: 0.75rem 0.9rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .deliverables-box__head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.35rem 0.75rem;
+    }
+
+    .deliverables-box__title {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--forest);
+    }
+
+    .deliverables-box__rule {
+      font-size: 0.6875rem;
+      color: var(--forest-muted);
+    }
+
+    .deliverables-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .deliverable-item {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.35rem 0.75rem;
+      font-size: 0.8125rem;
+      color: var(--forest);
+    }
+
+    .deliv-status {
+      font-size: 0.6875rem;
+      font-weight: 600;
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+    }
+
+    .deliv-status--done {
+      background-color: var(--tint);
+      color: var(--forest);
+      border: 1px solid var(--mint);
+    }
+
+    .deliv-status--pending {
+      background-color: #f5f7f6;
+      color: var(--forest-muted);
+      border: 1px solid var(--track);
+    }
+
     .stage-card__header {
       margin-bottom: 1.25rem;
     }
@@ -1300,7 +1369,7 @@
           <button type="button" class="preset-chip" data-view="Week" aria-pressed="true">Week</button>
         </div>
       </div>
-      <div class="gantt-wrap">
+      <div class="gantt-wrap" id="gantt-wrap">
         <svg id="gantt-chart"></svg>
       </div>
     </section>
@@ -1355,10 +1424,14 @@
       const STAGE_BRIEFS = {
         2: {
           eyebrow: 'Stage 02 · Sprint 1 (Dec 16–18)',
-          title: 'Problem, Scope & Work Plan',
-          desc: 'Turn the idea into a clear, testable project task before building anything. Agree on who experiences the problem, what evidence proves it, and what is strictly in or out of scope.',
+          title: 'Sprint 1 · Problem, Scope & Work Plan',
+          desc: 'In Sprint 1 (before Christmas), turn the idea into a clear, testable project task. Agree on who experiences the problem, what evidence proves it, and what is strictly in or out of scope.',
           leads: [{ id: 'ibai', label: 'Ibai (Research)' }, { id: 'khanuma', label: 'Khanuma (Operations)' }],
           meta: 'Covers LO1 & LO3 · Pitch Questions: Q1, Q3, Q12',
+          deliverables: [
+            { name: 'docs/02-problem-brief.md (5+ interviews, evidence vs. assumptions, In/Out scope)', done: false },
+            { name: 'docs/02-wbs-and-risks.md (WBS packages, milestones & top 5 risks)', done: false }
+          ],
           steps: [
             {
               title: '1. Define User, Problem & Evidence', ownerId: 'ibai', ownerLabel: 'Lead: Ibai', due: 'Due Dec 18',
@@ -1397,10 +1470,15 @@
         },
         3: {
           eyebrow: 'Stage 03 · Sprint 2–3 (Dec 19 – Jan 4)',
-          title: 'Business Model & MVP',
-          desc: 'Prove that real customers care about the solution and would pay for it. Build the smallest useful MVP to test your riskiest assumption and document what changed after feedback.',
+          title: 'Sprint 2–3 · Business Model & MVP',
+          desc: 'Across Sprint 2 (parallel build) and Sprint 3 (real validation), prove that customers care about the solution and would pay for it. Test your riskiest assumption and log what changed.',
           leads: [{ id: 'bienvenido', label: 'Bienvenido (Product)' }, { id: 'ibai', label: 'Ibai (Research)' }, { id: 'midas', label: 'Midas (Commercial)' }],
           meta: 'Covers LO3 · Pitch Questions: Q4, Q5, Q6, Q7, Q8, Q9',
+          deliverables: [
+            { name: 'docs/03-business-model.md (value prop, primary channel & pricing test)', done: false },
+            { name: 'docs/03-mvp-and-tests.md (MVP demo + real user test log & changes)', done: false },
+            { name: 'docs/03-market-and-competitors.md (cited market size + fair comparison)', done: false }
+          ],
           steps: [
             {
               title: '1. Value Proposition & Go-To-Market', ownerId: 'midas', ownerLabel: 'Lead: Midas', due: 'Due Dec 30',
@@ -1439,10 +1517,13 @@
         },
         4: {
           eyebrow: 'Stage 04 · Sprint 3 (Jan 2–4)',
-          title: 'Financial Plan & Funding',
-          desc: 'Translate the business model into realistic numbers, survival metrics (cash flow and runway), and a clear funding ask tied to concrete milestones.',
+          title: 'Sprint 3 · Financial Plan & Funding',
+          desc: 'In Sprint 3, translate the business model into realistic numbers, survival metrics (cash flow and runway), and a clear funding ask tied to concrete milestones.',
           leads: [{ id: 'midas', label: 'Midas (Commercial)' }],
           meta: 'Covers LO3 · Pitch Questions: Q10, Q11',
+          deliverables: [
+            { name: 'docs/04-financial-plan.md (costs, break-even, cash flow, runway, low-sales scenario & Ask)', done: false }
+          ],
           steps: [
             {
               title: '1. Costs, Pricing & Break-Even', ownerId: 'midas', ownerLabel: 'Lead: Midas', due: 'Due Jan 4',
@@ -1481,10 +1562,13 @@
         },
         5: {
           eyebrow: 'Stage 05 · Sprint 2 (Dec 19–30)',
-          title: 'Legal, IP & AI Governance',
-          desc: 'Protect the assets that make Rexeat valuable, clarify team ownership, and establish responsible data and generative AI rules.',
+          title: 'Sprint 2 · Legal, IP & AI Governance',
+          desc: 'In Sprint 2 (running in parallel), protect the assets that make Rexeat valuable, clarify team ownership, and establish responsible data and generative AI rules.',
           leads: [{ id: 'khanuma', label: 'Khanuma (Operations)' }],
           meta: 'Covers LO4 · Pitch Question: Q14',
+          deliverables: [
+            { name: 'docs/05-legal-ip-ai.md (IP map, founder & contract terms, GDPR & AI rules)', done: false }
+          ],
           steps: [
             {
               title: '1. IP Asset Map & Protection', ownerId: 'khanuma', ownerLabel: 'Lead: Khanuma', due: 'Due Dec 30',
@@ -1523,10 +1607,14 @@
         },
         6: {
           eyebrow: 'Stage 06 · Sprint 4 (Jan 5)',
-          title: 'Investor Pitch Design',
-          desc: 'Package the entire project into a persuasive 15-minute English investor pitch that explicitly answers all 15 mandatory course questions.',
+          title: 'Sprint 4 · Investor Pitch Design',
+          desc: 'At the start of Sprint 4, package the entire project into a persuasive 15-minute English investor pitch that explicitly answers all 15 mandatory course questions.',
           leads: [{ id: 'midas', label: 'Midas (Coordinator)' }, { id: 'all', label: 'All 4 members' }],
           meta: 'Covers LO2 & LO5 · Pitch Questions: Q1–Q15',
+          deliverables: [
+            { name: 'Final English Investor Pitch Deck (answering Q1–Q15)', done: false },
+            { name: 'Speaker handover sheet + offline demo backup', done: false }
+          ],
           steps: [
             {
               title: '1. Tailor Story & Answer Q1–Q15', ownerId: 'midas', ownerLabel: 'Lead: Midas + All', due: 'Due Jan 5',
@@ -1565,10 +1653,15 @@
         },
         7: {
           eyebrow: 'Stage 07 · Sprint 4 (Jan 6–8)',
-          title: 'Rehearsals & Final Pitch',
-          desc: 'Polish verbal/non-verbal delivery, hit the strict 15-minute limit, defend Q&A together, and complete official exam registration.',
+          title: 'Sprint 4 · Rehearsals & Final Pitch',
+          desc: 'To close Sprint 4, polish verbal/non-verbal delivery, hit the strict 15-minute limit, defend Q&A together on Jan 8, and complete official exam registration in Feb 2027.',
           leads: [{ id: 'all', label: 'All 4 members' }],
           meta: 'Covers LO2 & LO5 · Jan 8, 2027 Pitch & Feb 2027 Exam Registration',
+          deliverables: [
+            { name: '3 timed rehearsals completed (13–14 min)', done: false },
+            { name: 'Jan 8, 2027 live team pitch & Q&A', done: false },
+            { name: 'Feb 2027 official exam registration (all 4)', done: false }
+          ],
           steps: [
             {
               title: '1. Run 3 Full Rehearsals', ownerId: 'all', ownerLabel: 'All 4 members', due: 'Due Jan 7',
@@ -1678,7 +1771,7 @@
         });
       };
 
-      const buildOverviewCard = ({ eyebrow, title, desc, leads, meta }) => {
+      const buildOverviewCard = ({ eyebrow, title, desc, leads, meta, deliverables = [] }) => {
         const card = document.createElement('section');
         card.className = 'stage-overview';
         card.innerHTML = `
@@ -1688,6 +1781,26 @@
             <p class="stage-card__desc">${desc}</p>
           </div>
         `;
+
+        if (deliverables.length) {
+          const delivBox = document.createElement('div');
+          delivBox.className = 'deliverables-box';
+          const itemsHtml = deliverables.map((d) => `
+            <li class="deliverable-item">
+              <span><code>${d.name}</code></span>
+              <span class="deliv-status ${d.done ? 'deliv-status--done' : 'deliv-status--pending'}">${d.done ? 'On GitHub' : 'Pending'}</span>
+            </li>
+          `).join('');
+          delivBox.innerHTML = `
+            <div class="deliverables-box__head">
+              <span class="deliverables-box__title">Required Deliverables</span>
+              <span class="deliverables-box__rule">Marked Done only once committed &amp; available to everyone on GitHub</span>
+            </div>
+            <ul class="deliverables-list">${itemsHtml}</ul>
+          `;
+          card.appendChild(delivBox);
+        }
+
         const metaBar = document.createElement('div');
         metaBar.className = 'overview-meta';
 
@@ -1728,14 +1841,19 @@
 
         // Overview card (soft green)
         frag.appendChild(buildOverviewCard({
-          eyebrow: 'Stage 01 · Active',
-          title: 'Team, Identity & Organization',
-          desc: 'Establish a stable team, brand identity, clear coordination roles, and individual availability so every deliverable has one accountable owner.',
+          eyebrow: 'Stage 01 · Sprint 1 (Dec 14–15)',
+          title: 'Sprint 1 · Team, Identity & Organization',
+          desc: 'First part of Sprint 1: establish a stable team, brand identity, clear coordination roles, and individual availability so every deliverable has one accountable owner.',
           leads: [
             { id: 'midas', label: 'Midas (Project Leader)' },
             { id: 'all', label: 'All 4 members (Profiles)' }
           ],
-          meta: 'Covers LO1 · Pitch Questions: Q2, Q13'
+          meta: 'Covers LO1 · Pitch Questions: Q2, Q13',
+          deliverables: [
+            { name: 'README.md & TODO.md (Team 3 + roles)', done: true },
+            { name: 'assets/rexeat-logo.jpg (Rexeat brand)', done: true },
+            { name: 'docs/01-team-and-raci.md (awaiting 4 profiles)', done: false }
+          ]
         }));
 
         // Block 1: Project Identity & Team (independent white card)
@@ -2089,7 +2207,8 @@
           title: data.title,
           desc: data.desc,
           leads: data.leads,
-          meta: data.meta
+          meta: data.meta,
+          deliverables: data.deliverables
         }));
 
         data.steps.forEach((step) => {
@@ -2296,8 +2415,9 @@
           if (isUserMatch(t.ownerId)) classes.push('task--you');
           return { ...t, custom_class: classes.join(' ') };
         });
+        const wrap = document.getElementById('gantt-wrap');
+        wrap.innerHTML = '<svg id="gantt-chart"></svg>';
         const svg = document.getElementById('gantt-chart');
-        svg.innerHTML = '';
         new Gantt('#gantt-chart', tasks, {
           view_mode: ganttView,
           date_format: 'YYYY-MM-DD',
