@@ -1364,10 +1364,6 @@
           <h2 class="info-block__title" id="gantt-heading">Work Schedule (Dec 14, 2026 → Jan 8, 2027)</h2>
           <p class="field-helper">Arrows only mark true blockers — everything else runs in parallel. <strong>Solid bars</strong> = phased deliverables · <strong>Dashed bars</strong> = Anytime tasks (zero blockers, do whenever you have spare time).</p>
         </div>
-        <div class="gantt-controls" role="group" aria-label="Gantt view mode">
-          <button type="button" class="preset-chip" data-view="Day" aria-pressed="false">Day</button>
-          <button type="button" class="preset-chip" data-view="Week" aria-pressed="true">Week</button>
-        </div>
       </div>
       <div class="gantt-wrap" id="gantt-wrap">
         <svg id="gantt-chart"></svg>
@@ -2384,9 +2380,6 @@
         }
       ];
 
-      let ganttView = 'Week';
-      const viewButtons = Array.from(document.querySelectorAll('.gantt-controls [data-view]'));
-
       const getTaskDeps = (taskId) => {
         const task = GANTT_TASKS.find((t) => t.id === taskId);
         if (!task || !task.dependencies) return [];
@@ -2419,11 +2412,11 @@
         wrap.innerHTML = '<svg id="gantt-chart"></svg>';
         const svg = document.getElementById('gantt-chart');
         new Gantt('#gantt-chart', tasks, {
-          view_mode: ganttView,
+          view_mode: 'Day',
           date_format: 'YYYY-MM-DD',
           bar_height: 30,
           padding: 22,
-          column_width: ganttView === 'Day' ? 44 : 130,
+          column_width: 44,
           custom_popup_html: (task) => {
             const blockedBy = getTaskDeps(task.id);
             const unlocks = getTaskUnlocks(task.id);
@@ -2510,15 +2503,6 @@
         }
       };
 
-      viewButtons.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          ganttView = btn.dataset.view;
-          viewButtons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
-          renderGantt();
-        });
-      });
-
-      const origRenderUserBar = renderUserBar;
       userBar.addEventListener('click', (e) => {
         if (e.target.closest('.user-chip')) {
           setTimeout(renderGantt, 0);
