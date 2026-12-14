@@ -4,7 +4,7 @@
 
 Proyecto de equipo para la asignatura **Innovative Project 2** (Algebra University — Filip Ćurko, PhD).
 
-- **Entregable final:** *Investor Pitch* en inglés (máx. 15 minutos + turno de preguntas) en **enero de 2027**.
+- **Entregable final:** *Investor Pitch* en inglés (máx. 15 minutos + turno de preguntas) el **8 de enero de 2027**.
 - **Registro oficial del examen:** **febrero de 2027**.
 - **Checklist paso a paso:** [TODO.md](./TODO.md)
 

@@ -4,7 +4,7 @@
 > - **Aprobado:** >50/100 puntos en total **y** al menos el 50 % en cada uno de los 5 *Learning Outcomes* (LO1: 20 pts, LO2: 10 pts, LO3: 20 pts, LO4: 10 pts, LO5: 40 pts).
 > - **Nota compartida:** calificación única para todo el equipo; todos los miembros deben participar y dominar el proyecto completo.
 > - **Asistencia y plazos:** ≥60 % de asistencia, puntualidad (máx. 15 min) y entregas estrictas en fecha.
-> - **Examen final:** *Investor Pitch* en **inglés** (máx. 15 min + turno de preguntas) en **enero de 2027**; registro oficial del examen en **febrero de 2027**.
+> - **Examen final:** *Investor Pitch* en **inglés** (máx. 15 min + turno de preguntas) el **8 de enero de 2027**; registro oficial del examen en **febrero de 2027**.
 
 ---
 
@@ -94,5 +94,5 @@
 - [ ] **Ensayo 2 (Tiempo y transiciones):** cronometrar el *pitch* completo en inglés apuntando a **13–14 minutos** (límite estricto: 15 min).
 - [ ] **Ensayo 3 (Preguntas difíciles y fallos):** practicar respuestas directas al Q&A y simular fallo de la demo.
 - [ ] Pulir comunicación verbal y no verbal (no leer *slides*, contacto visual, postura, pausas y énfasis).
-- [ ] Presentar el **Final Project Pitch** en **enero de 2027**.
+- [ ] Presentar el **Final Project Pitch** el **8 de enero de 2027**.
 - [ ] **Registrar oficialmente el examen en febrero de 2027** para que se pueda introducir la nota.

@@ -1125,7 +1125,7 @@
       <img class="brand__logo" src="./assets/rexeat-logo.jpg" alt="Rexeat" width="28" height="28">
       <span class="brand__name">Rexeat · Team 3</span>
     </div>
-    <p class="brand__subtitle">Innovative Project 2 roadmap to our Jan 2027 Investor Pitch. Pick your name to highlight your tasks.</p>
+    <p class="brand__subtitle">Innovative Project 2 roadmap to our Jan 8, 2027 Investor Pitch. Pick your name to highlight your tasks.</p>
     <div class="user-bar" id="user-bar" role="group" aria-label="Viewing as team member">
       <span class="user-bar__label">Viewing as:</span>
     </div>
@@ -1189,7 +1189,7 @@
     <section class="info-block gantt-section" aria-labelledby="gantt-heading">
       <div class="info-block__top">
         <div>
-          <h2 class="info-block__title" id="gantt-heading">Work Schedule (Dec 13, 2026 → Jan 20, 2027)</h2>
+          <h2 class="info-block__title" id="gantt-heading">Work Schedule (Dec 14, 2026 → Jan 8, 2027)</h2>
           <p class="field-helper">Arrows only mark true blockers — everything else runs in parallel. <strong>Solid bars</strong> = phased deliverables · <strong>Dashed bars</strong> = Anytime tasks (zero blockers, do whenever you have spare time).</p>
         </div>
         <div class="gantt-controls" role="group" aria-label="Gantt view mode">
@@ -1315,10 +1315,10 @@
           title: 'Rehearsals & Final Pitch',
           desc: 'Polish verbal/non-verbal delivery, hit the strict 15-minute limit, defend Q&A together, and complete official exam registration.',
           leads: [{ id: 'all', label: 'All 4 members' }],
-          meta: 'Covers LO2 & LO5 · Jan 2027 Pitch & Feb 2027 Exam Registration',
+          meta: 'Covers LO2 & LO5 · Jan 8, 2027 Pitch & Feb 2027 Exam Registration',
           steps: [
             { title: '1. Run 3 Full Rehearsals', ownerId: 'all', ownerLabel: 'All 4 members', desc: 'Check the story without reading slides, time the full pitch (aim for 13–14 min), and drill hard Q&A.' },
-            { title: '2. Deliver Final Pitch (Jan 2027)', ownerId: 'all', ownerLabel: 'All 4 members', desc: 'Present in English as a unified team (shared team grade; everyone must know all numbers).' },
+            { title: '2. Deliver Final Pitch (Jan 8, 2027)', ownerId: 'all', ownerLabel: 'All 4 members', desc: 'Present in English as a unified team (shared team grade; everyone must know all numbers).' },
             { title: '3. Official Exam Registration (Feb 2027)', ownerId: 'all', ownerLabel: 'All 4 members', desc: 'Register for the exam in February 2027 so final grades can be officially entered.' }
           ]
         }
@@ -1481,7 +1481,7 @@
             </div>
             <div class="kv-item">
               <span class="kv-item__label">Target</span>
-              <span class="kv-item__value">Jan 2027 Investor Pitch (EN)</span>
+              <span class="kv-item__value">Jan 8, 2027 Investor Pitch (EN)</span>
             </div>
           </div>
         `;
@@ -1655,7 +1655,7 @@
           const availExplain = document.createElement('div');
           availExplain.className = 'explain-box';
           availExplain.innerHTML = `
-            <p><strong>Why we ask:</strong> This is <strong>not</strong> time-tracking or micromanagement. It is your real, honest capacity for Rexeat each week until our Jan 2027 pitch, required for a realistic work plan (LO1).</p>
+            <p><strong>Why we ask:</strong> This is <strong>not</strong> time-tracking or micromanagement. It is your real, honest capacity for Rexeat each week until our Jan 8, 2027 pitch, required for a realistic work plan (LO1).</p>
             <p><strong>What it implies:</strong> We will plan tasks and deadlines around what you put here. An honest <em>2–3 hrs/wk</em> is much better than promising <em>10 hrs/wk</em> and missing deadlines (the final grade is shared across all 4 of us). Also note if you prefer working <strong>async</strong> (chat/GitHub) or a specific day/time for a short weekly sync.</p>
           `;
 
@@ -1862,82 +1862,82 @@
       // Gantt Work Schedule (only true blockers have dependencies)
       const GANTT_TASKS = [
         {
-          id: 'p1-setup', name: 'Phase 1 · Profiles & Core Idea (All)', start: '2026-12-13', end: '2026-12-16', progress: 75, ownerId: 'all',
+          id: 'p1-setup', name: 'Phase 1 · Profiles & Core Idea (All)', start: '2026-12-14', end: '2026-12-16', progress: 75, ownerId: 'all',
           purpose: 'Align Team 3 availability, work styles, and a 2-sentence definition of Rexeat.',
           action: 'Fill your Phase 1 card above, copy your summary to the team chat, and agree on who Rexeat helps.'
         },
         {
-          id: 'p2-problem', name: 'Phase 2 · Problem Brief & Scope (Ibai + All)', start: '2026-12-17', end: '2026-12-22', progress: 0, dependencies: 'p1-setup', ownerId: 'ibai',
+          id: 'p2-problem', name: 'Phase 2 · Problem Brief & Scope (Ibai + All)', start: '2026-12-17', end: '2026-12-20', progress: 0, dependencies: 'p1-setup', ownerId: 'ibai',
           purpose: 'Prove the problem is real before building anything (Q1, Q3).',
           action: 'Run initial user/company interviews, separate facts from assumptions, and lock In/Out of Scope.'
         },
         {
-          id: 'p2-wbs', name: 'Phase 2 · WBS, Milestones & Risks (Khanuma)', start: '2026-12-17', end: '2026-12-22', progress: 0, dependencies: 'p1-setup', ownerId: 'khanuma',
+          id: 'p2-wbs', name: 'Phase 2 · WBS, Milestones & Risks (Khanuma)', start: '2026-12-17', end: '2026-12-20', progress: 0, dependencies: 'p1-setup', ownerId: 'khanuma',
           purpose: 'Organize work packages and catch schedule risks early (Q12).',
           action: 'Define Discovery, Solution Design, and Test & Decide packages with owners and early warning signs.'
         },
         {
-          id: 'p5-legal', name: 'Phase 5 · Legal, IP & AI Governance (Khanuma)', start: '2026-12-23', end: '2027-01-06', progress: 0, dependencies: 'p1-setup', ownerId: 'khanuma',
+          id: 'p5-legal', name: 'Phase 5 · Legal, IP & AI Governance (Khanuma)', start: '2026-12-21', end: '2027-01-02', progress: 0, dependencies: 'p1-setup', ownerId: 'khanuma',
           purpose: 'Protect Rexeat assets and show responsible data & AI rules (Q14, LO4).',
           action: 'Map IP (code, brand, data), draft founder agreement & contracts, and set AI verification rules.'
         },
         {
-          id: 'p3-mvp', name: 'Phase 3 · MVP Prototype (Bienvenido)', start: '2026-12-23', end: '2027-01-03', progress: 0, dependencies: 'p2-problem', ownerId: 'bienvenido',
+          id: 'p3-mvp', name: 'Phase 3 · MVP Prototype (Bienvenido)', start: '2026-12-21', end: '2026-12-28', progress: 0, dependencies: 'p2-problem', ownerId: 'bienvenido',
           purpose: 'Create the smallest testable version of Rexeat without wasting time on a full backend (Q4).',
           action: 'Build a clickable prototype, mockup, or guided demo targeting our riskiest assumption.'
         },
         {
-          id: 'p3-market', name: 'Phase 3 · Market & Competitors (Ibai)', start: '2026-12-23', end: '2027-01-03', progress: 0, dependencies: 'p2-problem', ownerId: 'ibai',
+          id: 'p3-market', name: 'Phase 3 · Market & Competitors (Ibai)', start: '2026-12-21', end: '2026-12-28', progress: 0, dependencies: 'p2-problem', ownerId: 'ibai',
           purpose: 'Show reachable market size and why customers choose Rexeat over alternatives (Q6, Q7).',
           action: 'Document market numbers with cited sources and compare competitors, substitutes, and doing nothing.'
         },
         {
-          id: 'p3-gtm', name: 'Phase 3 · Value Prop, Channel & Pricing (Midas)', start: '2026-12-23', end: '2027-01-03', progress: 0, dependencies: 'p2-problem', ownerId: 'midas',
+          id: 'p3-gtm', name: 'Phase 3 · Value Prop, Channel & Pricing (Midas)', start: '2026-12-21', end: '2026-12-28', progress: 0, dependencies: 'p2-problem', ownerId: 'midas',
           purpose: 'Define how Rexeat reaches customers and makes money (Q8, Q9).',
           action: 'Pick 1 primary sales channel, draft the core message, and design a pricing test.'
         },
         {
-          id: 'p3-tests', name: 'Phase 3 · Real MVP User Tests (Bienvenido + Ibai)', start: '2027-01-04', end: '2027-01-09', progress: 0, dependencies: 'p3-mvp', ownerId: 'bienvenido',
+          id: 'p3-tests', name: 'Phase 3 · Real MVP User Tests (Bienvenido + Ibai)', start: '2026-12-29', end: '2027-01-02', progress: 0, dependencies: 'p3-mvp', ownerId: 'bienvenido',
           purpose: 'Replace guesses with real user evidence (Q5).',
           action: 'Show the MVP to real users/companies, log objections, and record what changed after feedback.'
         },
         {
-          id: 'p4-finance', name: 'Phase 4 · Financial Plan & Ask (Midas)', start: '2027-01-04', end: '2027-01-09', progress: 0, dependencies: 'p3-gtm', ownerId: 'midas',
+          id: 'p4-finance', name: 'Phase 4 · Financial Plan & Ask (Midas)', start: '2026-12-29', end: '2027-01-02', progress: 0, dependencies: 'p3-gtm', ownerId: 'midas',
           purpose: 'Prove the economics work and justify the investor ask (Q10, Q11).',
           action: 'Calculate fixed/variable costs, break-even, cash flow, runway, low-sales scenario, and use of funds.'
         },
         {
-          id: 'p6-pitch', name: 'Phase 6 · Investor Pitch Deck Q1–Q15 (All)', start: '2027-01-10', end: '2027-01-14', progress: 0, dependencies: 'p3-tests, p4-finance, p5-legal', ownerId: 'all',
+          id: 'p6-pitch', name: 'Phase 6 · Investor Pitch Deck Q1–Q15 (All)', start: '2027-01-03', end: '2027-01-05', progress: 0, dependencies: 'p3-tests, p4-finance, p5-legal', ownerId: 'all',
           purpose: 'Turn all evidence into a clear 15-minute English investor pitch (LO2, LO5).',
           action: 'Build slides answering Q1–Q15, assign speaking parts + handovers, and prepare an offline demo backup.'
         },
         {
-          id: 'p7-rehearsals', name: 'Phase 7 · 3 Full Rehearsals & Q&A (All)', start: '2027-01-15', end: '2027-01-19', progress: 0, dependencies: 'p6-pitch', ownerId: 'all',
+          id: 'p7-rehearsals', name: 'Phase 7 · 3 Full Rehearsals & Q&A (All)', start: '2027-01-06', end: '2027-01-07', progress: 0, dependencies: 'p6-pitch', ownerId: 'all',
           purpose: 'Hit 13–14 minutes smoothly and make sure everyone can defend any number (LO2, LO5).',
           action: 'Run 3 timed rehearsals in English: story check, full handover run, and tough Q&A + demo-failure drill.'
         },
         {
-          id: 'p7-final', name: 'Final Project Pitch · Jan 20 (All)', start: '2027-01-20', end: '2027-01-20', progress: 0, dependencies: 'p7-rehearsals', ownerId: 'all',
+          id: 'p7-final', name: 'Final Project Pitch · Jan 8 (All)', start: '2027-01-08', end: '2027-01-08', progress: 0, dependencies: 'p7-rehearsals', ownerId: 'all',
           purpose: 'Deliver the final graded team pitch (40 pts LO5 + shared team grade).',
           action: 'Present in English, handle Q&A together, and remember official exam registration in Feb 2027.'
         },
         {
-          id: 'any-locals', name: 'Anytime · Ask Locals & Informal Interviews (All)', start: '2026-12-13', end: '2027-01-09', progress: 0, ownerId: 'all', anytime: true,
+          id: 'any-locals', name: 'Anytime · Ask Locals & Informal Interviews (All)', start: '2026-12-14', end: '2027-01-02', progress: 0, ownerId: 'all', anytime: true,
           purpose: 'Gather real-world context and warm contacts early with zero blockers.',
           action: 'Ask local people or companies how they solve this problem today and note their exact pain points.'
         },
         {
-          id: 'any-sources', name: 'Anytime · Log Market Sources & Competitors (Ibai + All)', start: '2026-12-13', end: '2027-01-09', progress: 0, ownerId: 'ibai', anytime: true,
+          id: 'any-sources', name: 'Anytime · Log Market Sources & Competitors (Ibai + All)', start: '2026-12-14', end: '2027-01-02', progress: 0, ownerId: 'ibai', anytime: true,
           purpose: 'Never scramble for citations before the pitch (Q6, Q7).',
           action: 'Save links, dates, pricing pages, and official stats whenever you spot a useful competitor or report.'
         },
         {
-          id: 'any-mentors', name: 'Anytime · Consult Algebra / ZICER Mentors (Khanuma + Midas)', start: '2026-12-13', end: '2027-01-09', progress: 0, ownerId: 'khanuma', anytime: true,
+          id: 'any-mentors', name: 'Anytime · Consult Algebra / ZICER Mentors (Khanuma + Midas)', start: '2026-12-14', end: '2027-01-02', progress: 0, ownerId: 'khanuma', anytime: true,
           purpose: 'Cover our legal, IP, and business capability gaps early (Q2, Q14).',
           action: 'Bring specific questions to Filip Ćurko or ZICER/Algebra mentors and log their feedback.'
         },
         {
-          id: 'any-qa', name: 'Anytime · Collect Tough Q&A & English Pitch Notes (All)', start: '2026-12-13', end: '2027-01-14', progress: 0, ownerId: 'all', anytime: true,
+          id: 'any-qa', name: 'Anytime · Collect Tough Q&A & English Pitch Notes (All)', start: '2026-12-14', end: '2027-01-05', progress: 0, ownerId: 'all', anytime: true,
           purpose: 'Be ready for hard investor/professor questions in January (LO5).',
           action: 'Write down every tough question or weak assumption as it comes up, plus crisp English phrasing.'
         }
