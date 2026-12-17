@@ -1306,25 +1306,26 @@
       <img class="brand__logo" src="./assets/rexeat-logo.jpg" alt="Rexeat" width="28" height="28">
       <span class="brand__name">Rexeat · Team 3</span>
     </div>
-    <p class="brand__subtitle">Innovative Project 2 roadmap to our Jan 8, 2027 Investor Pitch. Pick your name to highlight your tasks.</p>
+    <p class="brand__subtitle">Innovative Project 2 roadmap to our Jan 8, 2027 Investor Pitch.</p>
     <div class="user-bar" id="user-bar" role="group" aria-label="Viewing as team member">
       <span class="user-bar__label">Viewing as:</span>
     </div>
+    <p class="field-helper" style="margin-top: 0.35rem;"><strong>How it works:</strong> 1. Pick your name above → 2. Click any stage dot below to open your tasks (Stage 02 is active).</p>
   </header>
 
   <main>
     <ol class="timeline" aria-label="Rexeat project timeline">
-      <li class="stage stage--current" data-stage="1" role="button" tabindex="0" aria-current="step" aria-pressed="false" style="--i: 0;">
+      <li class="stage" data-stage="1" role="button" tabindex="0" aria-pressed="false" style="--i: 0;">
         <span class="stage__dot" aria-hidden="true"></span>
         <div class="stage__content">
-          <span class="stage__step">01 · Active</span>
+          <span class="stage__step">01 · Done</span>
           <span class="stage__title">Team, Identity &amp; Organization</span>
         </div>
       </li>
-      <li class="stage" data-stage="2" role="button" tabindex="0" aria-pressed="false" style="--i: 1;">
+      <li class="stage stage--current" data-stage="2" role="button" tabindex="0" aria-current="step" aria-pressed="false" style="--i: 1;">
         <span class="stage__dot" aria-hidden="true"></span>
         <div class="stage__content">
-          <span class="stage__step">02</span>
+          <span class="stage__step">02 · Active</span>
           <span class="stage__title">Problem, Scope &amp; Work Plan</span>
         </div>
       </li>
@@ -1846,9 +1847,9 @@
 
         // Overview card (soft green)
         frag.appendChild(buildOverviewCard({
-          eyebrow: 'Stage 01 · Sprint 1 (Dec 14–15)',
+          eyebrow: 'Stage 01 · Sprint 1 (Done)',
           title: 'Sprint 1 · Team, Identity & Organization',
-          desc: 'First part of Sprint 1: establish a stable team, brand identity, clear coordination roles, and individual availability so every deliverable has one accountable owner.',
+          desc: 'Completed: Team 3 is confirmed, Rexeat branding is set, all 5 coordination roles are assigned, and all 4 member profiles + RACI are on GitHub.',
           leads: [
             { id: 'midas', label: 'Midas (Project Leader)' },
             { id: 'all', label: 'All 4 members (Profiles)' }
@@ -1857,7 +1858,7 @@
           deliverables: [
             { name: 'README.md & TODO.md (Team 3 + roles)', done: true },
             { name: 'assets/rexeat-logo.jpg (Rexeat brand)', done: true },
-            { name: 'docs/01-team-and-raci.md (awaiting 4 profiles)', done: false }
+            { name: 'docs/01-team-and-raci.md (4 profiles + RACI)', done: true }
           ]
         }));
 
@@ -1933,16 +1934,34 @@
           </div>
         `;
 
-        // Block 3: Individual Profile Form (independent white card)
+        // Block 3: Completed Team Profiles (independent white card)
         const profileBlock = document.createElement('section');
-        profileBlock.className = `info-block${selectedMemberId ? ' info-block--you' : ''}`;
-        const profileTop = document.createElement('div');
-        profileTop.className = 'info-block__top';
-        profileTop.innerHTML = `
-          <h3 class="info-block__title">3. Team Skills, Work Style &amp; Availability</h3>
-          <div class="info-block__badges">
-            <span class="owner-badge${selectedMemberId ? ' owner-badge--you' : ''}">All 4 members${selectedMemberId ? ' · Your turn' : ''}</span>
-            <span class="status-badge status-badge--action">Action needed</span>
+        profileBlock.className = 'info-block';
+        profileBlock.innerHTML = `
+          <div class="info-block__top">
+            <h3 class="info-block__title">3. Team Skills, Work Style &amp; Availability</h3>
+            <div class="info-block__badges">
+              <span class="owner-badge">All 4 members</span>
+              <span class="status-badge status-badge--done">Done</span>
+            </div>
+          </div>
+          <div class="table-scroll">
+            <table class="raci-table">
+              <thead>
+                <tr>
+                  <th>Member</th>
+                  <th>Belbin</th>
+                  <th>Availability</th>
+                  <th>Skills &amp; Contacts</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Midas</strong></td><td>Thinking</td><td>3–4 hrs/wk · Async</td><td>Finance / Excel, restaurant sector contacts</td></tr>
+                <tr><td><strong>Ibai</strong></td><td>Thinking</td><td>3–4 hrs/wk · Async</td><td>Finance / Excel</td></tr>
+                <tr><td><strong>Bienvenido</strong></td><td>Action</td><td>3–4 hrs/wk · Async</td><td>UX/UI &amp; Figma, Finance / Excel</td></tr>
+                <tr><td><strong>Khanuma</strong></td><td>Action</td><td>3–4 hrs/wk · Async</td><td>Planning, docs, Excel/Sheets, restaurant contacts</td></tr>
+              </tbody>
+            </table>
           </div>
         `;
 
@@ -1981,224 +2000,7 @@
           </div>
         `;
 
-        const flow = document.createElement('div');
-        flow.className = 'flow-steps';
-
-        // Step 1: Member selector
-        const step1 = document.createElement('div');
-        step1.className = 'step-block';
-        const step1Label = document.createElement('span');
-        step1Label.className = 'field-label';
-        step1Label.textContent = '1. Who are you?';
-        const step1Help = document.createElement('p');
-        step1Help.className = 'field-helper';
-        step1Help.textContent = 'Tap your name to open your personal card.';
-        const selector = document.createElement('div');
-        selector.className = 'member-selector';
-        selector.setAttribute('role', 'group');
-        selector.setAttribute('aria-label', 'Select team member');
-
-        // Step 2: Member form container
-        const formWrap = document.createElement('div');
-        formWrap.className = 'member-form-wrap';
-        formWrap.setAttribute('data-visible', selectedMemberId ? 'true' : 'false');
-        formWrap.setAttribute('aria-hidden', selectedMemberId ? 'false' : 'true');
-        const formInner = document.createElement('div');
-        formInner.className = 'member-form-wrap__inner';
-        formWrap.appendChild(formInner);
-
-        const renderMemberForm = (member) => {
-          formInner.innerHTML = '';
-          if (!member) {
-            formWrap.setAttribute('data-visible', 'false');
-            formWrap.setAttribute('aria-hidden', 'true');
-            return;
-          }
-
-          const mState = state[member.id] || { belbin: '', availability: '', notes: '' };
-          const mCard = document.createElement('article');
-          mCard.className = 'member-card';
-
-          // Work style (Belbin)
-          const belbinBlock = document.createElement('div');
-          belbinBlock.className = 'step-block';
-          const belbinLabel = document.createElement('span');
-          belbinLabel.className = 'field-label';
-          belbinLabel.textContent = '2. Pick your work style (Belbin)';
-          const belbinHelp = document.createElement('p');
-          belbinHelp.className = 'field-helper';
-          belbinHelp.textContent = 'Not a job title — this is your natural instinct when working in a team. It helps us spot if our team is missing someone who analyzes, connects, or pushes execution.';
-          const styleGroup = document.createElement('div');
-          styleGroup.className = 'style-group';
-          styleGroup.setAttribute('role', 'group');
-          styleGroup.setAttribute('aria-label', `${member.name} work style`);
-
-          BELBIN_OPTIONS.forEach((opt) => {
-            const btn = document.createElement('button');
-            btn.type = 'button';
-            btn.className = 'style-pill';
-            btn.setAttribute('aria-pressed', String(mState.belbin === opt.id));
-            btn.innerHTML = `<span class="style-pill__title">${opt.title}</span><span class="style-pill__desc">${opt.desc}</span>`;
-            btn.addEventListener('click', () => {
-              const next = state[member.id]?.belbin === opt.id ? '' : opt.id;
-              state[member.id] = { ...mState, ...state[member.id], belbin: next };
-              saveState(state);
-              styleGroup.querySelectorAll('.style-pill').forEach((el, idx) => {
-                el.setAttribute('aria-pressed', String(BELBIN_OPTIONS[idx].id === next));
-              });
-            });
-            styleGroup.appendChild(btn);
-          });
-          belbinBlock.append(belbinLabel, belbinHelp, styleGroup);
-
-          // Weekly availability
-          const availBlock = document.createElement('div');
-          availBlock.className = 'step-block';
-          const availLabel = document.createElement('label');
-          availLabel.className = 'field-label';
-          availLabel.htmlFor = `avail-${member.id}`;
-          availLabel.textContent = 'Weekly Availability';
-          const availExplain = document.createElement('div');
-          availExplain.className = 'explain-box';
-          availExplain.innerHTML = `
-            <p><strong>Why we ask:</strong> This is <strong>not</strong> time-tracking or micromanagement. It is your real, honest capacity for Rexeat each week until our Jan 8, 2027 pitch, required for a realistic work plan (LO1).</p>
-            <p><strong>What it implies:</strong> We will plan tasks and deadlines around what you put here. An honest <em>2–3 hrs/wk</em> is much better than promising <em>10 hrs/wk</em> and missing deadlines (the final grade is shared across all 4 of us). Also note if you prefer working <strong>async</strong> (chat/GitHub) or a specific day/time for a short weekly sync.</p>
-          `;
-
-          const presetRow = document.createElement('div');
-          presetRow.className = 'preset-row';
-          const availInput = document.createElement('input');
-          availInput.type = 'text';
-          availInput.id = `avail-${member.id}`;
-          availInput.className = 'field-input';
-          availInput.placeholder = 'e.g. 4 hrs/wk · Async';
-          availInput.value = mState.availability || '';
-
-          AVAIL_PRESETS.forEach((preset) => {
-            const chip = document.createElement('button');
-            chip.type = 'button';
-            chip.className = 'preset-chip';
-            chip.textContent = preset;
-            chip.addEventListener('click', () => {
-              availInput.value = preset;
-              state[member.id] = { ...mState, ...state[member.id], availability: preset };
-              saveState(state);
-            });
-            presetRow.appendChild(chip);
-          });
-
-          availInput.addEventListener('input', (e) => {
-            state[member.id] = { ...mState, ...state[member.id], availability: e.target.value };
-            saveState(state);
-          });
-          availBlock.append(availLabel, availExplain, presetRow, availInput);
-
-          // Non-coding skills & useful contacts (Optional)
-          const notesBlock = document.createElement('div');
-          notesBlock.className = 'step-block';
-          const notesLabel = document.createElement('label');
-          notesLabel.className = 'field-label';
-          notesLabel.htmlFor = `notes-${member.id}`;
-          notesLabel.textContent = 'Non-Coding Skills & Useful Contacts (Optional)';
-          const notesExplain = document.createElement('div');
-          notesExplain.className = 'explain-box';
-          notesExplain.innerHTML = `<p>All 4 of us are Computer Engineers, so tech is already covered. Only select or fill this if you have experience in business, design, or legal — or real contacts (companies, mentors, potential test users) we can interview for MVP validation. Otherwise leave it blank.</p>`;
-
-          const skillRow = document.createElement('div');
-          skillRow.className = 'preset-row';
-          skillRow.setAttribute('role', 'group');
-          skillRow.setAttribute('aria-label', `${member.name} non-coding skills`);
-          const currentSkills = Array.isArray(mState.skills) ? mState.skills : [];
-
-          NON_CODING_SKILLS.forEach((skill) => {
-            const chip = document.createElement('button');
-            chip.type = 'button';
-            chip.className = 'preset-chip';
-            chip.textContent = skill;
-            chip.setAttribute('aria-pressed', String(currentSkills.includes(skill)));
-            chip.addEventListener('click', () => {
-              const prev = Array.isArray(state[member.id]?.skills) ? state[member.id].skills : [];
-              const next = prev.includes(skill) ? prev.filter((s) => s !== skill) : [...prev, skill];
-              state[member.id] = { ...mState, ...state[member.id], skills: next };
-              saveState(state);
-              chip.setAttribute('aria-pressed', String(next.includes(skill)));
-            });
-            skillRow.appendChild(chip);
-          });
-
-          const notesInput = document.createElement('input');
-          notesInput.type = 'text';
-          notesInput.id = `notes-${member.id}`;
-          notesInput.className = 'field-input';
-          notesInput.placeholder = 'Contacts or sector access (e.g. SME owner, mentor, test users) — optional';
-          notesInput.value = mState.notes || '';
-          notesInput.addEventListener('input', (e) => {
-            state[member.id] = { ...mState, ...state[member.id], notes: e.target.value };
-            saveState(state);
-          });
-          notesBlock.append(notesLabel, notesExplain, skillRow, notesInput);
-
-          // Step 3: Share button
-          const shareBar = document.createElement('div');
-          shareBar.className = 'share-bar';
-          const copyBtn = document.createElement('button');
-          copyBtn.type = 'button';
-          copyBtn.className = 'btn-primary';
-          copyBtn.textContent = '3. Copy my profile for team chat';
-          const saveHint = document.createElement('span');
-          saveHint.className = 'save-status';
-          saveHint.textContent = 'Saved automatically in this browser';
-
-          copyBtn.addEventListener('click', async () => {
-            const md = buildMarkdownSummary(member);
-            try {
-              await navigator.clipboard.writeText(md);
-              copyBtn.textContent = 'Copied! Paste in group chat';
-              copyBtn.setAttribute('data-copied', 'true');
-              clearTimeout(copyTimer);
-              copyTimer = setTimeout(() => {
-                copyBtn.textContent = '3. Copy my profile for team chat';
-                copyBtn.removeAttribute('data-copied');
-              }, 2400);
-            } catch {
-              copyBtn.textContent = 'Copy failed — try again';
-              clearTimeout(copyTimer);
-              copyTimer = setTimeout(() => {
-                copyBtn.textContent = '3. Copy my profile for team chat';
-              }, 2200);
-            }
-          });
-
-          shareBar.append(copyBtn, saveHint);
-          mCard.append(belbinBlock, availBlock, notesBlock, shareBar);
-          formInner.appendChild(mCard);
-          formWrap.setAttribute('data-visible', 'true');
-          formWrap.setAttribute('aria-hidden', 'false');
-        };
-
-        TEAM.forEach((member) => {
-          const pill = document.createElement('button');
-          pill.type = 'button';
-          pill.className = 'member-pill';
-          pill.setAttribute('aria-pressed', String(selectedMemberId === member.id));
-          pill.innerHTML = `<span class="member-pill__name">${member.name}</span><span class="member-pill__role">${member.role}</span>`;
-          pill.addEventListener('click', () => {
-            selectedMemberId = selectedMemberId === member.id ? null : member.id;
-            saveActiveUser(selectedMemberId);
-            renderUserBar();
-            selectStage(activeStage);
-          });
-          selector.appendChild(pill);
-        });
-
-        step1.append(step1Label, step1Help, selector);
-        flow.append(step1, formWrap);
-        profileBlock.append(profileTop, flow);
         frag.append(identityBlock, rolesBlock, profileBlock, raciBlock);
-
-        if (selectedMemberId) {
-          renderMemberForm(TEAM.find((m) => m.id === selectedMemberId) || null);
-        }
 
         return frag;
       };
@@ -2308,7 +2110,7 @@
       // Gantt Work Schedule (only true blockers have dependencies)
       const GANTT_TASKS = [
         {
-          id: 'p1-setup', name: 'Phase 1 · Profiles & Core Idea (All)', start: '2026-12-14', end: '2026-12-15', progress: 75, ownerId: 'all',
+          id: 'p1-setup', name: 'Phase 1 · Profiles & Core Idea (All)', start: '2026-12-14', end: '2026-12-15', progress: 100, ownerId: 'all',
           purpose: 'Align Team 3 availability, work styles, and a 2-sentence definition of Rexeat.',
           action: 'Fill your Phase 1 card above, copy your summary to the team chat, and agree on who Rexeat helps.'
         },
