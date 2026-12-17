@@ -1463,6 +1463,10 @@
           desc: 'In Sprint 1 (before Christmas), turn the idea into a clear, testable project task. Agree on who experiences the problem, what evidence proves it, and what is strictly in or out of scope.',
           leads: [{ id: 'ibai', label: 'Ibai (Research)' }, { id: 'khanuma', label: 'Khanuma (Operations)' }],
           meta: 'Covers LO1 & LO3 · Pitch Questions: Q1, Q3, Q12',
+          references: [
+            'Lecture 1 (IP2_lecture1_presentation.pdf & Study notes): Ch. 3 (Project Task, Evidence vs. Assumptions, Scope), Ch. 4 (WBS, Deliverables, Milestones), Ch. 5 (Risk Register)',
+            'Lecture 3 (IP2_lecture3_presentation.pdf): Pitch Q1, Q3 & Q12 (City Lens example)'
+          ],
           deliverables: [
             { name: 'docs/02-problem-brief.md (5+ interviews, evidence vs. assumptions, In/Out scope)', done: false },
             { name: 'docs/02-wbs-and-risks.md (WBS packages, milestones & top 5 risks)', done: false }
@@ -1806,7 +1810,7 @@
         });
       };
 
-      const buildOverviewCard = ({ eyebrow, title, desc, leads, meta, deliverables = [] }) => {
+      const buildOverviewCard = ({ eyebrow, title, desc, leads, meta, deliverables = [], references = [] }) => {
         const card = document.createElement('section');
         card.className = 'stage-overview';
         card.innerHTML = `
@@ -1834,6 +1838,19 @@
             <ul class="deliverables-list">${itemsHtml}</ul>
           `;
           card.appendChild(delivBox);
+        }
+
+        if (references.length) {
+          const refBox = document.createElement('div');
+          refBox.className = 'deliverables-box';
+          const refItems = references.map((r) => `<li class="deliverable-item"><span>${r}</span></li>`).join('');
+          refBox.innerHTML = `
+            <div class="deliverables-box__head">
+              <span class="deliverables-box__title">Course References (Moodle)</span>
+            </div>
+            <ul class="deliverables-list">${refItems}</ul>
+          `;
+          card.appendChild(refBox);
         }
 
         const metaBar = document.createElement('div');
@@ -2044,7 +2061,8 @@
           desc: data.desc,
           leads: data.leads,
           meta: data.meta,
-          deliverables: data.deliverables
+          deliverables: data.deliverables,
+          references: data.references || []
         }));
 
         data.steps.forEach((step) => {
