@@ -30,6 +30,8 @@
 | **Legal, IP & GDPR** | Founder agreement, trademark/copyright, data privacy, and client contracts | Algebra mentors & ZICER guidance in early stage; external legal counsel in funded phase |
 | **Formal Valuation & B2B Scaling** | Ensuring investor terms and B2B sales scaling are realistic | Business mentors during course; external accountant/advisor post-launch |
 
+> **Pitch Note (Q2):** *"Our Belbin profile is 2 Thinking (Midas, Ibai) and 2 Action (Bienvenido, Khanuma) with no pure People-oriented profile. We intentionally cover this gap through Midas's coordination as Project Leader and by leveraging Midas & Khanuma's direct restaurant-sector contacts for customer discovery and MVP testing."*
+
 ---
 
 ## 3. RACI Matrix for Core Deliverables (Q13)
