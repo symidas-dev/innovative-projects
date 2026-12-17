@@ -1007,6 +1007,18 @@
       color: var(--forest);
     }
 
+    .ref-link {
+      color: var(--forest);
+      font-weight: 600;
+      text-decoration: underline;
+      text-decoration-color: var(--mint);
+      text-underline-offset: 2px;
+    }
+
+    .ref-link:hover {
+      text-decoration-color: var(--forest);
+    }
+
     .spec-row__list {
       margin: 0.15rem 0 0;
       padding-left: 1.15rem;
@@ -1847,6 +1859,11 @@
         });
       };
 
+      const linkifyLectures = (text) =>
+        String(text).replace(/Lecture ([123])/g, (_, n) =>
+          `<a class="ref-link" href="./resources/IP2_Lecture${n}_Presentation.pdf" target="_blank" rel="noopener">Lecture ${n} (Slides)</a> · <a class="ref-link" href="./resources/IP2_Lecture${n}_StudyNotes.pdf" target="_blank" rel="noopener">Study Notes</a>`
+        );
+
       const buildOverviewCard = ({ eyebrow, title, desc, leads, meta, deliverables = [], references = [] }) => {
         const card = document.createElement('section');
         card.className = 'stage-overview';
@@ -1880,7 +1897,7 @@
         if (references.length) {
           const refBox = document.createElement('div');
           refBox.className = 'deliverables-box';
-          const refItems = references.map((r) => `<li class="deliverable-item"><span>${r}</span></li>`).join('');
+          const refItems = references.map((r) => `<li class="deliverable-item"><span>${linkifyLectures(r)}</span></li>`).join('');
           refBox.innerHTML = `
             <div class="deliverables-box__head">
               <span class="deliverables-box__title">Course References (Moodle)</span>
@@ -1941,7 +1958,7 @@
           deliverables: [
             { name: 'README.md & TODO.md (Team 3 + roles)', done: true },
             { name: 'assets/rexeat-logo.jpg (Rexeat brand)', done: true },
-            { name: 'docs/01-team-and-raci.md (4 profiles + RACI)', done: true }
+            { name: '<a class="ref-link" href="./docs/01-team-and-raci.md" target="_blank" rel="noopener">docs/01-team-and-raci.md</a> (4 profiles + RACI)', done: true }
           ]
         }));
 
@@ -2142,7 +2159,7 @@
                   </div>
                   <div>
                     <span class="spec-row__label">Where to look (Moodle)</span>
-                    <p class="spec-row__text">${step.ref}</p>
+                    <p class="spec-row__text">${linkifyLectures(step.ref)}</p>
                   </div>
                 </div>
               </div>
