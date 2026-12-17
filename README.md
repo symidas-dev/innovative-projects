@@ -2,13 +2,15 @@
 
 ![Rexeat Logo](./assets/rexeat-logo.jpg)
 
-Proyecto de equipo para la asignatura **Innovative Project 2** (Algebra University — Filip Ćurko, PhD).
+Team project for **Innovative Project 2** (Algebra University — Filip Ćurko, PhD).
 
-- **Entregable final:** *Investor Pitch* en inglés (máx. 15 minutos + turno de preguntas) el **8 de enero de 2027**.
-- **Registro oficial del examen:** **febrero de 2027**.
-- **Checklist paso a paso:** [TODO.md](./TODO.md)
+- **Project Hub (GitHub Pages):** https://symidas-dev.github.io/innovative-projects/
+- **Final Deliverable:** Investor Pitch in English (max 15 minutes + Q&A) on **January 8, 2027**.
+- **Official Exam Registration:** **February 2027**.
+- **Step-by-step Checklist:** [TODO.md](./TODO.md)
+- **Team & RACI:** [docs/01-team-and-raci.md](./docs/01-team-and-raci.md)
 
-## Equipo 3 — Roles de Coordinación
+## Team 3 — Coordination Roles
 
 - **Project Leader** -> Midas
 - **Research Coordinator** -> Ibai

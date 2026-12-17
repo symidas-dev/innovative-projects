@@ -1,98 +1,98 @@
-# Checklist de Preparación — Innovative Project 2
+# Preparation Checklist — Rexeat (Innovative Project 2)
 
-> **Reglas clave de evaluación:**
-> - **Aprobado:** >50/100 puntos en total **y** al menos el 50 % en cada uno de los 5 *Learning Outcomes* (LO1: 20 pts, LO2: 10 pts, LO3: 20 pts, LO4: 10 pts, LO5: 40 pts).
-> - **Nota compartida:** calificación única para todo el equipo; todos los miembros deben participar y dominar el proyecto completo.
-> - **Asistencia y plazos:** ≥60 % de asistencia, puntualidad (máx. 15 min) y entregas estrictas en fecha.
-> - **Examen final:** *Investor Pitch* en **inglés** (máx. 15 min + turno de preguntas) el **8 de enero de 2027**; registro oficial del examen en **febrero de 2027**.
-
----
-
-## Fase 1: Equipo, Identidad y Organización (LO1)
-- [x] Confirmar equipo estable e inscribirlo con el profesor (**Equipo 3**: Midas, Ibai, Bienvenido, Khanuma).
-- [x] Elegir **nombre de empresa** (**Rexeat**) y diseñar **logo** ([rexeat-logo.jpg](./assets/rexeat-logo.jpg)) para uso consistente en toda la presentación.
-- [x] Asignar los 5 roles de coordinación: *Project Leader* (Midas), *Research* (Ibai), *Product* (Bienvenido), *Operations* (Khanuma) y *Commercial* (Midas).
-- [x] Mapear habilidades, disponibilidad y brechas de capacidades (completado en [01-team-and-raci.md](./docs/01-team-and-raci.md)).
-- [x] Crear la **matriz RACI** asegurando **un único responsable final (*Accountable*)** por cada entregable (ver [01-team-and-raci.md](./docs/01-team-and-raci.md)).
+> **Key Assessment Rules:**
+> - **Pass rule:** >50/100 overall points **and** at least 50% in each of the 5 Learning Outcomes (LO1: 20 pts, LO2: 10 pts, LO3: 20 pts, LO4: 10 pts, LO5: 40 pts).
+> - **Shared team grade:** One grade for the whole team; every member must participate and know the entire project.
+> - **Attendance & deadlines:** ≥60% attendance, punctuality (max 15 min delay), and strict submission deadlines.
+> - **Final exam:** Investor Pitch in **English** (max 15 min + Q&A) on **January 8, 2027**; official exam registration in **February 2027**.
 
 ---
 
-## Fase 2: Definición del Problema, Alcance y Plan de Trabajo (LO1 + LO3)
-- [ ] Definir el **Project Task**:
-  - [ ] Usuario / cliente objetivo concreto (no "para todos").
-  - [ ] Problema real desde la perspectiva del usuario y sus consecuencias.
-  - [ ] Evidencia inicial (entrevistas, observación, fuentes secundarias) separada de las suposiciones.
-  - [ ] Solución propuesta y objetivo medible con criterios de éxito.
-  - [ ] **Alcance explícito:** qué entra (*In Scope*) y qué queda fuera (*Out of Scope*).
-- [ ] Construir la **WBS (Work Breakdown Structure)** en paquetes de trabajo (*Discovery*, *Solution Design*, *Test & Decide*).
-- [ ] Definir entregables revisables (*Problem Brief*, *Testable Concept*, *Decision Report*) con dueño, revisor y criterios de aceptación.
-- [ ] Fijar hitos (*milestones*) y dependencias (planificando hacia atrás desde enero de 2027).
-- [ ] Crear un **registro de decisiones** y un **registro de riesgos** (señal temprana de alerta, responsable y plan de respuesta).
+## Phase 1: Team, Identity & Organization (LO1)
+- [x] Confirm stable team and register with the instructor (**Team 3**: Midas, Ibai, Bienvenido, Khanuma).
+- [x] Choose **company name** (**Rexeat**) and **logo** ([rexeat-logo.jpg](./assets/rexeat-logo.jpg)) for consistent use across all slides.
+- [x] Assign the 5 coordination roles: *Project Leader* (Midas), *Research* (Ibai), *Product* (Bienvenido), *Operations* (Khanuma), and *Commercial* (Midas).
+- [x] Map skills, availability, and capability gaps (completed in [01-team-and-raci.md](./docs/01-team-and-raci.md)).
+- [x] Create the **RACI matrix** ensuring **1 Accountable owner** per deliverable (see [01-team-and-raci.md](./docs/01-team-and-raci.md)).
 
 ---
 
-## Fase 3: Modelo de Negocio, MVP y Validación (LO3)
-- [ ] Redactar la **propuesta de valor** (problema → solución → beneficio medible → límites).
-- [ ] Seleccionar el **primer segmento alcanzable** y justificar su tamaño con fuentes citadas (organización, fecha, geografía).
-- [ ] Construir el **MVP** enfocado en validar la hipótesis más arriesgada.
-- [ ] Ejecutar pruebas con usuarios reales (entrevistas, prototipo o piloto) y documentar **qué cambió tras el feedback**.
-- [ ] Comparar alternativas existentes (competidores directos, sustitutos y "no hacer nada") bajo los mismos 4–5 criterios de valor para el cliente.
-- [ ] Definir la **estrategia de marketing y ventas**:
-  - [ ] Posicionamiento claro (para quién, beneficio principal, diferencia real).
-  - [ ] Un primer canal principal de captación y flujo de acceso/compra.
-  - [ ] Estrategia de *pricing* justificada (alternativas, suelo de costes y prueba de disposición a pagar).
-  - [ ] Métricas de captación, conversión y retención.
+## Phase 2: Problem Definition, Scope & Work Plan (LO1 + LO3)
+- [ ] Define the **Project Task**:
+  - [ ] Specific target user/customer (not "everyone").
+  - [ ] Real problem from the user's perspective and its consequences.
+  - [ ] Initial evidence (interviews, observation, secondary sources) separated from assumptions.
+  - [ ] Proposed solution and measurable goal with success criteria.
+  - [ ] **Explicit scope:** what is **In Scope** and what is **Out of Scope**.
+- [ ] Build the **WBS (Work Breakdown Structure)** in work packages (*Discovery*, *Solution Design*, *Test & Decide*).
+- [ ] Define reviewable deliverables (*Problem Brief*, *Testable Concept*, *Decision Report*) with owner, reviewer, and acceptance criteria.
+- [ ] Set milestones and dependencies (scheduled backwards from January 8, 2027).
+- [ ] Create a **decision log** and a **risk register** (early warning signal, owner, and response).
 
 ---
 
-## Fase 4: Plan Financiero y Financiación (LO3)
-- [ ] Separar **costes fijos** y **costes variables** por unidad/cliente.
-- [ ] Calcular margen de contribución unitario y **punto de equilibrio (*break-even*)**.
-- [ ] Elaborar proyecciones de ingresos, costes, beneficio y flujo de caja (*operating*, *investing*, *financing*), incluyendo un **escenario conservador** (bajas ventas).
-- [ ] Calcular *burn rate*, *runway* y definir reserva mínima de seguridad.
-- [ ] Seleccionar 3–5 **KPIs** accionables con definición, meta, fuente de datos y responsable.
-- [ ] Definir el **Ask de financiación**:
-  - [ ] Importe exacto (arranque + pérdidas hasta *break-even* + reserva) y fuente elegida (*angel*, VC, subvención, etc.).
-  - [ ] Desglose del uso de fondos ligado a hitos concretos de validación/crecimiento.
+## Phase 3: Business Model, MVP & Validation (LO3)
+- [ ] Write the **value proposition** (problem → solution → measurable benefit → limits).
+- [ ] Select the **first reachable segment** and justify its size with cited sources (organization, date, geography).
+- [ ] Build the **MVP** focused on validating the riskiest assumption.
+- [ ] Run tests with real users (interviews, prototype, or pilot) and document **what changed after feedback**.
+- [ ] Compare existing alternatives (direct competitors, substitutes, and "doing nothing") using the same 4–5 customer value criteria.
+- [ ] Define the **marketing & sales strategy**:
+  - [ ] Clear positioning (who it is for, main benefit, real difference).
+  - [ ] One primary acquisition channel and access/purchase flow.
+  - [ ] Justified pricing strategy (alternatives, cost floor, and willingness-to-pay test).
+  - [ ] Acquisition, conversion, and retention metrics.
 
 ---
 
-## Fase 5: Base Legal, Propiedad Intelectual y Gobernanza de IA (LO4)
-- [ ] Mapear activos de **Propiedad Intelectual (IP)** (código, marca, contenido, diseño, datos, *know-how*) y elegir protección (copyright, marca, secreto comercial, patente, licencias).
-- [ ] Definir **Founder Agreement** (roles, dedicación, reparto de participaciones, toma de decisiones, propiedad de IP, salida de un socio).
-- [ ] Identificar contratos clave necesarios (clientes, proveedores, socios) y forma jurídica recomendada.
-- [ ] Establecer política de **datos y gobernanza de IA** (fuentes permitidas, privacidad, herramientas de IA aprobadas, revisión humana obligatoria).
-- [ ] Incluir acciones y costes legales en el plan de los primeros 90 días.
+## Phase 4: Financial Plan & Funding (LO3)
+- [ ] Separate **fixed costs** and **variable costs** per unit/customer.
+- [ ] Calculate unit contribution margin and **break-even point**.
+- [ ] Build revenue, cost, profit, and cash flow projections (*operating*, *investing*, *financing*), including a **conservative low-sales scenario**.
+- [ ] Calculate *burn rate*, *runway*, and define a minimum safety cash buffer.
+- [ ] Select 3–5 actionable **KPIs** with definition, target, data source, and owner.
+- [ ] Define the **Funding Ask**:
+  - [ ] Exact amount (startup + cumulative losses to break-even + reserve) and chosen source (*angel*, VC, grant, etc.).
+  - [ ] Use of funds breakdown tied to concrete validation/growth milestones.
 
 ---
 
-## Fase 6: Diseño del Investor Pitch en Inglés (LO2 + LO5)
-- [ ] Elegir el perfil de inversor objetivo (*angel*, VC, corporativo o impacto) y adaptar el enfoque.
-- [ ] Verificar que la presentación responde explícitamente a las **15 preguntas obligatorias**:
-  - [ ] **Q1:** ¿De quién es el problema y por qué importa?
-  - [ ] **Q2:** ¿Quién forma el equipo y por qué podemos ejecutarlo?
-  - [ ] **Q3:** ¿Cuál es nuestro objetivo y alcance (*in/out of scope*)?
-  - [ ] **Q4:** ¿Cuál es la solución y qué beneficio genera?
-  - [ ] **Q5:** ¿Qué hemos probado en el MVP y qué aprendimos?
-  - [ ] **Q6:** ¿Quiénes son los primeros clientes y qué tamaño tiene el mercado?
-  - [ ] **Q7:** ¿Qué alternativas existen y por qué nos elegirán?
-  - [ ] **Q8:** ¿Cómo funciona el negocio y cómo gana dinero?
-  - [ ] **Q9:** ¿Cómo conseguiremos y retendremos a los primeros clientes?
-  - [ ] **Q10:** ¿Cuáles son nuestros ingresos, costes, beneficio y necesidades de caja?
-  - [ ] **Q11:** ¿Cuánta financiación necesitamos y en qué se usará?
-  - [ ] **Q12:** ¿Cuál es el plan (WBS/hitos) y qué puede salir mal (riesgos)?
-  - [ ] **Q13:** ¿Quién es responsable de qué y qué aportó cada miembro?
-  - [ ] **Q14:** ¿Cómo gestionamos propiedad, IP, contratos, datos e IA?
-  - [ ] **Q15:** ¿Qué debe recordar la audiencia y cuál es el siguiente paso (*Call to Action*)?
-- [ ] Asignar una sección coherente a cada miembro del equipo y redactar las frases de transición (*handovers*).
-- [ ] Preparar demo del MVP y un **backup offline** (capturas o vídeo local) por si falla en directo.
+## Phase 5: Legal Foundations, IP & AI Governance (LO4)
+- [ ] Map **Intellectual Property (IP)** assets (code, brand, content, design, data, know-how) and choose protection (copyright, trademark, trade secret, patent, licensing).
+- [ ] Define **Founder Agreement** (roles, time commitment, equity split, decision-making, IP ownership, founder exit).
+- [ ] Identify key contracts needed (customers, suppliers, partners) and recommended legal structure.
+- [ ] Establish **data & AI governance** policy (permitted sources, privacy, approved AI tools, mandatory human review).
+- [ ] Include legal actions and costs in the first 90-day plan.
 
 ---
 
-## Fase 7: Ensayos, Entrega y Cierre Administrativo (LO2 + LO5)
-- [ ] **Ensayo 1 (Historia):** comprobar que el hilo conductor se entiende sin leer las diapositivas.
-- [ ] **Ensayo 2 (Tiempo y transiciones):** cronometrar el *pitch* completo en inglés apuntando a **13–14 minutos** (límite estricto: 15 min).
-- [ ] **Ensayo 3 (Preguntas difíciles y fallos):** practicar respuestas directas al Q&A y simular fallo de la demo.
-- [ ] Pulir comunicación verbal y no verbal (no leer *slides*, contacto visual, postura, pausas y énfasis).
-- [ ] Presentar el **Final Project Pitch** el **8 de enero de 2027**.
-- [ ] **Registrar oficialmente el examen en febrero de 2027** para que se pueda introducir la nota.
+## Phase 6: Investor Pitch Design in English (LO2 + LO5)
+- [ ] Choose target investor profile (*angel*, VC, corporate, or impact) and tailor the narrative.
+- [ ] Verify the deck explicitly answers all **15 mandatory questions**:
+  - [ ] **Q1:** Whose problem are we solving, and why does it matter?
+  - [ ] **Q2:** Who is in our team, and why can we do this project?
+  - [ ] **Q3:** What is our goal, and what is inside the project scope?
+  - [ ] **Q4:** What is our solution, and how does it help?
+  - [ ] **Q5:** What have we tested in MVP, and what did we learn?
+  - [ ] **Q6:** Who are our first customers, and how large is this market?
+  - [ ] **Q7:** What alternatives exist, and why would customers choose us?
+  - [ ] **Q8:** How will our business work and earn money?
+  - [ ] **Q9:** How will we find and keep our first customers?
+  - [ ] **Q10:** What are our revenue, costs, profit, and cash needs?
+  - [ ] **Q11:** How much funding do we need, and what will it pay for?
+  - [ ] **Q12:** What is our plan (WBS/milestones), and what could go wrong (risks)?
+  - [ ] **Q13:** Who is responsible, and what did each person contribute?
+  - [ ] **Q14:** How will we handle ownership, IP, contracts, data, and AI?
+  - [ ] **Q15:** What should the audience remember and do next (*Call to Action*)?
+- [ ] Assign a coherent section to each team member and write exact handover sentences.
+- [ ] Prepare MVP demo and an **offline backup** (screenshots or local video) in case of live issues.
+
+---
+
+## Phase 7: Rehearsals, Delivery & Admin Closeout (LO2 + LO5)
+- [ ] **Rehearsal 1 (Story):** verify the narrative makes sense without reading slides.
+- [ ] **Rehearsal 2 (Timing & handovers):** time the full English pitch aiming for **13–14 minutes** (strict limit: 15 min).
+- [ ] **Rehearsal 3 (Hard Q&A & failures):** practice direct Q&A answers and simulate live demo failure.
+- [ ] Polish verbal and non-verbal delivery (no reading slides, eye contact, posture, pauses, emphasis).
+- [ ] Deliver the **Final Project Pitch** on **January 8, 2027**.
+- [ ] **Complete official exam registration in February 2027** so final grades can be entered.
