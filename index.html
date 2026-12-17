@@ -306,30 +306,6 @@
       border-color: var(--forest);
     }
 
-    .stage--done .stage__dot {
-      background-color: var(--done);
-      border-color: var(--done);
-    }
-
-    .stage--done .stage__dot::after,
-    .stage--done:hover .stage__dot::after,
-    .stage--done.stage--selected .stage__dot::after {
-      content: "✓";
-      width: auto;
-      height: auto;
-      border-radius: 0;
-      background-color: transparent;
-      color: #ffffff;
-      font-size: 0.8125rem;
-      font-weight: 700;
-      line-height: 1;
-      transform: none;
-    }
-
-    .stage--done .stage__step {
-      color: var(--done);
-    }
-
     .stage--selected .stage__dot {
       background-color: var(--forest);
       border-color: var(--forest);
@@ -363,6 +339,34 @@
     .stage:focus-visible .stage__dot {
       border-color: var(--forest);
       box-shadow: var(--focus-ring);
+    }
+
+    .stage.stage--done .stage__dot,
+    .stage.stage--done:hover .stage__dot,
+    .stage.stage--done:focus-visible .stage__dot,
+    .stage.stage--done.stage--selected .stage__dot {
+      background-color: var(--done);
+      border-color: var(--done);
+    }
+
+    .stage.stage--done .stage__dot::after,
+    .stage.stage--done:hover .stage__dot::after,
+    .stage.stage--done:focus-visible .stage__dot::after,
+    .stage.stage--done.stage--selected .stage__dot::after {
+      content: "✓";
+      width: auto;
+      height: auto;
+      border-radius: 0;
+      background-color: transparent;
+      color: #ffffff;
+      font-size: 0.8125rem;
+      font-weight: 700;
+      line-height: 1;
+      transform: none;
+    }
+
+    .stage.stage--done .stage__step {
+      color: var(--done);
     }
 
     @media (prefers-reduced-motion: no-preference) {
