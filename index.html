@@ -10,6 +10,7 @@
       --bg: #ffffff;
       --forest: #1e4d38;
       --forest-muted: #4a6357;
+      --done: #2f7a56;
       --mint: #8bc9a8;
       --tint: #eef7f2;
       --track: #dcebe3;
@@ -303,6 +304,30 @@
 
     .stage--current .stage__dot {
       border-color: var(--forest);
+    }
+
+    .stage--done .stage__dot {
+      background-color: var(--done);
+      border-color: var(--done);
+    }
+
+    .stage--done .stage__dot::after,
+    .stage--done:hover .stage__dot::after,
+    .stage--done.stage--selected .stage__dot::after {
+      content: "✓";
+      width: auto;
+      height: auto;
+      border-radius: 0;
+      background-color: transparent;
+      color: #ffffff;
+      font-size: 0.8125rem;
+      font-weight: 700;
+      line-height: 1;
+      transform: none;
+    }
+
+    .stage--done .stage__step {
+      color: var(--done);
     }
 
     .stage--selected .stage__dot {
@@ -1315,7 +1340,7 @@
 
   <main>
     <ol class="timeline" aria-label="Rexeat project timeline">
-      <li class="stage" data-stage="1" role="button" tabindex="0" aria-pressed="false" style="--i: 0;">
+      <li class="stage stage--done" data-stage="1" role="button" tabindex="0" aria-pressed="false" style="--i: 0;">
         <span class="stage__dot" aria-hidden="true"></span>
         <div class="stage__content">
           <span class="stage__step">01 · Done</span>
