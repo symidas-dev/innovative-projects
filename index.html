@@ -1286,6 +1286,11 @@
       stroke: var(--forest);
     }
 
+    .gantt .bar-wrapper.task--participant .bar {
+      stroke: var(--forest);
+      stroke-width: 2.25;
+    }
+
     .gantt .bar-label {
       fill: var(--forest);
       font-weight: 600;
@@ -1428,7 +1433,7 @@
       <div class="info-block__top">
         <div>
           <h2 class="info-block__title" id="gantt-heading">Work Schedule (Dec 14, 2026 → Jan 15, 2027)</h2>
-          <p class="field-helper"><strong>Green ✓</strong> = Done · <strong>Solid</strong> = Ready now · <strong>Dashed</strong> = Blocked (waiting on dependency) · <strong>Soft mint</strong> = Anytime (supports later phases, no arrows).</p>
+          <p class="field-helper"><strong>Green ✓</strong> = Done · <strong>Solid</strong> = Ready now · <strong>Dashed</strong> = Blocked · <strong>Soft mint</strong> = Anytime · <strong>Bold border</strong> = You participate.</p>
         </div>
       </div>
       <div class="gantt-wrap" id="gantt-wrap">
@@ -2238,7 +2243,7 @@
           action: 'Fill your Phase 1 card above, copy your summary to the team chat, and agree on who Rexeat helps.'
         },
         {
-          id: 'p2-problem', name: 'Phase 2 · Problem Brief & Scope (Ibai + All)', start: '2026-12-16', end: '2026-12-22', progress: 0, dependencies: 'p1-setup', ownerId: 'ibai',
+          id: 'p2-problem', name: 'Phase 2 · Problem Brief & Scope (Ibai + All)', start: '2026-12-16', end: '2026-12-22', progress: 0, dependencies: 'p1-setup, any-locals', ownerId: 'ibai', participants: ['midas', 'bienvenido', 'khanuma'],
           purpose: 'Prove the problem is real before building anything (Q1, Q3).',
           action: 'Run initial user/company interviews, separate facts from assumptions, and lock In/Out of Scope.'
         },
@@ -2248,7 +2253,7 @@
           action: 'Define Discovery, Solution Design, and Test & Decide packages with owners and early warning signs.'
         },
         {
-          id: 'p5-legal', name: 'Phase 5 · Legal, IP & AI Governance (Khanuma)', start: '2026-12-16', end: '2027-01-04', progress: 0, dependencies: 'p1-setup', ownerId: 'khanuma',
+          id: 'p5-legal', name: 'Phase 5 · Legal, IP & AI Governance (Khanuma)', start: '2026-12-16', end: '2027-01-04', progress: 0, dependencies: 'p1-setup, any-mentors', ownerId: 'khanuma',
           purpose: 'Protect Rexeat assets and show responsible data & AI rules (Q14, LO4).',
           action: 'Map IP (code, brand, data), draft founder agreement & contracts, and set AI verification rules.'
         },
@@ -2258,7 +2263,7 @@
           action: 'Build a clickable prototype, mockup, or guided demo targeting our riskiest assumption.'
         },
         {
-          id: 'p3-market', name: 'Phase 3 · Market & Competitors (Ibai)', start: '2026-12-23', end: '2027-01-04', progress: 0, dependencies: 'p2-problem', ownerId: 'ibai',
+          id: 'p3-market', name: 'Phase 3 · Market & Competitors (Ibai)', start: '2026-12-23', end: '2027-01-04', progress: 0, dependencies: 'p2-problem, any-sources', ownerId: 'ibai',
           purpose: 'Show reachable market size and why customers choose Rexeat over alternatives (Q6, Q7).',
           action: 'Document market numbers with cited sources and compare competitors, substitutes, and doing nothing.'
         },
@@ -2268,7 +2273,7 @@
           action: 'Pick 1 primary sales channel, draft the core message, and design a pricing test.'
         },
         {
-          id: 'p3-tests', name: 'Phase 3 · Real MVP User Tests (Bienvenido + Ibai)', start: '2027-01-05', end: '2027-01-08', progress: 0, dependencies: 'p3-mvp', ownerId: 'bienvenido',
+          id: 'p3-tests', name: 'Phase 3 · Real MVP User Tests (Bienvenido + Ibai)', start: '2027-01-05', end: '2027-01-08', progress: 0, dependencies: 'p3-mvp', ownerId: 'bienvenido', participants: ['ibai'],
           purpose: 'Replace guesses with real user evidence (Q5).',
           action: 'Show the MVP to real users/companies, log objections, and record what changed after feedback.'
         },
@@ -2278,7 +2283,7 @@
           action: 'Calculate fixed/variable costs, break-even, cash flow, runway, low-sales scenario, and use of funds.'
         },
         {
-          id: 'p6-pitch', name: 'Phase 6 · Investor Pitch Deck Q1–Q15 (All)', start: '2027-01-09', end: '2027-01-11', progress: 0, dependencies: 'p2-wbs, p3-tests, p4-finance, p5-legal', ownerId: 'all',
+          id: 'p6-pitch', name: 'Phase 6 · Investor Pitch Deck Q1–Q15 (All)', start: '2027-01-09', end: '2027-01-11', progress: 0, dependencies: 'p2-wbs, p3-tests, p4-finance, p5-legal, any-qa', ownerId: 'all',
           purpose: 'Turn all evidence into a clear 15-minute English investor pitch (LO2, LO5).',
           action: 'Build slides answering Q1–Q15, assign speaking parts + handovers, and prepare an offline demo backup.'
         },
@@ -2299,13 +2304,13 @@
           supports: 'Feeds Phase 2 (Problem Brief) & Phase 3 (MVP User Tests)'
         },
         {
-          id: 'any-sources', name: 'Anytime · Log Market Sources & Competitors (Ibai + All)', start: '2026-12-14', end: '2027-01-08', progress: 0, ownerId: 'ibai', anytime: true,
+          id: 'any-sources', name: 'Anytime · Log Market Sources & Competitors (Ibai + All)', start: '2026-12-14', end: '2027-01-08', progress: 0, ownerId: 'ibai', participants: ['midas', 'bienvenido', 'khanuma'], anytime: true,
           purpose: 'Never scramble for citations before the pitch (Q6, Q7).',
           action: 'Save links, dates, pricing pages, and official stats whenever you spot a useful competitor or report.',
           supports: 'Feeds Phase 3 (Market & Competitors) & Phase 4 (Financial Plan)'
         },
         {
-          id: 'any-mentors', name: 'Anytime · Consult Algebra / ZICER Mentors (Khanuma + Midas)', start: '2026-12-14', end: '2027-01-08', progress: 0, ownerId: 'khanuma', anytime: true,
+          id: 'any-mentors', name: 'Anytime · Consult Algebra / ZICER Mentors (Khanuma + Midas)', start: '2026-12-14', end: '2027-01-08', progress: 0, ownerId: 'khanuma', participants: ['midas'], anytime: true,
           purpose: 'Cover our legal, IP, and business capability gaps early (Q2, Q14).',
           action: 'Bring specific questions to Filip Ćurko or ZICER/Algebra mentors and log their feedback.',
           supports: 'Feeds Phase 5 (Legal, IP & AI) & Phase 4 (Funding Ask)'
@@ -2345,9 +2350,12 @@
           : String(task.dependencies).split(',').map((s) => s.trim()).filter(Boolean);
         return ids.some((depId) => {
           const dep = GANTT_TASKS.find((t) => t.id === depId);
-          return dep && (dep.progress || 0) < 100;
+          return dep && !dep.anytime && (dep.progress || 0) < 100;
         });
       };
+
+      const isParticipant = (task) =>
+        Boolean(selectedMemberId && Array.isArray(task.participants) && task.participants.includes(selectedMemberId));
 
       const renderGantt = () => {
         if (typeof Gantt === 'undefined') return;
@@ -2358,6 +2366,7 @@
           else if (t.anytime) classes.push('task--anytime');
           else if (blocked) classes.push('task--blocked');
           if (isUserMatch(t.ownerId)) classes.push('task--you');
+          else if (isParticipant(t)) classes.push('task--participant');
           return { ...t, _blocked: blocked, custom_class: classes.join(' ') };
         });
         const wrap = document.getElementById('gantt-wrap');
