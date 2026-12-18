@@ -1262,15 +1262,28 @@
       fill: #133325;
     }
 
+    .gantt .bar-wrapper.task--done .bar,
+    .gantt .bar-wrapper.task--done .bar-progress {
+      fill: var(--done);
+    }
+
+    .gantt .bar-wrapper.task--blocked .bar {
+      fill: #f7faf8;
+      stroke: var(--forest-muted);
+      stroke-width: 1.5;
+      stroke-dasharray: 5 4;
+      opacity: 0.78;
+    }
+
     .gantt .bar-wrapper.task--anytime .bar {
       fill: var(--tint);
-      stroke: var(--forest);
+      stroke: var(--mint);
       stroke-width: 1.5;
-      stroke-dasharray: 4 3;
     }
 
     .gantt .bar-wrapper.task--anytime.task--you .bar {
       fill: #dcebe3;
+      stroke: var(--forest);
     }
 
     .gantt .bar-label {
@@ -1279,13 +1292,15 @@
       font-size: 11px;
     }
 
-    .gantt .bar-wrapper.task--you:not(.task--anytime) .bar-label:not(.big) {
+    .gantt .bar-wrapper.task--done .bar-label:not(.big),
+    .gantt .bar-wrapper.task--you:not(.task--anytime):not(.task--blocked) .bar-label:not(.big) {
       fill: #ffffff;
     }
 
     .gantt .bar-wrapper.task--you .bar-label.big,
     .gantt .bar-label.big,
-    .gantt .bar-wrapper.task--anytime .bar-label {
+    .gantt .bar-wrapper.task--anytime .bar-label,
+    .gantt .bar-wrapper.task--blocked .bar-label {
       fill: var(--forest);
     }
 
@@ -1413,7 +1428,7 @@
       <div class="info-block__top">
         <div>
           <h2 class="info-block__title" id="gantt-heading">Work Schedule (Dec 14, 2026 → Jan 15, 2027)</h2>
-          <p class="field-helper">Arrows only mark true blockers — everything else runs in parallel. <strong>Solid bars</strong> = phased deliverables · <strong>Dashed bars</strong> = Anytime tasks (zero blockers, do whenever you have spare time).</p>
+          <p class="field-helper"><strong>Green ✓</strong> = Done · <strong>Solid</strong> = Ready now · <strong>Dashed</strong> = Blocked (waiting on dependency) · <strong>Soft mint</strong> = Anytime (supports later phases, no arrows).</p>
         </div>
       </div>
       <div class="gantt-wrap" id="gantt-wrap">
@@ -2280,22 +2295,26 @@
         {
           id: 'any-locals', name: 'Anytime · Ask Locals & Informal Interviews (All)', start: '2026-12-14', end: '2027-01-08', progress: 0, ownerId: 'all', anytime: true,
           purpose: 'Gather real-world context and warm contacts early with zero blockers.',
-          action: 'Ask local people or companies how they solve this problem today and note their exact pain points.'
+          action: 'Ask local people or companies how they solve this problem today and note their exact pain points.',
+          supports: 'Feeds Phase 2 (Problem Brief) & Phase 3 (MVP User Tests)'
         },
         {
           id: 'any-sources', name: 'Anytime · Log Market Sources & Competitors (Ibai + All)', start: '2026-12-14', end: '2027-01-08', progress: 0, ownerId: 'ibai', anytime: true,
           purpose: 'Never scramble for citations before the pitch (Q6, Q7).',
-          action: 'Save links, dates, pricing pages, and official stats whenever you spot a useful competitor or report.'
+          action: 'Save links, dates, pricing pages, and official stats whenever you spot a useful competitor or report.',
+          supports: 'Feeds Phase 3 (Market & Competitors) & Phase 4 (Financial Plan)'
         },
         {
           id: 'any-mentors', name: 'Anytime · Consult Algebra / ZICER Mentors (Khanuma + Midas)', start: '2026-12-14', end: '2027-01-08', progress: 0, ownerId: 'khanuma', anytime: true,
           purpose: 'Cover our legal, IP, and business capability gaps early (Q2, Q14).',
-          action: 'Bring specific questions to Filip Ćurko or ZICER/Algebra mentors and log their feedback.'
+          action: 'Bring specific questions to Filip Ćurko or ZICER/Algebra mentors and log their feedback.',
+          supports: 'Feeds Phase 5 (Legal, IP & AI) & Phase 4 (Funding Ask)'
         },
         {
           id: 'any-qa', name: 'Anytime · Collect Tough Q&A & English Pitch Notes (All)', start: '2026-12-14', end: '2027-01-11', progress: 0, ownerId: 'all', anytime: true,
           purpose: 'Be ready for hard investor/professor questions in January (LO5).',
-          action: 'Write down every tough question or weak assumption as it comes up, plus crisp English phrasing.'
+          action: 'Write down every tough question or weak assumption as it comes up, plus crisp English phrasing.',
+          supports: 'Feeds Phase 6 (Pitch Deck) & Phase 7 (Rehearsals & Q&A)'
         }
       ];
 
@@ -2319,13 +2338,27 @@
           })
           .map((t) => t.name);
 
+      const isTaskBlocked = (task) => {
+        if (!task.dependencies) return false;
+        const ids = Array.isArray(task.dependencies)
+          ? task.dependencies
+          : String(task.dependencies).split(',').map((s) => s.trim()).filter(Boolean);
+        return ids.some((depId) => {
+          const dep = GANTT_TASKS.find((t) => t.id === depId);
+          return dep && (dep.progress || 0) < 100;
+        });
+      };
+
       const renderGantt = () => {
         if (typeof Gantt === 'undefined') return;
         const tasks = GANTT_TASKS.map((t) => {
           const classes = [];
-          if (t.anytime) classes.push('task--anytime');
+          const blocked = !t.anytime && isTaskBlocked(t);
+          if ((t.progress || 0) >= 100) classes.push('task--done');
+          else if (t.anytime) classes.push('task--anytime');
+          else if (blocked) classes.push('task--blocked');
           if (isUserMatch(t.ownerId)) classes.push('task--you');
-          return { ...t, custom_class: classes.join(' ') };
+          return { ...t, _blocked: blocked, custom_class: classes.join(' ') };
         });
         const wrap = document.getElementById('gantt-wrap');
         wrap.innerHTML = '<svg id="gantt-chart"></svg>';
@@ -2339,12 +2372,20 @@
           custom_popup_html: (task) => {
             const blockedBy = getTaskDeps(task.id);
             const unlocks = getTaskUnlocks(task.id);
+            const statusText = (task.progress || 0) >= 100
+              ? 'Done ✓'
+              : task.anytime
+                ? 'Anytime (no blockers)'
+                : task._blocked
+                  ? 'Blocked (waiting on dependency)'
+                  : 'Ready now';
             return `
               <div class="gantt-popup">
                 <h4 class="gantt-popup__title">${task.name}</h4>
-                <p class="gantt-popup__dates">${task.start} → ${task.end}</p>
+                <p class="gantt-popup__dates">${task.start} → ${task.end} · <strong>${statusText}</strong></p>
                 <p class="gantt-popup__row"><strong>Purpose:</strong> ${task.purpose}</p>
                 <p class="gantt-popup__row"><strong>What to do:</strong> ${task.action}</p>
+                ${task.supports ? `<p class="gantt-popup__row"><strong>Supports:</strong> ${task.supports}</p>` : ''}
                 <p class="gantt-popup__row"><strong>Blocked by:</strong> ${blockedBy.length ? blockedBy.join(', ') : 'None — ready anytime'}</p>
                 <p class="gantt-popup__row"><strong>Unlocks:</strong> ${unlocks.length ? unlocks.join(', ') : 'Final milestone'}</p>
               </div>
