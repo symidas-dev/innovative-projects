@@ -24,10 +24,10 @@
   - [ ] Initial evidence (interviews, observation, secondary sources) separated from assumptions.
   - [ ] Proposed solution and measurable goal with success criteria.
   - [ ] **Explicit scope:** what is **In Scope** and what is **Out of Scope**.
-- [ ] Build the **WBS (Work Breakdown Structure)** in work packages (*Discovery*, *Solution Design*, *Test & Decide*).
-- [ ] Define reviewable deliverables (*Problem Brief*, *Testable Concept*, *Decision Report*) with owner, reviewer, and acceptance criteria.
-- [ ] Set milestones and dependencies (scheduled backwards from January 15, 2027).
-- [ ] Create a **decision log** and a **risk register** (early warning signal, owner, and response).
+- [x] Build the **WBS (Work Breakdown Structure)** in work packages (*Discovery*, *Solution Design*, *Test & Decide*) — see [02-wbs-and-risks.md](./docs/02-wbs-and-risks.md).
+- [x] Define reviewable deliverables (*Problem Brief*, *Testable Concept*, *Decision Report*) with owner, reviewer, and acceptance criteria ([02-wbs-and-risks.md](./docs/02-wbs-and-risks.md)).
+- [x] Set milestones and dependencies (scheduled backwards from January 15, 2027) ([02-wbs-and-risks.md](./docs/02-wbs-and-risks.md)).
+- [x] Create a **decision log** and a **risk register** (early warning signal, owner, and response) ([02-wbs-and-risks.md](./docs/02-wbs-and-risks.md)).
 
 ---
 
