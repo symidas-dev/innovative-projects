@@ -4,7 +4,7 @@
 > - **Pass rule:** >50/100 overall points **and** at least 50% in each of the 5 Learning Outcomes (LO1: 20 pts, LO2: 10 pts, LO3: 20 pts, LO4: 10 pts, LO5: 40 pts).
 > - **Shared team grade:** One grade for the whole team; every member must participate and know the entire project.
 > - **Attendance & deadlines:** ≥60% attendance, punctuality (max 15 min delay), and strict submission deadlines.
-> - **Final exam:** Investor Pitch in **English** (max 15 min + Q&A) on **January 8, 2027**; official exam registration in **February 2027**.
+> - **Final exam:** Investor Pitch in **English** (max 15 min + Q&A) on **January 15, 2027 (19:45–20:00)**; official exam registration in **February 2027**.
 
 ---
 
@@ -26,7 +26,7 @@
   - [ ] **Explicit scope:** what is **In Scope** and what is **Out of Scope**.
 - [ ] Build the **WBS (Work Breakdown Structure)** in work packages (*Discovery*, *Solution Design*, *Test & Decide*).
 - [ ] Define reviewable deliverables (*Problem Brief*, *Testable Concept*, *Decision Report*) with owner, reviewer, and acceptance criteria.
-- [ ] Set milestones and dependencies (scheduled backwards from January 8, 2027).
+- [ ] Set milestones and dependencies (scheduled backwards from January 15, 2027).
 - [ ] Create a **decision log** and a **risk register** (early warning signal, owner, and response).
 
 ---
@@ -94,5 +94,5 @@
 - [ ] **Rehearsal 2 (Timing & handovers):** time the full English pitch aiming for **13–14 minutes** (strict limit: 15 min).
 - [ ] **Rehearsal 3 (Hard Q&A & failures):** practice direct Q&A answers and simulate live demo failure.
 - [ ] Polish verbal and non-verbal delivery (no reading slides, eye contact, posture, pauses, emphasis).
-- [ ] Deliver the **Final Project Pitch** on **January 8, 2027**.
+- [ ] Deliver the **Final Project Pitch** on **January 15, 2027 (19:45–20:00)**.
 - [ ] **Complete official exam registration in February 2027** so final grades can be entered.
