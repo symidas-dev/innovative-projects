@@ -1,7 +1,7 @@
 # 02 Problem Brief — Rexeat
 
 **Owner:** Ibai (Research Coordinator) · **Team 3** · **Pitch questions:** Q1, Q3
-**Status:** DRAFT. Pending: 5 menu observations (section 4), source check by Ibai, scope approval by all 4 members (section 7).
+**Status:** Content complete, FOR REVIEW. Pending: check of sources and observations by Ibai, scope approval by all 4 members (section 7).
 
 > **How to read the evidence.** Rexeat is a course project. No interviews have been carried out yet, and this brief does not claim any. Facts have a source, assumptions are labelled, and the persona is illustrative.
 
@@ -33,30 +33,49 @@
 
 **What F5 changes:** Rexeat should **complement** the printed menu, not replace it. The main benefit to test is easier updating for the owner, not "diners love QR codes".
 
-## 4. Menu Observations (to complete)
+## 4. Menu Observations
 
-**Method:** open the public online menu of 5 small restaurants in Spain on a phone and record only what is visible. Use the same checks for all five.
+**Method:** on December 24, 2026, we opened the public online menus of five independent restaurants in Spain in a browser set to phone size (375 × 812) and recorded what was visible. The observations were collected with AI assistance and must be checked by Ibai before sign-off.
 
-| # | Restaurant, town | Date | Format (PDF / photo / web) | Readable without zoom? | Prices shown? | Allergens shown? | Languages | Notes |
-|---|---|---|---|---|---|---|---|---|
-| O1 | _TODO_ | | | | | | | |
-| O2 | _TODO_ | | | | | | | |
-| O3 | _TODO_ | | | | | | | |
-| O4 | _TODO_ | | | | | | | |
-| O5 | _TODO_ | | | | | | | |
+**Selection:** a convenience sample found through web search, limited to restaurants with a working online menu. Restaurant size was not verified.
 
-**Pattern found:** _TODO, one or two sentences._
+| # | Restaurant, town | Format | Readable on a phone? | Prices? | Allergens per dish? | Menu languages seen |
+|---|---|---|---|---|---|---|
+| O1 | [El Secreto](https://elsecretojaca.github.io/ELSECRETO/index.html), Jaca | Web page | Yes, but the salad table is cut off at the right edge | Yes | No | Spanish, English, French |
+| O2 | [Sidrería El Roxu](https://sidreriaelroxu.com/carta/), Villaviciosa | Web page (a PDF is also offered, not checked) | Yes | Yes | No | Spanish, English |
+| O3 | [Iriarte Jatetxea](https://www.iriartejatetxea.com/carta-restaurante/), Berrobi | Web page | Yes | Yes | No | Spanish, Basque |
+| O4 | [La Miguería](https://migueria.es/), Zaragoza | 6-page PDF | Small text, zoom likely needed | Yes | No, a note says to ask staff | Spanish |
+| O5 | [La Bodega de Chema](https://www.labodegadechema.es/menus-y-carta/la-carta), Zaragoza | Web page | Yes | Yes | No, a note asks diners to report allergies when booking | Spanish |
 
-**Limit:** five menus do not represent the market. They show how menus look, not what owners think or how long updates take. Allergen information missing online may still be available in the restaurant.
+**Main finding: two of the three multilingual menus showed different prices for what appear to be the same dishes.**
+
+| Restaurant | Dish | Spanish version | Other version |
+|---|---|---|---|
+| O2 El Roxu | Octopus with potatoes | €25.50 | €24.00 (English) |
+| O2 El Roxu | Fried calamari | €24.00 | €21.90 (English) |
+| O2 El Roxu | Cod omelette | €22.00 | €18.50 (English) |
+| O3 Iriarte | Grilled monkfish | €28.00 | €25.00 (Basque) |
+| O3 Iriarte | Roast suckling pig | €25.00 | €23.00 (Basque) |
+| O3 Iriarte | Hake in green sauce | €26.00 | €24.00 (Basque) |
+
+In O1, the prices matched in all three languages.
+
+**Patterns found:**
+- **Keeping versions aligned looks like a real difficulty.** Having a digital menu did not prevent the mismatch, so the need may be *one place to update everything*, not simply "a digital menu".
+- **None of the five showed allergens dish by dish.** Two included a general note.
+- **Most were already readable on a phone.** Readability alone is a weak reason to switch to Rexeat.
+
+**Limits:** five menus do not represent the market. We do not know why the prices differ, which version is correct, or how long updates take. Missing allergen information online does not mean a restaurant breaks the law, because it may be available on site (see F4). Owner interviews are still needed.
 
 ## 5. What We Assume: Not Yet Proven
 
 | # | Assumption | Risk if wrong | How we would test it |
 |---|---|---|---|
 | **A1** | **Updating the menu is a frequent and annoying task for owners (riskiest)** | No real problem to solve | Ask for the last change: when, how, time and cost |
-| A2 | Current tools (print shop, Word, PDF, Canva, existing QR tools) are not good enough | Owners have no reason to switch | Ask what they use and what they have already tried |
-| A3 | Owners would pay for a simpler tool | No business model | Pricing test in Phase 3 |
-| A4 | Diners accept a QR menu if a printed one is also available | Low use | MVP test with diners |
+| A2 | Keeping several versions aligned (paper, web, languages) is a problem owners notice and care about | The mismatch in section 4 is not worth paying to fix | Ask how many versions they keep and how they update them |
+| A3 | Current tools (print shop, Word, PDF, Canva, existing QR tools) are not good enough | Owners have no reason to switch | Ask what they use and what they have already tried |
+| A4 | Owners would pay for a simpler tool | No business model | Pricing test in Phase 3 |
+| A5 | Diners accept a QR menu if a printed one is also available | Low use | MVP test with diners |
 
 ## 6. Validation Plan
 
@@ -75,7 +94,7 @@
 
 ## 7. Proposed Solution, Goal and Scope (for team approval)
 
-**Solution to explore:** a digital menu that the owner can edit from a phone and diners open with a QR code, used alongside the printed menu.
+**Solution to explore:** a digital menu that the owner edits once from a phone, so that every language version shows the same prices. Diners open it with a QR code, and it is used alongside the printed menu.
 
 **Project goal:** by January 15, 2027, have a clickable MVP and test whether it makes menu updates quick and easy.
 
@@ -86,7 +105,7 @@
 | In Scope | Out of Scope |
 |---|---|
 | Digital menu opened by QR code | Online payments and ordering |
-| Editing dishes, prices and allergens | Food delivery |
+| Editing dishes, prices and allergens once for all language versions | Food delivery |
 | Small restaurants in Spain | Integration with cash/POS systems |
 | MVP, business model, financial plan and pitch | Native mobile app (iOS/Android) |
 
@@ -96,7 +115,7 @@
 
 ## Sources
 
-Accessed December 22, 2026.
+Accessed December 22, 2026. The menus in section 4 were accessed December 24, 2026.
 
 1. Hostelería de España, *Anuario de la Hostelería de España 2025*, pp. 19 and 23, using INE–DIRCE data for 2024. Spain. <https://otea.es/wp-content/uploads/2025/12/ANUARIO-HOSTELERIA-2025.pdf>
 2. Hostelería de España and Edenred survey, reported by Merca2, October 22, 2026. Spain. <https://www.merca2.es/2026/10/22/precio-menu-del-dia-sube-2479195/>
