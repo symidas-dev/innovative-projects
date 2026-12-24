@@ -8,7 +8,11 @@ Team project for **Innovative Project 2** (Algebra University — Filip Ćurko, 
 - **Final Deliverable:** Investor Pitch in English (max 15 minutes + Q&A) on **January 15, 2027 (19:45–20:00)**.
 - **Official Exam Registration:** **February 2027**.
 - **Step-by-step Checklist:** [TODO.md](./TODO.md)
-- **Team & RACI:** [docs/01-team-and-raci.md](./docs/01-team-and-raci.md)
+- **Project Documents:**
+  - [01-team-and-raci.md](./docs/01-team-and-raci.md) (Phase 1 — Team, Skills & RACI)
+  - [02-problem-brief.md](./docs/02-problem-brief.md) (Phase 2 — Problem Brief, Evidence & Scope)
+  - [02-wbs-and-risks.md](./docs/02-wbs-and-risks.md) (Phase 2 — WBS, Milestones & Risks)
+  - [05-legal-ip-ai-governance.md](./docs/05-legal-ip-ai-governance.md) (Phase 5 — Legal, IP & AI Governance)
 
 ## Team 3 — Coordination Roles
 
