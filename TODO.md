@@ -18,12 +18,12 @@
 ---
 
 ## Phase 2: Problem Definition, Scope & Work Plan (LO1 + LO3)
-- [ ] Define the **Project Task**:
-  - [ ] Specific target user/customer (not "everyone").
-  - [ ] Real problem from the user's perspective and its consequences.
-  - [ ] Initial evidence (interviews, observation, secondary sources) separated from assumptions.
-  - [ ] Proposed solution and measurable goal with success criteria.
-  - [ ] **Explicit scope:** what is **In Scope** and what is **Out of Scope**.
+- [x] Define the **Project Task** — see [02-problem-brief.md](./docs/02-problem-brief.md):
+  - [x] Specific target user/customer (not "everyone").
+  - [x] Real problem from the user's perspective and its consequences.
+  - [x] Initial evidence (5 menu observations and secondary sources) separated from assumptions. Owner interviews still pending.
+  - [x] Proposed solution and measurable goal with success criteria.
+  - [x] **Explicit scope:** what is **In Scope** and what is **Out of Scope** (team approval pending).
 - [x] Build the **WBS (Work Breakdown Structure)** in work packages (*Discovery*, *Solution Design*, *Test & Decide*) — see [02-wbs-and-risks.md](./docs/02-wbs-and-risks.md).
 - [x] Define reviewable deliverables (*Problem Brief*, *Testable Concept*, *Decision Report*) with owner, reviewer, and acceptance criteria ([02-wbs-and-risks.md](./docs/02-wbs-and-risks.md)).
 - [x] Set milestones and dependencies (scheduled backwards from January 15, 2027) ([02-wbs-and-risks.md](./docs/02-wbs-and-risks.md)).
