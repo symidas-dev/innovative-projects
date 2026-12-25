@@ -51,7 +51,4 @@ Khanuma (Operations Coordinator)  Stage 05
 - Online payments and ordering
 - Food delivery
 - Integration with restaurant cash/POS systems
-- Native mobile app (iOS/Android)
-
-## 5. Legal Actions & Costs — First 90 Days
-*In progress*
+- Native mobile app (iOS/Android) 
