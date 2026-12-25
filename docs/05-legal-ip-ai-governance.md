@@ -27,11 +27,31 @@ Khanuma (Operations Coordinator)  Stage 05
 | Founder exit | Unvested shares return to the company; "good leaver / bad leaver" rules decide the buy-back price for vested shares |
 | Disputes | First internal discussion, then mediation with a mentor, then legal route |
 
-## 3. Key Contracts & Legal Structure
-*In progress*
+## 3. Top 5 Risks
 
-## 4. Data & AI Governance Policy
-*In progress*
+| # | Risk | Early Warning Signal | Prob. | Impact | Mitigation | Owner |
+|---|---|---|---|---|---|---|
+| 1 | Not enough real interviews → later stages blocked | Fewer than 5 documented interviews when the Problem Brief is due | Medium | High | Use Midas' & Khanuma's restaurant contacts; short 10-min interviews | Ibai |
+| 2 | Team unavailable during Christmas holidays | A member has no commits or chat replies for 3+ days | High | High | Async work on GitHub, clear deadlines, finish key parts before Dec 24 | Midas |
+| 3 | Small restaurants don't see value (diners still prefer paper menus) | Fewer than half of contacted restaurants agree to test the MVP | Medium | High | Position Rexeat as a complement to printed menus; test with real restaurants and adjust the value proposition | Bienvenido |
+| 4 | Legal/data issues (GDPR, wrong allergen information) | MVP collects data not covered by our data policy, or an allergen/price mismatch is found in testing | Low | High | Collect minimum data; one source of truth for dishes, prices and allergens; review in Stage 05 | Khanuma |
+| 5 | Not enough time to rehearse the pitch | Pitch deck not finished one week before the pitch, or first full run is over 15 min | Medium | High | Fix deck early, at least 3 rehearsals | Midas |
+
+## 4. Scope (aligned with 02-problem-brief.md)
+
+**In Scope**
+- Small restaurants in Spain as the first target customers
+- One place to edit dishes, prices and allergens once, updated across all menu languages
+- Complementing printed menus (not replacing them)
+- Validation with real small restaurants, MVP, business model, financial plan, pitch
+
+**Out of Scope**
+- Replacing paper menus with QR-only menus
+- Large chains and franchises
+- Online payments and ordering
+- Food delivery
+- Integration with restaurant cash/POS systems
+- Native mobile app (iOS/Android)
 
 ## 5. Legal Actions & Costs — First 90 Days
 *In progress*
