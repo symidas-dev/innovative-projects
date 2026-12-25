@@ -24,25 +24,28 @@ Khanuma (Operations Coordinator) Stage 02
 | Dec 23 | Business model & MVP defined |
 | **Dec 18** | **Problem & scope locked (Sprint 1 done)** |
 
-
 ## 3. Top 5 Risks
 
-| # | Risk | Prob. | Impact | Mitigation | Owner |
-|---|---|---|---|---|---|
-| 1 | Not enough real interviews → later stages blocked | Medium | High | Use Midas' & Khanuma's restaurant contacts; short 10-min interviews | Ibai |
-| 2 | Team unavailable during Christmas holidays | High | High | Async work on GitHub, clear deadlines, finish key parts before Dec 24 | Midas |
-| 3 | Restaurants don't see value in a digital menu (weak validation) | Medium | High | Test the MVP with real restaurants, adjust value proposition | Bienvenido |
-| 4 | Legal/data issues (GDPR, customer data) | Low | Medium | Collect minimum data, check GDPR rules in WP5 | Khanuma |
-| 5 | Not enough time to rehearse the pitch | Medium | High | Fix deck by Jan 4, at least 2 rehearsals | All |
+| # | Risk | Early Warning Signal | Prob. | Impact | Mitigation | Owner |
+|---|---|---|---|---|---|---|
+| 1 | Not enough real interviews → later stages blocked | Fewer than 5 documented interviews when the Problem Brief is due | Medium | High | Use Midas' & Khanuma's restaurant contacts; short 10-min interviews | Ibai |
+| 2 | Team unavailable during Christmas holidays | A member has no commits or chat replies for 3+ days | High | High | Async work on GitHub, clear deadlines, finish key parts before Dec 24 | Midas |
+| 3 | Small restaurants don't see value (diners still prefer paper menus) | Fewer than half of contacted restaurants agree to test the MVP | Medium | High | Position Rexeat as a complement to printed menus; test with real restaurants and adjust the value proposition | Bienvenido |
+| 4 | Legal/data issues (GDPR, wrong allergen information) | MVP collects data not covered by our data policy, or an allergen/price mismatch is found in testing | Low | High | Collect minimum data; one source of truth for dishes, prices and allergens; review in Stage 05 | Khanuma |
+| 5 | Not enough time to rehearse the pitch | Pitch deck not finished one week before the pitch, or first full run is over 15 min | Medium | High | Fix deck early, at least 3 rehearsals | Midas |
 
-## 4. Scope (proposal — to agree as a team)
+## 4. Scope (aligned with 02-problem-brief.md)
 
 **In Scope**
-- Digital menu for restaurants (QR code → menu on phone)
-- Validation with real restaurants and customers in Spain
-- MVP / prototype, business model, financial plan, pitch
+- Small restaurants in Spain as the first target customers
+- Digital menu opened by QR code
+- One place to edit dishes, prices and allergens once, updated across all menu languages
+- Complementing printed menus (not replacing them)
+- Validation with real small restaurants, MVP, business model, financial plan, pitch
 
 **Out of Scope**
+- Replacing paper menus with QR-only menus
+- Large chains and franchises
 - Online payments and ordering
 - Food delivery
 - Integration with restaurant cash/POS systems
