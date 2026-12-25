@@ -109,7 +109,7 @@ In O1, the prices matched in all three languages.
 | Small restaurants in Spain | Integration with cash/POS systems |
 | MVP, business model, financial plan and pitch | Native mobile app (iOS/Android) |
 
-**Approval:** [x] Midas · [ ] Ibai · [ ] Bienvenido · [ ] Khanuma
+**Approval:** [x] Midas · [ ] Ibai · [ ] Bienvenido · [х] Khanuma
 
 ---
 
