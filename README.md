@@ -12,6 +12,7 @@ Team project for **Innovative Project 2** (Algebra University — Filip Ćurko, 
   - [01-team-and-raci.md](./docs/01-team-and-raci.md) (Phase 1 — Team, Skills & RACI)
   - [02-problem-brief.md](./docs/02-problem-brief.md) (Phase 2 — Problem Brief, Evidence & Scope)
   - [02-wbs-and-risks.md](./docs/02-wbs-and-risks.md) (Phase 2 — WBS, Milestones & Risks)
+  - [03-business-model.md](./docs/03-business-model.md) (Phase 3 — Business Model & Go-To-Market)
   - [05-legal-ip-ai-governance.md](./docs/05-legal-ip-ai-governance.md) (Phase 5 — Legal, IP & AI Governance)
 
 ## Team 3 — Coordination Roles
