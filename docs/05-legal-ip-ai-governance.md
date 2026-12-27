@@ -86,5 +86,4 @@ Khanuma (Operations Coordinator)  Stage 05
 
 
 
-## 5. Legal Actions & Costs — First 90 Days
-*In progress*
+
