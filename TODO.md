@@ -46,14 +46,14 @@
 ---
 
 ## Phase 4: Financial Plan & Funding (LO3)
-- [ ] Separate **fixed costs** and **variable costs** per unit/customer.
-- [ ] Calculate unit contribution margin and **break-even point**.
-- [ ] Build revenue, cost, profit, and cash flow projections (*operating*, *investing*, *financing*), including a **conservative low-sales scenario**.
-- [ ] Calculate *burn rate*, *runway*, and define a minimum safety cash buffer.
-- [ ] Select 3–5 actionable **KPIs** with definition, target, data source, and owner.
-- [ ] Define the **Funding Ask**:
-  - [ ] Exact amount (startup + cumulative losses to break-even + reserve) and chosen source (*angel*, VC, grant, etc.).
-  - [ ] Use of funds breakdown tied to concrete validation/growth milestones.
+- [x] Separate **fixed costs** and **variable costs** per unit/customer ([04-financial-plan.md](./docs/04-financial-plan.md)).
+- [x] Calculate unit contribution margin and **break-even point** ([04-financial-plan.md](./docs/04-financial-plan.md)).
+- [x] Build revenue, cost, profit, and cash flow projections (*operating*, *investing*, *financing*), including a **conservative low-sales scenario** ([04-financial-plan.md](./docs/04-financial-plan.md)).
+- [x] Calculate *burn rate*, *runway*, and define a minimum safety cash buffer ([04-financial-plan.md](./docs/04-financial-plan.md)).
+- [x] Select 3–5 actionable **KPIs** with definition, target, data source, and owner ([03-business-model.md](./docs/03-business-model.md)).
+- [x] Define the **Funding Ask** ([04-financial-plan.md](./docs/04-financial-plan.md)):
+  - [x] Exact amount (startup + cumulative losses to break-even + reserve) and chosen source (*angel*, VC, grant, etc.).
+  - [x] Use of funds breakdown tied to concrete validation/growth milestones.
 
 ---
 
