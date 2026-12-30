@@ -58,11 +58,11 @@
 ---
 
 ## Phase 5: Legal Foundations, IP & AI Governance (LO4)
-- [ ] Map **Intellectual Property (IP)** assets (code, brand, content, design, data, know-how) and choose protection (copyright, trademark, trade secret, patent, licensing).
-- [ ] Define **Founder Agreement** (roles, time commitment, equity split, decision-making, IP ownership, founder exit).
-- [ ] Identify key contracts needed (customers, suppliers, partners) and recommended legal structure.
-- [ ] Establish **data & AI governance** policy (permitted sources, privacy, approved AI tools, mandatory human review).
-- [ ] Include legal actions and costs in the first 90-day plan.
+- [x] Map **Intellectual Property (IP)** assets (code, brand, content, design, data, know-how) and choose protection (copyright, trademark, trade secret, patent, licensing) ([05-legal-ip-ai-governance.md](./docs/05-legal-ip-ai-governance.md)).
+- [x] Define **Founder Agreement** (roles, time commitment, equity split, decision-making, IP ownership, founder exit) ([05-legal-ip-ai-governance.md](./docs/05-legal-ip-ai-governance.md)).
+- [x] Identify key contracts needed (customers, suppliers, partners) and recommended legal structure ([05-legal-ip-ai-governance.md](./docs/05-legal-ip-ai-governance.md)).
+- [x] Establish **data & AI governance** policy (permitted sources, privacy, approved AI tools, mandatory human review) ([05-legal-ip-ai-governance.md](./docs/05-legal-ip-ai-governance.md)).
+- [x] Include legal actions and costs in the first 90-day plan ([05-legal-ip-ai-governance.md](./docs/05-legal-ip-ai-governance.md)).
 
 ---
 

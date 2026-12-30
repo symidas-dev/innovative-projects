@@ -1383,17 +1383,17 @@
           <span class="stage__title">Team, Identity &amp; Organization</span>
         </div>
       </li>
-      <li class="stage stage--current" data-stage="2" role="button" tabindex="0" aria-current="step" aria-pressed="false" style="--i: 1;">
+      <li class="stage stage--done" data-stage="2" role="button" tabindex="0" aria-pressed="false" style="--i: 1;">
         <span class="stage__dot" aria-hidden="true"></span>
         <div class="stage__content">
-          <span class="stage__step">02 · Active</span>
+          <span class="stage__step">02 · Done</span>
           <span class="stage__title">Problem, Scope &amp; Work Plan</span>
         </div>
       </li>
-      <li class="stage" data-stage="3" role="button" tabindex="0" aria-pressed="false" style="--i: 2;">
+      <li class="stage stage--current" data-stage="3" role="button" tabindex="0" aria-current="step" aria-pressed="false" style="--i: 2;">
         <span class="stage__dot" aria-hidden="true"></span>
         <div class="stage__content">
-          <span class="stage__step">03</span>
+          <span class="stage__step">03 · Active</span>
           <span class="stage__title">Business Model &amp; MVP</span>
         </div>
       </li>
@@ -1404,10 +1404,10 @@
           <span class="stage__title">Financial Plan &amp; Funding</span>
         </div>
       </li>
-      <li class="stage" data-stage="5" role="button" tabindex="0" aria-pressed="false" style="--i: 4;">
+      <li class="stage stage--done" data-stage="5" role="button" tabindex="0" aria-pressed="false" style="--i: 4;">
         <span class="stage__dot" aria-hidden="true"></span>
         <div class="stage__content">
-          <span class="stage__step">05</span>
+          <span class="stage__step">05 · Done</span>
           <span class="stage__title">Legal, IP &amp; AI Governance</span>
         </div>
       </li>
@@ -1659,7 +1659,7 @@
             'Lecture 3 (IP2_lecture3_presentation.pdf): Pitch Q14 (City Lens Ownership, Contracts, Data & AI slide)'
           ],
           deliverables: [
-            { name: '<a class="ref-link" href="./docs/05-legal-ip-ai-governance.md" target="_blank" rel="noopener">docs/05-legal-ip-ai-governance.md</a> (IP map, founder & contract terms, GDPR & AI rules)', done: false }
+            { name: '<a class="ref-link" href="./docs/05-legal-ip-ai-governance.md" target="_blank" rel="noopener">docs/05-legal-ip-ai-governance.md</a> (IP map, founder & contract terms, GDPR & AI rules)', done: true }
           ],
           steps: [
             {
@@ -2253,7 +2253,7 @@
           action: 'Define Discovery, Solution Design, and Test & Decide packages with owners and early warning signs.'
         },
         {
-          id: 'p5-legal', name: 'Phase 5 · Legal, IP & AI Governance (Khanuma)', start: '2026-12-16', end: '2027-01-04', progress: 0, dependencies: 'p1-setup, any-mentors', ownerId: 'khanuma',
+          id: 'p5-legal', name: 'Phase 5 · Legal, IP & AI Governance (Khanuma)', start: '2026-12-16', end: '2027-01-04', progress: 100, dependencies: 'p1-setup, any-mentors', ownerId: 'khanuma',
           purpose: 'Protect Rexeat assets and show responsible data & AI rules (Q14, LO4).',
           action: 'Map IP (code, brand, data), draft founder agreement & contracts, and set AI verification rules.'
         },
