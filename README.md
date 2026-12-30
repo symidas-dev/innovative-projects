@@ -5,7 +5,7 @@
 Team project for **Innovative Project 2** (Algebra University — Filip Ćurko, PhD).
 
 - **Project Hub (GitHub Pages):** https://symidas-dev.github.io/innovative-projects/
-- **Final Deliverable:** Investor Pitch in English (max 15 minutes + Q&A) on **January 15, 2027 (19:45–20:00)**.
+- **Final Deliverable:** Investor Pitch in English (max 15 minutes + Q&A) on **January 15, 2027 at 19:30 (Room F8; session 18:30–20:00)**.
 - **Official Exam Registration:** **February 2027**.
 - **Step-by-step Checklist:** [TODO.md](./TODO.md)
 - **Project Documents:**
