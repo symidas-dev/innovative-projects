@@ -609,9 +609,9 @@
     Chart.defaults.font.family = '"Plus Jakarta Sans", sans-serif';
     Chart.defaults.color = '#5A655E';
 
-    // Slide 2: Horizontal Bar Chart (replaces pie chart per pitch-deck-design)
+    // Slide 2: Pie Chart (Use of Funds)
     new Chart(document.getElementById("useOfFundsChart"), {
-      type: "bar",
+      type: "pie",
       data: {
         labels: [
           "Marketing & Sales (35%)",
@@ -620,31 +620,19 @@
           "Legal, IP & Accounting (15%)"
         ],
         datasets: [{
-          label: "Allocation (€)",
           data: [7000, 5000, 5000, 3000],
           backgroundColor: ["#173B2B", "#3D7A5C", "#A8D5BA", "#DCE3DD"],
-          borderRadius: 4,
-          barThickness: 28
+          borderColor: "#FFFFFF",
+          borderWidth: 2
         }]
       },
       options: {
-        indexAxis: "y",
         responsive: true,
         maintainAspectRatio: false,
         plugins: {
-          legend: { display: false },
+          legend: { position: "bottom" },
           tooltip: {
-            callbacks: { label: ctx => ` €${ctx.parsed.x.toLocaleString()}` }
-          }
-        },
-        scales: {
-          x: {
-            beginAtZero: true,
-            grid: { color: "#EEF1EE" },
-            ticks: { callback: v => `€${v.toLocaleString()}` }
-          },
-          y: {
-            grid: { display: false }
+            callbacks: { label: ctx => ` €${ctx.parsed.toLocaleString()}` }
           }
         }
       }
