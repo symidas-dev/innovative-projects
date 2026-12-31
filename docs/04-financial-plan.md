@@ -1,6 +1,7 @@
 # 04 Financial Plan & Funding Ask — Rexeat
 
 **Owner:** Midas (Commercial Coordinator) · **Team 3** · **Pitch questions:** Q10, Q11  
+**Excel Workbook (Formula-Driven):** [Rexeat_Financial_Plan.xlsx](./Rexeat_Financial_Plan.xlsx)  
 **Aligned with:** [03-business-model.md](./03-business-model.md) · [05-legal-ip-ai-governance.md](./05-legal-ip-ai-governance.md)
 
 ---
