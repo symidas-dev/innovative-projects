@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rexeat — Financial Pitch Deck</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --dark-green: #1E4D38;
+      --mid-green: #2E6F52;
+      --mint: #8BC9A8;
+      --soft-bg: #EEF7F2;
+      --white: #FFFFFF;
+      --text-dark: #1A202C;
+      --text-muted: #4A5568;
+      --border: #D0E2D8;
+      --shadow: 0 10px 30px rgba(30, 77, 56, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--soft-bg);
+      color: var(--text-dark);
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .topbar {
+      height: 56px;
+      background: var(--dark-green);
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 28px;
+      flex-shrink: 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: 0.02em;
+    }
+
+    .brand-badge {
+      background: var(--mint);
+      color: var(--dark-green);
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      background: rgba(255, 255, 255, 0.14);
+      color: var(--white);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .btn:hover {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    .btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .slide-counter {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--mint);
+      min-width: 52px;
+      text-align: center;
+    }
+
+    .deck {
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+      padding: 28px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .slide {
+      display: none;
+      width: 100%;
+      max-width: 1200px;
+      height: 100%;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      padding: 34px 42px;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow-y: auto;
+    }
+
+    .slide.active {
+      display: flex;
+    }
+
+    .slide-header {
+      border-bottom: 2px solid var(--soft-bg);
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+    }
+
+    .slide-kicker {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--mid-green);
+      margin-bottom: 4px;
+    }
+
+    .slide-title {
+      font-size: 1.85rem;
+      font-weight: 800;
+      color: var(--dark-green);
+      line-height: 1.2;
+    }
+
+    .slide-subtitle {
+      font-size: 0.98rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      margin: 18px 0;
+    }
+
+    .kpi-card {
+      background: var(--soft-bg);
+      border: 1px solid var(--border);
+      border-bottom: 4px solid var(--dark-green);
+      border-radius: 12px;
+      padding: 20px 18px;
+    }
+
+    .kpi-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .kpi-value {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--dark-green);
+    }
+
+    .kpi-note {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    .ask-banner {
+      background: linear-gradient(135deg, var(--dark-green), var(--mid-green));
+      color: var(--white);
+      border-radius: 14px;
+      padding: 24px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .ask-banner h2 {
+      font-size: 1.45rem;
+      margin-bottom: 6px;
+    }
+
+    .ask-banner p {
+      font-size: 0.95rem;
+      color: var(--soft-bg);
+      max-width: 700px;
+    }
+
+    .ask-pill {
+      background: var(--mint);
+      color: var(--dark-green);
+      font-weight: 800;
+      font-size: 1.1rem;
+      padding: 12px 20px;
+      border-radius: 10px;
+      white-space: nowrap;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 28px;
+      align-items: center;
+      flex: 1;
+    }
+
+    .chart-box {
+      position: relative;
+      width: 100%;
+      height: 350px;
+      background: #FAFCFB;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .chart-box-wide {
+      position: relative;
+      width: 100%;
+      height: 370px;
+      background: #FAFCFB;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    th {
+      background: var(--dark-green);
+      color: var(--white);
+      text-align: left;
+      padding: 10px 12px;
+      font-weight: 700;
+    }
+
+    td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    tr:nth-child(even) td {
+      background: var(--soft-bg);
+    }
+
+    .num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+    }
+
+    .highlight-strip {
+      display: flex;
+      gap: 16px;
+      margin-top: 14px;
+    }
+
+    .highlight-chip {
+      flex: 1;
+      background: var(--soft-bg);
+      border-left: 4px solid var(--mid-green);
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+    }
+
+    .highlight-chip strong {
+      color: var(--dark-green);
+    }
+
+    .ue-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .ue-item {
+      background: var(--soft-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+
+    .ue-item .lbl {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .ue-item .val {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--dark-green);
+      margin-top: 4px;
+    }
+
+    .download-bar {
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--soft-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 18px;
+      font-size: 0.9rem;
+    }
+
+    .download-link {
+      background: var(--dark-green);
+      color: var(--white);
+      text-decoration: none;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.86rem;
+    }
+
+    .notes-drawer {
+      display: none;
+      background: #143627;
+      color: var(--soft-bg);
+      padding: 14px 28px;
+      font-size: 0.9rem;
+      line-height: 1.45;
+      border-top: 2px solid var(--mint);
+      flex-shrink: 0;
+    }
+
+    .notes-drawer.open {
+      display: block;
+    }
+
+    .notes-drawer strong {
+      color: var(--mint);
+      margin-right: 8px;
+    }
+
+    @media print {
+      body {
+        height: auto;
+        overflow: visible;
+        background: var(--white);
+      }
+      .topbar, .notes-drawer {
+        display: none !important;
+      }
+      .deck {
+        display: block;
+        padding: 0;
+        overflow: visible;
+      }
+      .slide {
+        display: flex !important;
+        box-shadow: none;
+        border: 1px solid var(--border);
+        page-break-after: always;
+        height: auto;
+        margin-bottom: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span>Rexeat — Financial Pitch</span>
+      <span class="brand-badge">Pre-Seed · €20k Ask</span>
+    </div>
+    <div class="controls">
+      <button class="btn" id="prevBtn" title="Previous Slide (Left Arrow)">← Prev</button>
+      <span class="slide-counter" id="slideCounter">1 / 5</span>
+      <button class="btn" id="nextBtn" title="Next Slide (Right Arrow)">Next →</button>
+      <button class="btn" id="notesBtn" title="Toggle Speaker Notes (N)">Notes (N)</button>
+      <button class="btn" id="printBtn" title="Print or Save as PDF">Print / PDF</button>
+    </div>
+  </header>
+
+  <main class="deck">
+    <!-- SLIDE 1 -->
+    <section class="slide active" data-notes="Open with the ask: €20,000 for 10% equity (€200k post-money valuation, 36-month minimum holding period). Emphasize that founders take €0 salary in Year 1 (100% sweat equity), so every euro funds growth, product, and a 25% safety buffer.">
+      <div class="slide-header">
+        <div class="slide-kicker">Slide 1 · Executive Summary</div>
+        <h1 class="slide-title">Rexeat — Pre-Seed Business Angel Pitch</h1>
+        <p class="slide-subtitle">Multilingual digital QR menus with EU allergen compliance for independent restaurants</p>
+      </div>
+
+      <div class="ask-banner">
+        <div>
+          <h2>Business Angel Ask: €20,000 for 10% Equity</h2>
+          <p>Implied post-money valuation of <strong>€200,000</strong> · 36-month minimum holding period · 100% founder sweat equity in Year 1 (€0 salaries) so capital goes directly to customer acquisition and runway.</p>
+        </div>
+        <div class="ask-pill">€20,000 / 10%</div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">Pro Tier Price (ARPU)</div>
+          <div class="kpi-value">€19 / mo</div>
+          <div class="kpi-note">Unlimited languages + EU allergens</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Gross Margin</div>
+          <div class="kpi-value">92.1%</div>
+          <div class="kpi-note">€17.50 unit margin (€1.50 var. cost)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Break-Even Point</div>
+          <div class="kpi-value">23 Pro</div>
+          <div class="kpi-note">€437 MRR covers €400/mo fixed costs</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Break-Even Timeline</div>
+          <div class="kpi-value">Month 6</div>
+          <div class="kpi-note">Base Case (P50) · Month 10 in P10</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 2 -->
+    <section class="slide" data-notes="Explain how the €20,000 is allocated: 35% (€7,000) goes directly to Marketing & Sales in Spain to reach 65+ Pro restaurants; 25% (€5,000) to Product & UX/UI; 15% (€3,000) to Croatian j.d.o.o. legal setup, EU trademark, and Year 1 accounting; and 25% (€5,000) stays in a Liquidity Reserve.">
+      <div class="slide-header">
+        <div class="slide-kicker">Slide 2 · Capital Allocation</div>
+        <h1 class="slide-title">Use of Funds (€20,000)</h1>
+        <p class="slide-subtitle">Lean, milestone-driven allocation with a built-in 25% liquidity buffer</p>
+      </div>
+
+      <div class="two-col">
+        <div class="chart-box">
+          <canvas id="useOfFundsChart"></canvas>
+        </div>
+        <div>
+          <table>
+            <thead>
+              <tr>
+                <th>Category</th>
+                <th class="num">Share</th>
+                <th class="num">Amount</th>
+                <th>Milestone Unlocked</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Marketing &amp; Sales (Spain)</strong></td>
+                <td class="num">35%</td>
+                <td class="num">€7,000</td>
+                <td>QR demo kits, local outreach &amp; 65+ Pro restaurants</td>
+              </tr>
+              <tr>
+                <td><strong>Product &amp; UX/UI</strong></td>
+                <td class="num">25%</td>
+                <td class="num">€5,000</td>
+                <td>Production hosting, translation APIs &amp; UX polish</td>
+              </tr>
+              <tr>
+                <td><strong>Legal, IP &amp; Accounting</strong></td>
+                <td class="num">15%</td>
+                <td class="num">€3,000</td>
+                <td>Croatian j.d.o.o., EU trademark, GDPR/ToS &amp; Y1 books</td>
+              </tr>
+              <tr>
+                <td><strong>Liquidity Reserve</strong></td>
+                <td class="num">25%</td>
+                <td class="num">€5,000</td>
+                <td>18-month safety buffer (protects P10 runway)</td>
+              </tr>
+              <tr>
+                <td><strong>Total Funding Ask</strong></td>
+                <td class="num">100%</td>
+                <td class="num">€20,000</td>
+                <td>Break-even (~23 Pro) &amp; repeatable SaaS engine</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 3 -->
+    <section class="slide" data-notes="Point to the crossover at Month 6: with 25 paying Pro restaurants (€475 monthly revenue vs. €437.50 operating costs), Rexeat becomes cash-flow positive on a monthly basis. By Month 12, 65 Pro restaurants generate €1,235/mo MRR against €497.50 operating costs.">
+      <div class="slide-header">
+        <div class="slide-kicker">Slide 3 · Path to Profitability</div>
+        <h1 class="slide-title">Break-Even Crossover (12M Base Case P50)</h1>
+        <p class="slide-subtitle">Monthly Revenue vs. Operating Costs (Variable + €400/mo Fixed)</p>
+      </div>
+
+      <div class="chart-box-wide">
+        <canvas id="breakEvenChart"></canvas>
+      </div>
+
+      <div class="highlight-strip">
+        <div class="highlight-chip"><strong>Break-Even Threshold:</strong> 23 Pro restaurants (€437 MRR)</div>
+        <div class="highlight-chip"><strong>Month 6 Crossover:</strong> 25 Pro · €475 Revenue vs. €437.50 Costs</div>
+        <div class="highlight-chip"><strong>Month 12 Run-Rate:</strong> 65 Pro · €1,235/mo MRR (+€737.50/mo net)</div>
+      </div>
+    </section>
+
+    <!-- SLIDE 4 -->
+    <section class="slide" data-notes="Show downside protection: even in our Conservative P10 stress test (50% slower customer growth), Rexeat still reaches break-even in Month 10 (24 Pro restaurants) and finishes Year 1 with over €16,000 in cash. The business never runs out of money.">
+      <div class="slide-header">
+        <div class="slide-kicker">Slide 4 · Downside Protection</div>
+        <h1 class="slide-title">12-Month Cash Runway: Base (P50) vs. Conservative (P10)</h1>
+        <p class="slide-subtitle">Starting from €20,000 Angel investment (including €2,000 one-time legal setup in Month 1)</p>
+      </div>
+
+      <div class="chart-box-wide">
+        <canvas id="runwayChart"></canvas>
+      </div>
+
+      <div class="highlight-strip">
+        <div class="highlight-chip"><strong>Base Case (P50) Y1 Cash:</strong> €19,310 ending cash (65 Pro)</div>
+        <div class="highlight-chip"><strong>Conservative (P10) Y1 Cash:</strong> €16,084 ending cash (30 Pro)</div>
+        <div class="highlight-chip"><strong>Stress-Test Result:</strong> Break-even in Month 10 even at 50% slower growth</div>
+      </div>
+    </section>
+
+    <!-- SLIDE 5 -->
+    <section class="slide" data-notes="Close with unit economics and risk discipline: 92.1% gross margin gives us strong operating leverage, and every financial risk has a clear early-warning trigger and pre-agreed response plan.">
+      <div class="slide-header">
+        <div class="slide-kicker">Slide 5 · Unit Economics &amp; Risk Guardrails</div>
+        <h1 class="slide-title">Unit Economics, Financial Risks &amp; Model</h1>
+        <p class="slide-subtitle">Built for capital efficiency, clear triggers, and full transparency</p>
+      </div>
+
+      <div class="ue-grid">
+        <div class="ue-item">
+          <div class="lbl">Pro ARPU</div>
+          <div class="val">€19.00 / mo</div>
+        </div>
+        <div class="ue-item">
+          <div class="lbl">Variable Cost</div>
+          <div class="val">€1.50 / mo</div>
+        </div>
+        <div class="ue-item">
+          <div class="lbl">Fixed Costs (Y1)</div>
+          <div class="val">€400 / mo</div>
+        </div>
+        <div class="ue-item">
+          <div class="lbl">Founder Salaries (Y1)</div>
+          <div class="val">€0 (Sweat Equity)</div>
+        </div>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Financial Risk</th>
+            <th>Early Warning Signal</th>
+            <th>Response Plan</th>
+            <th>Owner</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Sales Risk (slower uptake)</strong></td>
+            <td>&lt;10 Pro restaurants by Month 4</td>
+            <td>Pause paid ads; focus 100% on warm intros + refine Free-to-Pro trigger</td>
+            <td>Midas</td>
+          </tr>
+          <tr>
+            <td><strong>Cash Flow Risk (late payments)</strong></td>
+            <td>&gt;15% failed monthly card renewals</td>
+            <td>Enforce upfront monthly Stripe billing; automated dunning reminders</td>
+            <td>Midas</td>
+          </tr>
+          <tr>
+            <td><strong>Cost Risk (legal/API overrun)</strong></td>
+            <td>Legal or hosting &gt;20% above plan</td>
+            <td>Cap discretionary spend; freeze non-essential tools until MRR &gt;€600</td>
+            <td>Khanuma</td>
+          </tr>
+          <tr>
+            <td><strong>Funding Risk (Angel delay)</strong></td>
+            <td>No committed Angel by launch</td>
+            <td>Bootstrap MVP + pursue non-dilutive ZICER/HAMAG-BICRO startup grants</td>
+            <td>Midas</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="download-bar">
+        <span>Full dynamic Excel model (5 sheets, live formulas &amp; Pitch Summary): <strong>docs/Rexeat_Financial_Plan.xlsx</strong></span>
+        <a class="download-link" href="docs/Rexeat_Financial_Plan.xlsx" download>Download Excel Model</a>
+      </div>
+    </section>
+  </main>
+
+  <aside class="notes-drawer" id="notesDrawer">
+    <strong>Speaker Notes:</strong> <span id="notesText"></span>
+  </aside>
+
+  <script>
+    const PRO_PRICE = 19;
+    const VAR_COST = 1.5;
+    const FIXED_COSTS = 400;
+    const LEGAL_SETUP = 2000;
+    const ANGEL_ASK = 20000;
+
+    const months = ["M1", "M2", "M3", "M4", "M5", "M6", "M7", "M8", "M9", "M10", "M11", "M12"];
+    const baseCustomers = [3, 5, 8, 13, 19, 25, 31, 38, 45, 52, 58, 65];
+    const p10Customers  = [2, 3, 4, 6, 9, 12, 15, 18, 21, 24, 27, 30];
+
+    const baseRevenue = baseCustomers.map(c => c * PRO_PRICE);
+    const baseOpCosts = baseCustomers.map(c => c * VAR_COST + FIXED_COSTS);
+
+    function calcCashSeries(customers) {
+      let cash = ANGEL_ASK;
+      return customers.map((c, idx) => {
+        const rev = c * PRO_PRICE;
+        const varC = c * VAR_COST;
+        const legal = idx === 0 ? LEGAL_SETUP : 0;
+        cash += rev - varC - FIXED_COSTS - legal;
+        return Number(cash.toFixed(2));
+      });
+    }
+
+    const baseCash = calcCashSeries(baseCustomers);
+    const p10Cash = calcCashSeries(p10Customers);
+
+    new Chart(document.getElementById("useOfFundsChart"), {
+      type: "doughnut",
+      data: {
+        labels: [
+          "Marketing & Sales (35%)",
+          "Product & UX/UI (25%)",
+          "Legal, IP & Accounting (15%)",
+          "Liquidity Reserve (25%)"
+        ],
+        datasets: [{
+          data: [7000, 5000, 3000, 5000],
+          backgroundColor: ["#1E4D38", "#2E6F52", "#8BC9A8", "#CFEAD9"],
+          borderColor: "#FFFFFF",
+          borderWidth: 2
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { position: "bottom" },
+          tooltip: {
+            callbacks: {
+              label: ctx => ` €${ctx.parsed.toLocaleString()}`
+            }
+          }
+        }
+      }
+    });
+
+    new Chart(document.getElementById("breakEvenChart"), {
+      type: "line",
+      data: {
+        labels: months,
+        datasets: [
+          {
+            label: "Monthly Revenue (Base P50)",
+            data: baseRevenue,
+            borderColor: "#1E4D38",
+            backgroundColor: "rgba(30, 77, 56, 0.12)",
+            borderWidth: 3,
+            tension: 0.25,
+            fill: true
+          },
+          {
+            label: "Operating Costs (Var + Fixed €400)",
+            data: baseOpCosts,
+            borderColor: "#C05621",
+            borderDash: [6, 4],
+            borderWidth: 2.5,
+            tension: 0.1,
+            fill: false
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { position: "bottom" }
+        },
+        scales: {
+          y: {
+            beginAtZero: true,
+            ticks: { callback: v => `€${v}` }
+          }
+        }
+      }
+    });
+
+    new Chart(document.getElementById("runwayChart"), {
+      type: "line",
+      data: {
+        labels: months,
+        datasets: [
+          {
+            label: "Ending Cash — Base Case (P50)",
+            data: baseCash,
+            borderColor: "#1E4D38",
+            backgroundColor: "rgba(30, 77, 56, 0.10)",
+            borderWidth: 3,
+            tension: 0.25,
+            fill: true
+          },
+          {
+            label: "Ending Cash — Conservative (P10)",
+            data: p10Cash,
+            borderColor: "#2E6F52",
+            borderDash: [6, 4],
+            borderWidth: 2.5,
+            tension: 0.25,
+            fill: false
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { position: "bottom" }
+        },
+        scales: {
+          y: {
+            min: 14000,
+            ticks: { callback: v => `€${v.toLocaleString()}` }
+          }
+        }
+      }
+    });
+
+    const slides = Array.from(document.querySelectorAll(".slide"));
+    const counterEl = document.getElementById("slideCounter");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const notesBtn = document.getElementById("notesBtn");
+    const printBtn = document.getElementById("printBtn");
+    const notesDrawer = document.getElementById("notesDrawer");
+    const notesText = document.getElementById("notesText");
+
+    let current = 0;
+
+    function showSlide(index) {
+      current = Math.max(0, Math.min(slides.length - 1, index));
+      slides.forEach((s, i) => s.classList.toggle("active", i === current));
+      counterEl.textContent = `${current + 1} / ${slides.length}`;
+      prevBtn.disabled = current === 0;
+      nextBtn.disabled = current === slides.length - 1;
+      notesText.textContent = slides[current].dataset.notes || "";
+    }
+
+    prevBtn.addEventListener("click", () => showSlide(current - 1));
+    nextBtn.addEventListener("click", () => showSlide(current + 1));
+    notesBtn.addEventListener("click", () => notesDrawer.classList.toggle("open"));
+    printBtn.addEventListener("click", () => window.print());
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight" || e.key === " ") {
+        e.preventDefault();
+        showSlide(current + 1);
+      } else if (e.key === "ArrowLeft") {
+        showSlide(current - 1);
+      } else if (e.key.toLowerCase() === "n") {
+        notesDrawer.classList.toggle("open");
+      }
+    });
+
+    showSlide(0);
+  </script>
+</body>
+</html>
