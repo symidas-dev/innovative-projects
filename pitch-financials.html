@@ -354,7 +354,7 @@
     <section class="slide active" data-notes="Open with the €20,000 ask for 10% equity (€200k post-money, 36-month minimum holding period). Highlight 100% founder sweat equity in Year 1 (€0 salaries) so every euro funds growth and runway.">
       <div class="slide-top">
         <div class="brand-mark">Rexeat</div>
-        <div class="slide-index">01 / 05</div>
+        <div class="slide-index">01 / 06</div>
       </div>
 
       <div class="hero-grid">
@@ -397,7 +397,7 @@
     <section class="slide" data-notes="Explain the €20,000 allocation: 35% (€7,000) goes to Marketing & Sales in Spain to reach 65+ Pro restaurants; 25% (€5,000) to Product & UX/UI; 15% (€3,000) to Croatian j.d.o.o. legal setup & EU trademark; and 25% (€5,000) stays in a Liquidity Reserve.">
       <div class="slide-top">
         <div class="brand-mark">Rexeat</div>
-        <div class="slide-index">02 / 05</div>
+        <div class="slide-index">02 / 06</div>
       </div>
 
       <div>
@@ -439,7 +439,7 @@
     <section class="slide" data-notes="Point to the crossover at Month 6: with 25 paying Pro restaurants (€475 monthly revenue vs. €437.50 operating costs), Rexeat becomes cash-flow positive on a monthly basis. By Month 12, 65 Pro restaurants generate €1,235/mo MRR.">
       <div class="slide-top">
         <div class="brand-mark">Rexeat</div>
-        <div class="slide-index">03 / 05</div>
+        <div class="slide-index">03 / 06</div>
       </div>
 
       <div>
@@ -477,7 +477,7 @@
     <section class="slide" data-notes="Show downside protection: even in our Conservative P10 stress test (50% slower customer growth), Rexeat still reaches break-even in Month 10 (24 Pro restaurants) and finishes Year 1 with €16,084 in cash.">
       <div class="slide-top">
         <div class="brand-mark">Rexeat</div>
-        <div class="slide-index">04 / 05</div>
+        <div class="slide-index">04 / 06</div>
       </div>
 
       <div>
@@ -492,7 +492,7 @@
         <div class="takeaway-bar">
           <div class="takeaway-item">
             <span>Base Case (P50) Y1 Ending Cash</span>
-            <strong>€19,310 (65 Pro)</strong>
+            <strong>€19,518 (65 Pro)</strong>
           </div>
           <div class="takeaway-item">
             <span>Conservative (P10) Y1 Ending Cash</span>
@@ -511,11 +511,53 @@
       </div>
     </section>
 
-    <!-- SLIDE 5: RISK GUARDRAILS & EXCEL MODEL -->
+    <!-- SLIDE 5: CASH INFLOWS & OUTFLOWS -->
+    <section class="slide" data-notes="Explain the Year 1 cash flow balance: €26,859 total inflows (€20,000 Business Angel equity + €6,859 Pro sales). Zero debt repayment (€0) because 100% of external funding is equity. Only €7,341.50 is spent on operations and legal setup, leaving €19,517.50 (72.7%) safely in cash.">
+      <div class="slide-top">
+        <div class="brand-mark">Rexeat</div>
+        <div class="slide-index">05 / 06</div>
+      </div>
+
+      <div>
+        <h1>Year 1 Cash Inflows &amp; Outflows</h1>
+        <p class="lead">Where every euro comes from (sales vs. equity) and where it goes (operations, zero debt, and cash).</p>
+      </div>
+
+      <div class="split">
+        <div class="chart-wrap">
+          <canvas id="inflowOutflowChart"></canvas>
+        </div>
+        <ul class="bullets">
+          <li>
+            <strong>Inflows · €26,859 Total</strong>
+            €20,000 Business Angel Equity (74.5%) + €6,859 Pro Sales Revenue (25.5%).
+          </li>
+          <li>
+            <strong>Operating &amp; Legal Outflows · €7,341.50</strong>
+            €4,800 Fixed Costs + €2,000 One-Time Legal/IP + €541.50 Variable Costs (27.3%).
+          </li>
+          <li>
+            <strong>Debt Repayment · €0 (Debt-Free)</strong>
+            100% equity financing — zero interest or principal burden in Year 1.
+          </li>
+          <li>
+            <strong>Retained in Cash · €19,517.50 (72.7%)</strong>
+            Net cash preserved at Year 1 close to fund Year 2 expansion.
+          </li>
+        </ul>
+      </div>
+
+      <div class="footer-action">
+        <span>Balanced Year 1 cash bridge: Total Inflows (€26,859) = Outflows (€7,341.50) + Ending Cash (€19,517.50)</span>
+        <span>Source: 12M Base Case sheet</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: RISK GUARDRAILS & EXCEL MODEL -->
     <section class="slide" data-notes="Close with risk discipline: every financial risk has an objective early-warning trigger and a pre-agreed response plan. The full dynamic Excel model is available for due diligence.">
       <div class="slide-top">
         <div class="brand-mark">Rexeat</div>
-        <div class="slide-index">05 / 05</div>
+        <div class="slide-index">06 / 06</div>
       </div>
 
       <div>
@@ -721,6 +763,65 @@
           x: { grid: { display: false } },
           y: {
             min: 14000,
+            grid: { color: "#EEF1EE" },
+            ticks: { callback: v => `€${v.toLocaleString()}` }
+          }
+        }
+      }
+    });
+
+    // Slide 5: Year 1 Cash Inflows & Outflows Stacked Bar
+    const totalSalesY1 = baseRevenue.reduce((a, b) => a + b, 0);
+    const totalVarY1 = baseCustomers.reduce((a, c) => a + c * VAR_COST, 0);
+    const totalFixedY1 = FIXED_COSTS * 12;
+    const endingCashY1 = ANGEL_ASK + totalSalesY1 - totalVarY1 - totalFixedY1 - LEGAL_SETUP;
+
+    new Chart(document.getElementById("inflowOutflowChart"), {
+      type: "bar",
+      data: {
+        labels: ["Total Inflows (€26,859)", "Outflows & Cash (€26,859)"],
+        datasets: [
+          {
+            label: "Angel Equity (€20,000)",
+            data: [ANGEL_ASK, 0],
+            backgroundColor: "#173B2B"
+          },
+          {
+            label: "Sales Revenue (€6,859)",
+            data: [totalSalesY1, 0],
+            backgroundColor: "#3D7A5C"
+          },
+          {
+            label: "Fixed + Var + Legal (€7,341.50)",
+            data: [0, totalFixedY1 + totalVarY1 + LEGAL_SETUP],
+            backgroundColor: "#B45309"
+          },
+          {
+            label: "Debt Repayment (€0)",
+            data: [0, 0],
+            backgroundColor: "#DCE3DD"
+          },
+          {
+            label: "Retained in Cash (€19,517.50)",
+            data: [0, endingCashY1],
+            backgroundColor: "#A8D5BA"
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { position: "bottom" },
+          tooltip: {
+            callbacks: { label: ctx => ` ${ctx.dataset.label}: €${ctx.parsed.y.toLocaleString()}` }
+          }
+        },
+        scales: {
+          x: { stacked: true, grid: { display: false } },
+          y: {
+            stacked: true,
+            beginAtZero: true,
             grid: { color: "#EEF1EE" },
             ticks: { callback: v => `€${v.toLocaleString()}` }
           }
