@@ -53,6 +53,7 @@
       flex-direction: column;
       justify-content: space-between;
       background: var(--bg);
+      overflow-y: auto;
     }
 
     .slide.active {
@@ -341,6 +342,7 @@
     }
 
     @media print {
+      @page { size: landscape; margin: 0; }
       html, body { height: auto; overflow: visible; }
       .floating-nav, .notes-panel { display: none !important; }
       .stage { display: block; height: auto; }
@@ -393,8 +395,8 @@
       </div>
     </section>
 
-    <!-- SLIDE 2: USE OF FUNDS (HORIZONTAL BAR, NO PIE CHART) -->
-    <section class="slide" data-notes="Explain the €20,000 allocation: 35% (€7,000) goes to Marketing & Sales in Spain to reach 65+ Pro restaurants; 25% (€5,000) to Product & UX/UI; 15% (€3,000) to Croatian j.d.o.o. legal setup & EU trademark; and 25% (€5,000) stays in a Liquidity Reserve.">
+    <!-- SLIDE 2: USE OF FUNDS (PIE CHART) -->
+    <section class="slide" data-notes="Explain the €20,000 18–24 month deployment plan: 35% (€7,000) goes to Marketing & Sales in Spain to reach 65+ Pro restaurants; 25% (€5,000) to Product & UX/UI; 15% (€3,000) to Croatian j.d.o.o. legal setup & EU trademark; and 25% (€5,000) stays in a Liquidity Reserve.">
       <div class="slide-top">
         <div class="brand-mark">Rexeat</div>
         <div class="slide-index">02 / 06</div>
@@ -402,7 +404,7 @@
 
       <div>
         <h1>Use of Funds (€20,000)</h1>
-        <p class="lead">Lean, milestone-driven allocation with a built-in 25% liquidity buffer.</p>
+        <p class="lead">18–24 month deployment envelope with a built-in 25% liquidity buffer (Year 1 is the initial lean phase).</p>
       </div>
 
       <div class="split">
@@ -474,7 +476,7 @@
     </section>
 
     <!-- SLIDE 4: CASH RUNWAY & STRESS TEST -->
-    <section class="slide" data-notes="Show downside protection: even in our Conservative P10 stress test (50% slower customer growth), Rexeat still reaches break-even in Month 10 (24 Pro restaurants) and finishes Year 1 with €16,084 in cash.">
+    <section class="slide" data-notes="Show downside protection: even in our Conservative P10 stress test (50% slower customer growth), Rexeat still reaches break-even in Month 10 (24 Pro restaurants) and finishes Year 1 with €16,192.50 in cash.">
       <div class="slide-top">
         <div class="brand-mark">Rexeat</div>
         <div class="slide-index">04 / 06</div>
@@ -492,11 +494,11 @@
         <div class="takeaway-bar">
           <div class="takeaway-item">
             <span>Base Case (P50) Y1 Ending Cash</span>
-            <strong>€19,518 (65 Pro)</strong>
+            <strong id="s4BaseCash">€19,535 (65 Pro)</strong>
           </div>
           <div class="takeaway-item">
             <span>Conservative (P10) Y1 Ending Cash</span>
-            <strong>€16,084 (30 Pro)</strong>
+            <strong id="s4P10Cash">€16,192.50 (30 Pro)</strong>
           </div>
           <div class="takeaway-item">
             <span>Conservative Break-Even</span>
@@ -512,7 +514,7 @@
     </section>
 
     <!-- SLIDE 5: CASH INFLOWS & OUTFLOWS -->
-    <section class="slide" data-notes="Explain the Year 1 cash flow balance: €26,859 total inflows (€20,000 Business Angel equity + €6,859 Pro sales). Zero debt repayment (€0) because 100% of external funding is equity. Only €7,341.50 is spent on operations and legal setup, leaving €19,517.50 (72.7%) safely in cash.">
+    <section class="slide" data-notes="Explain the Year 1 cash flow balance: €26,878 total inflows (€20,000 Business Angel equity + €6,878 Pro sales). Zero debt repayment (€0) because 100% of external funding is equity. Only €7,343 is spent in the lean Year 1 phase, leaving €19,535 (72.7%) in cash to fund Year 2 expansion across the 18–24 month Use of Funds plan.">
       <div class="slide-top">
         <div class="brand-mark">Rexeat</div>
         <div class="slide-index">05 / 06</div>
@@ -520,7 +522,7 @@
 
       <div>
         <h1>Year 1 Cash Inflows &amp; Outflows</h1>
-        <p class="lead">Where every euro comes from (sales vs. equity) and where it goes (operations, zero debt, and cash).</p>
+        <p class="lead">Lean Year 1 spend (€7,343) with zero debt — preserving €19,535 in cash for Year 2 scaling across the 18–24 month plan.</p>
       </div>
 
       <div class="chart-hero">
@@ -528,21 +530,21 @@
         <div class="takeaway-bar">
           <div class="takeaway-item">
             <span>Total Inflows</span>
-            <strong>€26,859 (€20k Equity + €6,859 Sales)</strong>
+            <strong id="s5Inflows">€26,878 (€20k Equity + €6,878 Sales)</strong>
           </div>
           <div class="takeaway-item">
             <span>Operating &amp; Legal Outflows</span>
-            <strong>€7,341.50 (Debt Repayment: €0)</strong>
+            <strong id="s5Outflows">€7,343 (Debt Repayment: €0)</strong>
           </div>
           <div class="takeaway-item">
             <span>Retained in Cash (Y1 Close)</span>
-            <strong>€19,517.50 (72.7% preserved)</strong>
+            <strong id="s5Cash">€19,535 (72.7% preserved)</strong>
           </div>
         </div>
       </div>
 
       <div class="footer-action">
-        <span>Balanced Year 1 cash bridge: Total Inflows (€26,859) = Outflows (€7,341.50) + Ending Cash (€19,517.50)</span>
+        <span id="s5Footer">Balanced Year 1 cash bridge: Total Inflows (€26,878) = Outflows (€7,343) + Ending Cash (€19,535)</span>
         <span>Source: 12M Base Case sheet</span>
       </div>
     </section>
@@ -764,17 +766,27 @@
       }
     });
 
-    // Slide 5: Year 1 Cash Inflows & Outflows SVG Sankey Diagram
+    // Slide 5: Year 1 Cash Inflows & Outflows SVG Sankey Diagram + Dynamic Hydration
     (function renderSankey() {
       const container = document.getElementById("sankeyContainer");
       const totalSalesY1 = baseRevenue.reduce((a, b) => a + b, 0);
       const totalVarY1 = baseCustomers.reduce((a, c) => a + c * VAR_COST, 0);
       const totalFixedY1 = FIXED_COSTS * 12;
-      const endingCashY1 = ANGEL_ASK + totalSalesY1 - totalVarY1 - totalFixedY1 - LEGAL_SETUP;
+      const totalOutflowsY1 = totalVarY1 + totalFixedY1 + LEGAL_SETUP;
+      const endingCashY1 = ANGEL_ASK + totalSalesY1 - totalOutflowsY1;
       const totalPool = ANGEL_ASK + totalSalesY1;
 
-      const scale = 230 / totalPool;
-      const minH = 10;
+      // Hydrate Slide 4 & Slide 5 takeaways from exact JS calculations
+      const fmt = n => n.toLocaleString("en-US", { maximumFractionDigits: 2 });
+      document.getElementById("s4BaseCash").textContent = `€${fmt(baseCash[11])} (65 Pro)`;
+      document.getElementById("s4P10Cash").textContent = `€${fmt(p10Cash[11])} (30 Pro)`;
+      document.getElementById("s5Inflows").textContent = `€${fmt(totalPool)} (€20k Equity + €${fmt(totalSalesY1)} Sales)`;
+      document.getElementById("s5Outflows").textContent = `€${fmt(totalOutflowsY1)} (Debt Repayment: €0)`;
+      document.getElementById("s5Cash").textContent = `€${fmt(endingCashY1)} (${((endingCashY1 / totalPool) * 100).toFixed(1)}% preserved)`;
+      document.getElementById("s5Footer").textContent = `Balanced Year 1 cash bridge: Total Inflows (€${fmt(totalPool)}) = Outflows (€${fmt(totalOutflowsY1)}) + Ending Cash (€${fmt(endingCashY1)})`;
+
+      const scale = 200 / totalPool;
+      const minH = 12;
 
       const inflows = [
         { label: "Business Angel Equity", val: ANGEL_ASK, color: "#173B2B" },
@@ -790,14 +802,13 @@
 
       const svgNS = "http://www.w3.org/2000/svg";
       const svg = document.createElementNS(svgNS, "svg");
-      svg.setAttribute("viewBox", "0 0 1000 340");
+      svg.setAttribute("viewBox", "0 0 1000 360");
       svg.setAttribute("width", "100%");
       svg.setAttribute("height", "100%");
-      svg.style.overflow = "visible";
 
-      const xLeft = 200, xMid = 490, xRight = 780, nodeW = 18;
+      const xLeft = 240, xMid = 491, xRight = 740, nodeW = 18;
       const hubH = totalPool * scale;
-      const hubY = (340 - hubH) / 2;
+      const hubY = (360 - hubH) / 2;
 
       function addRibbon(x1, y1, h1, x2, y2, h2, color, titleText) {
         const cx = (x1 + x2) / 2;
@@ -833,28 +844,43 @@
 
         const pct = ((val / totalPool) * 100).toFixed(1);
         const text = document.createElementNS(svgNS, "text");
-        const tx = align === "left" ? x - 12 : align === "right" ? x + nodeW + 12 : x + nodeW / 2;
-        const ty = align === "top" ? y - 10 : y + h / 2;
+        const tx = align === "left" ? x - 14 : align === "right" ? x + nodeW + 14 : x + nodeW / 2;
+        const ty = align === "top" ? y - 24 : y + h / 2 - 4;
+        const anchor = align === "left" ? "end" : align === "right" ? "start" : "middle";
+
         text.setAttribute("x", tx);
         text.setAttribute("y", ty);
-        text.setAttribute("text-anchor", align === "left" ? "end" : align === "right" ? "start" : "middle");
-        text.setAttribute("dominant-baseline", align === "top" ? "auto" : "middle");
+        text.setAttribute("text-anchor", anchor);
         text.setAttribute("font-family", "Plus Jakarta Sans, sans-serif");
-        text.setAttribute("font-size", "13");
-        text.setAttribute("font-weight", "700");
-        text.setAttribute("fill", "#161B18");
-        text.textContent = `${label} · €${val.toLocaleString()} (${pct}%)`;
+
+        const t1 = document.createElementNS(svgNS, "tspan");
+        t1.setAttribute("x", tx);
+        t1.setAttribute("font-size", "13");
+        t1.setAttribute("font-weight", "700");
+        t1.setAttribute("fill", "#161B18");
+        t1.textContent = label;
+
+        const t2 = document.createElementNS(svgNS, "tspan");
+        t2.setAttribute("x", tx);
+        t2.setAttribute("dy", "16");
+        t2.setAttribute("font-size", "12");
+        t2.setAttribute("font-weight", "600");
+        t2.setAttribute("fill", "#5A655E");
+        t2.textContent = `€${fmt(val)} (${pct}%)`;
+
+        text.appendChild(t1);
+        text.appendChild(t2);
         svg.appendChild(text);
       }
 
       // Draw Left -> Hub
-      let curLeftY = 42;
+      let curLeftY = 58;
       let curHubLeftY = hubY;
       inflows.forEach(item => {
         const h = Math.max(minH, item.val * scale);
-        addRibbon(xLeft + nodeW, curLeftY, h, xMid, curHubLeftY, h, item.color, `${item.label}: €${item.val.toLocaleString()}`);
+        addRibbon(xLeft + nodeW, curLeftY, h, xMid, curHubLeftY, h, item.color, `${item.label}: €${fmt(item.val)}`);
         addNode(xLeft, curLeftY, h, item.color, item.label, item.val, "left");
-        curLeftY += h + 32;
+        curLeftY += h + 36;
         curHubLeftY += h;
       });
 
@@ -864,7 +890,7 @@
       outflows.forEach(item => {
         const h = Math.max(minH, item.val * scale);
         const hubSliceH = item.val * scale;
-        addRibbon(xMid + nodeW, curHubRightY, hubSliceH, xRight, curRightY, h, item.color, `${item.label}: €${item.val.toLocaleString()}`);
+        addRibbon(xMid + nodeW, curHubRightY, hubSliceH, xRight, curRightY, h, item.color, `${item.label}: €${fmt(item.val)}`);
         addNode(xRight, curRightY, h, item.color, item.label, item.val, "right");
         curRightY += h + 28;
         curHubRightY += hubSliceH;
