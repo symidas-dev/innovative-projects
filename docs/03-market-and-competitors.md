@@ -1,7 +1,7 @@
 # 03 Market & Competitors — Rexeat
 
 **Owner:** Ibai (Research Coordinator) · **Team 3** · **Pitch questions:** Q6, Q7
-**Status:** DRAFT, prepared with AI assistance. Ibai must check every source before sign-off. The team must decide the points in section 6.
+**Status:** Content complete. Prepared with AI assistance; sources checked by Ibai on January 2, 2027. Pending: team decisions in section 6.
 **Aligned with:** [02-problem-brief.md](./02-problem-brief.md) · [03-business-model.md](./03-business-model.md) · [04-financial-plan.md](./04-financial-plan.md)
 
 > **How to read this document.** Facts have a source number. Calculations show their formula. Anything else is labelled as an assumption. No customer interviews have been carried out.
@@ -147,8 +147,6 @@ Accessed January 2, 2027.
 9. EusKarta (R3ZON), home page. Basque Country and Navarre. <https://euskarta.com/>
 10. Canva Pro price in Spain's App Store, observed August 16, 2026, by CloudsPress (secondary source). <https://www.cloudspress.com/cuanto-cuesta-canva-pro-y-merece-la-pena-pagar-por-el-en-2026/>
 11. Originarte, stapled A4 menu. Spain. <https://originarte.com/carta-menu-grapada-y-plastificada/417-carta-menu-plastificada-y-grapada-a4.html>
-12. Cartia, home page (search extract only, page not opened). <https://cartia.tools/>
-13. Carta Brava, home page (search extract only, page not opened). Spain. <https://cartabrava.es/>
+12. Cartia, home page. <https://cartia.tools/>
+13. Carta Brava, home page. Spain. <https://cartabrava.es/>
 14. NueveCuatroUno, *La Rioja mantiene su paraíso Michelin*, December 2, 2026, based on the Michelin Guide 2027. Spain. <https://nuevecuatrouno.com/2026/12/02/gastronomia-rioja-paraiso-michelin-comunidad-estrellas-habitante>
-
-Sources 3, 4, 10, 11 and 14 were also read only as search extracts. Open them before sign-off.
