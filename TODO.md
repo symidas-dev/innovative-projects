@@ -33,10 +33,10 @@
 
 ## Phase 3: Business Model, MVP & Validation (LO3)
 - [x] Write the **value proposition** (problem → solution → measurable benefit → limits) ([03-business-model.md](./docs/03-business-model.md)).
-- [ ] Select the **first reachable segment** and justify its size with cited sources (organization, date, geography).
+- [x] Select the **first reachable segment** and justify its size with cited sources (organization, date, geography) ([03-market-and-competitors.md](./docs/03-market-and-competitors.md)).
 - [ ] Build the **MVP** focused on validating the riskiest assumption.
 - [ ] Run tests with real users (interviews, prototype, or pilot) and document **what changed after feedback**.
-- [ ] Compare existing alternatives (direct competitors, substitutes, and "doing nothing") using the same 4–5 customer value criteria.
+- [x] Compare existing alternatives (direct competitors, substitutes, and "doing nothing") using the same 4–5 customer value criteria ([03-market-and-competitors.md](./docs/03-market-and-competitors.md)).
 - [x] Define the **marketing & sales strategy** ([03-business-model.md](./docs/03-business-model.md)):
   - [x] Clear positioning (who it is for, main benefit, real difference).
   - [x] One primary acquisition channel and access/purchase flow.
