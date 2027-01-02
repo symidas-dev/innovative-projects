@@ -13,6 +13,7 @@ Team project for **Innovative Project 2** (Algebra University — Filip Ćurko, 
   - [02-problem-brief.md](./docs/02-problem-brief.md) (Phase 2 — Problem Brief, Evidence & Scope)
   - [02-wbs-and-risks.md](./docs/02-wbs-and-risks.md) (Phase 2 — WBS, Milestones & Risks)
   - [03-business-model.md](./docs/03-business-model.md) (Phase 3 — Business Model & Go-To-Market)
+  - [03-market-and-competitors.md](./docs/03-market-and-competitors.md) (Phase 3 — Market Size & Competitors)
   - [04-financial-plan.md](./docs/04-financial-plan.md) & [Rexeat_Financial_Plan.xlsx](./docs/Rexeat_Financial_Plan.xlsx) (Phase 4 — Financial Plan & €20k Angel Ask)
   - [05-legal-ip-ai-governance.md](./docs/05-legal-ip-ai-governance.md) (Phase 5 — Legal, IP & AI Governance)
 
